@@ -21,7 +21,9 @@
         tab.tabIndex = active ? 0 : -1;
       });
       panels.forEach((panel) => {
-        panel.classList.toggle("is-active", panel.id === `panel-${targetId}`);
+        const on = panel.id === `panel-${targetId}`;
+        panel.classList.toggle("is-active", on);
+        panel.classList.toggle("is-switched", on);
       });
       if (targetId === "typo") {
         alignTypographyGuides();

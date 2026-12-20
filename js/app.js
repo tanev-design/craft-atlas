@@ -205,7 +205,9 @@
             t.setAttribute("aria-selected", on ? "true" : "false");
           });
           sPanels.forEach((p) => {
-            p.classList.toggle("is-active", p.dataset.showcasePanel === target);
+            const on = p.dataset.showcasePanel === target;
+            p.classList.toggle("is-active", on);
+            p.classList.toggle("is-switched", on);
           });
         });
       });
