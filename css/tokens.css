@@ -1,63 +1,63 @@
 /* ==========================================================================
-   CRAFT ATLAS — WARM PAPER + EMBER SUNRISE DESIGN SYSTEM
-   Zero-FOUC Light & Obsidian Espresso Dark Tokens (WCAG 2.2 AA/AAA Verified)
+   CRAFT ATLAS — MINERAL PAPER + GLACIAL COBALT HORIZON DESIGN SYSTEM
+   Zero-FOUC Light & Abyssal Blueprint Dark Tokens (WCAG 2.2 AA/AAA Verified)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Light Mode: Warm Archival Studio Paper */
-  --ground: #f8f4ee;
+  /* Light Mode: Cool Architectural Mineral Paper */
+  --ground: #f4f7fb;
   --surface: #ffffff;
-  --surface-alt: #f3eee7;
-  --surface-hover: #fffaf6;
-  --ink: #1a0e08;
-  --muted: #65564d;
-  --subtle: #7c6b61;
-  --line: rgba(20, 10, 5, 0.10);
-  --line-strong: rgba(20, 10, 5, 0.18);
-  --hair: rgba(20, 10, 5, 0.08);
+  --surface-alt: #eaf0f7;
+  --surface-hover: #f7faff;
+  --ink: #0a1220;
+  --muted: #4b5b73;
+  --subtle: #64748b;
+  --line: rgba(10, 22, 46, 0.10);
+  --line-strong: rgba(10, 22, 46, 0.18);
+  --hair: rgba(10, 22, 46, 0.08);
 
-  /* Sunset Ember Accent Ramp */
-  --ember: #ff5b14;
-  --ember-hot: #ff7a2e;
-  --peach: #ffc9a3;
-  --rust: #7a2306;
-  --accent: #d94608;
-  --accent-hover: #b83704;
-  --accent-soft: rgba(255, 91, 20, 0.11);
+  /* Luminous Cobalt & Glacial Cyan Horizon Ramp */
+  --ember: #1d63ff;
+  --ember-hot: #38bdf8;
+  --peach: #c4e0ff;
+  --rust: #0f3b8c;
+  --accent: #1454e6;
+  --accent-hover: #0e42bd;
+  --accent-soft: rgba(29, 99, 255, 0.11);
   --accent-ink: #ffffff;
 
   /* Semantic Signals (WCAG AA on Light) */
-  --signal-ok: #14733d;
-  --signal-ok-soft: #e3f5ea;
-  --signal-warn: #8a5600;
-  --signal-warn-soft: #fff1cc;
-  --signal-bad: #c2350a;
-  --signal-bad-soft: #ffe5d9;
+  --signal-ok: #0e7a4b;
+  --signal-ok-soft: #dff6eb;
+  --signal-warn: #945c00;
+  --signal-warn-soft: #fff2cc;
+  --signal-bad: #c92a2a;
+  --signal-bad-soft: #ffe3e3;
 
-  /* Obsidian Atmospheric Surfaces (Hero Dark Top, Launch Gate, Footer) */
-  --obsidian: #140a05;
-  --obsidian-2: #241209;
-  --curtain: #140a05;
-  --dark-bg: #1a0f0a;
-  --dark-surface: #1f140e;
-  --dark-ink: #fff6ef;
-  --dark-muted: rgba(255, 240, 228, 0.72);
-  --dark-line: rgba(255, 232, 214, 0.12);
+  /* Abyssal Blueprint Dark Surfaces (Hero Top, Launch Gate, Footer) */
+  --obsidian: #060b14;
+  --obsidian-2: #0d182b;
+  --curtain: #060b14;
+  --dark-bg: #0a1220;
+  --dark-surface: #0f192b;
+  --dark-ink: #f3f7fd;
+  --dark-muted: rgba(226, 238, 255, 0.74);
+  --dark-line: rgba(196, 220, 255, 0.13);
 
   /* Floating Nav Adaptive Surfaces */
-  --nav-hero-bg: rgba(20, 10, 5, 0.48);
-  --nav-hero-border: rgba(255, 255, 255, 0.14);
-  --nav-scrolled-bg: rgba(255, 252, 248, 0.88);
-  --nav-scrolled-shadow: 0 0 0 1px rgba(20, 10, 5, 0.08), 0 10px 28px -14px rgba(80, 30, 5, 0.30);
+  --nav-hero-bg: rgba(6, 11, 20, 0.50);
+  --nav-hero-border: rgba(210, 232, 255, 0.16);
+  --nav-scrolled-bg: rgba(255, 255, 255, 0.88);
+  --nav-scrolled-shadow: 0 0 0 1px rgba(10, 22, 46, 0.08), 0 10px 28px -14px rgba(10, 28, 66, 0.24);
 
-  /* Warm Espresso Ambient Shadows */
-  --ring: 0 0 0 1px rgba(20, 10, 5, 0.07);
-  --shadow-sm: 0 0 0 1px rgba(20, 10, 5, 0.06), 0 2px 8px -2px rgba(80, 30, 5, 0.10);
-  --shadow-card: 0 0 0 1px rgba(20, 10, 5, 0.06), 0 1px 2px rgba(20, 10, 5, 0.04), 0 18px 40px -28px rgba(80, 30, 5, 0.28);
-  --shadow-md: 0 0 0 1px rgba(20, 10, 5, 0.09), 0 12px 30px -16px rgba(80, 30, 5, 0.26);
-  --shadow-lift: 0 0 0 1px rgba(20, 10, 5, 0.10), 0 24px 48px -26px rgba(80, 30, 5, 0.38);
+  /* Crisp Architectural Blueprint Ambient Shadows */
+  --ring: 0 0 0 1px rgba(10, 22, 46, 0.07);
+  --shadow-sm: 0 0 0 1px rgba(10, 22, 46, 0.06), 0 2px 8px -2px rgba(10, 28, 66, 0.10);
+  --shadow-card: 0 0 0 1px rgba(10, 22, 46, 0.06), 0 1px 2px rgba(10, 22, 46, 0.04), 0 18px 40px -28px rgba(10, 34, 82, 0.24);
+  --shadow-md: 0 0 0 1px rgba(10, 22, 46, 0.09), 0 12px 30px -16px rgba(10, 34, 82, 0.24);
+  --shadow-lift: 0 0 0 1px rgba(10, 22, 46, 0.10), 0 24px 48px -26px rgba(10, 34, 82, 0.34);
 
   /* Typography */
   --font-display: "Golos Text", "Golos Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -97,51 +97,53 @@
 }
 
 /* ==========================================================================
-   DARK THEME: WARM OBSIDIAN ESPRESSO (WCAG 2.2 AA/AAA Verified)
+   DARK THEME: ABYSSAL BLUEPRINT SLATE (WCAG 2.2 AA/AAA Verified)
    ========================================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --ground: #0e0a08;
-  --surface: #17110e;
-  --surface-alt: #211915;
-  --surface-hover: #281e19;
-  --ink: #fbf6f0;
-  --muted: #b8a89d;
-  --subtle: #97857a;
-  --line: rgba(255, 232, 214, 0.10);
-  --line-strong: rgba(255, 232, 214, 0.18);
-  --hair: rgba(255, 232, 214, 0.09);
+  --ground: #070b12;
+  --surface: #0f1623;
+  --surface-alt: #162033;
+  --surface-hover: #1c2942;
+  --ink: #f2f6fc;
+  --muted: #98abc4;
+  --subtle: #788ca8;
+  --line: rgba(196, 220, 255, 0.10);
+  --line-strong: rgba(196, 220, 255, 0.18);
+  --hair: rgba(196, 220, 255, 0.09);
 
-  --accent: #ff6b2b;
-  --accent-hover: #ff854f;
-  --accent-soft: rgba(255, 107, 43, 0.16);
-  --accent-ink: #140a05;
+  --ember: #4c8dff;
+  --ember-hot: #38bdf8;
+  --accent: #5494ff;
+  --accent-hover: #74a9ff;
+  --accent-soft: rgba(76, 141, 255, 0.16);
+  --accent-ink: #060b14;
 
-  --signal-ok: #3ad37f;
-  --signal-ok-soft: rgba(58, 211, 127, 0.14);
-  --signal-warn: #f4b63f;
-  --signal-warn-soft: rgba(244, 182, 63, 0.14);
-  --signal-bad: #ff704d;
-  --signal-bad-soft: rgba(255, 112, 77, 0.15);
+  --signal-ok: #34d399;
+  --signal-ok-soft: rgba(52, 211, 153, 0.14);
+  --signal-warn: #fbbf24;
+  --signal-warn-soft: rgba(251, 191, 36, 0.14);
+  --signal-bad: #f87171;
+  --signal-bad-soft: rgba(248, 113, 113, 0.15);
 
-  --curtain: #090604;
-  --dark-bg: #0c0806;
-  --dark-surface: #150f0c;
-  --dark-ink: #fbf6f0;
-  --dark-muted: #b8a89d;
-  --dark-line: rgba(255, 232, 214, 0.10);
+  --curtain: #04070d;
+  --dark-bg: #070b12;
+  --dark-surface: #0d1421;
+  --dark-ink: #f2f6fc;
+  --dark-muted: #98abc4;
+  --dark-line: rgba(196, 220, 255, 0.11);
 
-  --nav-hero-bg: rgba(14, 10, 8, 0.62);
-  --nav-hero-border: rgba(255, 232, 214, 0.13);
-  --nav-scrolled-bg: rgba(23, 17, 14, 0.88);
-  --nav-scrolled-shadow: 0 0 0 1px rgba(255, 232, 214, 0.11), 0 14px 36px -14px rgba(0, 0, 0, 0.72);
+  --nav-hero-bg: rgba(7, 11, 18, 0.62);
+  --nav-hero-border: rgba(196, 220, 255, 0.14);
+  --nav-scrolled-bg: rgba(15, 22, 35, 0.88);
+  --nav-scrolled-shadow: 0 0 0 1px rgba(196, 220, 255, 0.11), 0 14px 36px -14px rgba(0, 0, 0, 0.72);
 
-  --ring: 0 0 0 1px rgba(255, 232, 214, 0.09);
-  --shadow-sm: 0 0 0 1px rgba(255, 232, 214, 0.08), 0 4px 14px rgba(0, 0, 0, 0.45);
-  --shadow-card: 0 0 0 1px rgba(255, 232, 214, 0.09), 0 18px 42px -24px rgba(0, 0, 0, 0.70);
-  --shadow-md: 0 0 0 1px rgba(255, 232, 214, 0.11), 0 16px 36px -14px rgba(0, 0, 0, 0.75);
-  --shadow-lift: 0 0 0 1px rgba(255, 232, 214, 0.14), 0 26px 54px -22px rgba(0, 0, 0, 0.85);
+  --ring: 0 0 0 1px rgba(196, 220, 255, 0.09);
+  --shadow-sm: 0 0 0 1px rgba(196, 220, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 0 0 1px rgba(196, 220, 255, 0.09), 0 18px 42px -24px rgba(0, 0, 0, 0.72);
+  --shadow-md: 0 0 0 1px rgba(196, 220, 255, 0.11), 0 16px 36px -14px rgba(0, 0, 0, 0.78);
+  --shadow-lift: 0 0 0 1px rgba(196, 220, 255, 0.14), 0 26px 54px -22px rgba(0, 0, 0, 0.88);
 }
 
 /* ZERO-FOUC TRANSITION LOCK (Removed 2 frames after boot) */
@@ -187,7 +189,7 @@ html[lang="bg"] body,
 }
 
 ::selection {
-  background-color: rgba(255, 91, 20, 0.25);
+  background-color: rgba(29, 99, 255, 0.22);
   color: var(--ink);
 }
 
@@ -243,7 +245,7 @@ kbd,
   z-index: 9500;
   padding: 12px 18px;
   background: var(--obsidian);
-  color: #fff6ef;
+  color: #f3f7fd;
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--radius-md);

@@ -338,7 +338,7 @@
     const bar10 = document.getElementById("ratio-10");
 
     const presets = {
-      cobalt: { ground: "#F8F4EE", surface: "#FFFFFF", accent: "#E04808", fg: "#1A0E08", bg: "#F8F4EE" },
+      cobalt: { ground: "#F4F7FB", surface: "#FFFFFF", accent: "#1454E6", fg: "#0A1220", bg: "#F4F7FB" },
       carbon: { ground: "#0E1116", surface: "#1B222D", accent: "#4C82FF", fg: "#F4F5F7", bg: "#0E1116" },
       emerald: { ground: "#F2F7F4", surface: "#FFFFFF", accent: "#0F7A47", fg: "#0E1C14", bg: "#F2F7F4" },
       signal: { ground: "#F7F5F2", surface: "#FFFFFF", accent: "#C42527", fg: "#161412", bg: "#F7F5F2" }
@@ -649,11 +649,11 @@
       if (chromaVal) chromaVal.textContent = c;
 
       const palette = [
-        { name: "Paper", val: `oklch(0.97 0.01 ${h})`, fg: "#1a0e08" },
-        { name: "Surface", val: `oklch(0.99 0.004 ${h})`, fg: "#1a0e08" },
+        { name: "Paper", val: `oklch(0.97 0.01 ${h})`, fg: "#0a1220" },
+        { name: "Surface", val: `oklch(0.99 0.004 ${h})`, fg: "#0a1220" },
         { name: "Accent", val: `oklch(0.62 ${c} ${h})`, fg: "#ffffff" },
         { name: "Accent Hover", val: `oklch(0.54 ${c} ${h})`, fg: "#ffffff" },
-        { name: "Dark Canvas", val: `oklch(0.16 0.015 ${h})`, fg: "#fbf6f0" }
+        { name: "Dark Canvas", val: `oklch(0.16 0.015 ${h})`, fg: "#f2f6fc" }
       ];
 
       swatches.innerHTML = palette.map((s) => `

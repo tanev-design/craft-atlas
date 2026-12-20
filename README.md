@@ -2,7 +2,7 @@
 
 **Free, open-source visual guide, 300-term encyclopedia, 9 precision interactive visual laboratories, Interactive Production Launch Gate, 24 live-customizable step-by-step production website AI prompts, and 7-phase self-study roadmap for modern AI-native web designers.**
 
-Styled in a **Warm Paper + Atmospheric Ember Sunrise** design language with a **Zero-FOUC Obsidian Espresso Dark Theme** across every page. Built so anyone can master real design craft, modern web standards, performance optimization, security headers, and senior AI direction for free.
+Styled in a **Mineral Paper + Glacial Cobalt Horizon** design language with a **Zero-FOUC Abyssal Blueprint Dark Theme** across every page. Built so anyone can master real design craft, modern web standards, performance optimization, security headers, and senior AI direction for free.
 
 ---
 
