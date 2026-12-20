@@ -12,11 +12,21 @@
       /* Navigation & Common */
       skipLink: "Ir para o conteúdo",
       navAtlas: "Atlas",
+      navGodMode: "Guia God-Mode",
+      catBackend: "Backend e Sistemas",
+      catDevops: "Segurança, Git e DevOps",
+      catAiEng: "IA Eng e Sênior",
+      eli5Tag: "PENSE NISSO COMO:",
+      lvlLabel: "NÍVEL:",
+      lvlAll: "Todos os níveis",
+      lvlNewbie: "Iniciante",
+      lvlJunior: "Júnior",
+      lvlSenior: "Sênior",
       navLabs: "Laboratórios",
       navAiPrompts: "Prompts de IA",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glossário (400)",
+      navGlossary: "Glossário (550)",
       navRoadmap: "Roteiro",
       themeTitle: "Alternar tema claro / escuro",
       chooseLangLabel: "Escolher idioma",
@@ -26,12 +36,12 @@
       heroBadgeNew: "NOVO",
       heroPill: "30 prompts passo a passo para sites de produção ->",
       heroTitle: "O atlas visual de ofício para web designers com IA",
-      heroLead: "Domine 400 termos reais de design gráfico, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, segurança Supabase/Stripe e SEO/AIO/GEO sem escrever código manualmente.",
+      heroLead: "Domine 550 termos reais de design gráfico, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, segurança Supabase/Stripe e SEO/AIO/GEO sem escrever código manualmente.",
       heroCopyPill: "$ Copiar especificação mestre de 1 linha",
       ctaLabs: "Abrir 9 laboratórios",
       ctaPrompts: "30 prompts de produção",
       ctaRoadmap: "Plano passo a passo",
-      ctaGlossary: "Voltar ao glossário (400)",
+      ctaGlossary: "Voltar ao glossário (550)",
       copiedShort: "Copiado!",
 
       /* Hero Showcase */
@@ -123,7 +133,7 @@
       forkWin5: "SEO/AIO/GEO completos + cabeçalhos de segurança Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Todos (400)",
+      catAll: "Todos (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Design Gráfico",
       catWeb: "Web & Movimento",
@@ -298,12 +308,12 @@
       mxSxoKpi: "Taxa de conversão (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Enciclopédia completa: 400 termos de ofício e stack",
-      glossarySub: "Pesquise 400 conceitos reais em design gráfico, Next.js App Router, GSAP, Tailwind v4, Three.js, design systems de Big Techs, Supabase RLS, Stripe e SEO/AIO/GEO.",
-      searchPlaceholder: "Buscar 400 termos: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Enciclopédia completa: 550 termos de ofício e stack",
+      glossarySub: "Pesquise 550 conceitos reais em design gráfico, Next.js App Router, GSAP, Tailwind v4, Three.js, design systems de Big Techs, Supabase RLS, Stripe e SEO/AIO/GEO.",
+      searchPlaceholder: "Buscar 550 termos: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "DOMINADOS",
       loadMore: "Carregar mais termos",
-      showAll: "Mostrar todos os 400",
+      showAll: "Mostrar todos os 550",
       practiceTag: "NA PRÁTICA / IA:",
       emptyTerms: "Nenhum termo correspondente encontrado para",
 
@@ -342,7 +352,7 @@
       errDesc: "Este endereço não existe. Uma arquitetura de produção limpa retorna status 404 real com paridade imediata de tema e caminhos claros de volta ao site.",
       errBack: "Voltar ao Craft Atlas",
 
-      nonBgNotice: "Interface, laboratórios visuais, Launch Gate, perguntas frequentes, títulos/explicações dos prompts e resumo do roteiro estão em português. Os modelos técnicos dos prompts e as definições detalhadas dos 400 termos permanecem em inglês internacional padrão para máxima precisão com ferramentas de IA.",
+      nonBgNotice: "Interface, laboratórios visuais, Launch Gate, perguntas frequentes, títulos/explicações dos prompts e resumo do roteiro estão em português. Os modelos técnicos dos prompts e as definições detalhadas dos 550 termos permanecem em inglês internacional padrão para máxima precisão com ferramentas de IA.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Clarão branco ao trocar de página no modo escuro", s: "FAIL", c: "chip-fail" },
@@ -544,11 +554,21 @@
       /* Navigation & Common */
       skipLink: "Ga naar de inhoud",
       navAtlas: "Atlas",
+      navGodMode: "God-Mode Gids",
+      catBackend: "Backend & Systemen",
+      catDevops: "Beveiliging, Git & DevOps",
+      catAiEng: "AI Eng & Senior",
+      eli5Tag: "ZIE HET ALS:",
+      lvlLabel: "NIVEAU:",
+      lvlAll: "Alle niveaus",
+      lvlNewbie: "Beginner",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Visuele Labs",
       navAiPrompts: "AI-prompts",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Woordenlijst (400)",
+      navGlossary: "Woordenlijst (550)",
       navRoadmap: "Stappenplan",
       themeTitle: "Wissel tussen donker / licht thema",
       chooseLangLabel: "Kies taal",
@@ -558,12 +578,12 @@
       heroBadgeNew: "NIEUW",
       heroPill: "30 stapsgewijze productiewebsite-prompts ->",
       heroTitle: "De visuele vakatlas voor AI-webdesigners",
-      heroLead: "Beheers 400 echte begrippen uit grafisch ontwerp, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe-beveiliging en SEO/AIO/GEO zonder handmatig code te schrijven.",
+      heroLead: "Beheers 550 echte begrippen uit grafisch ontwerp, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe-beveiliging en SEO/AIO/GEO zonder handmatig code te schrijven.",
       heroCopyPill: "$ Kopieer 1-regelige productiespecificatie",
       ctaLabs: "Open 9 visuele labs",
       ctaPrompts: "30 productieprompts",
       ctaRoadmap: "Stapsgewijs plan",
-      ctaGlossary: "Terug naar woordenlijst (400)",
+      ctaGlossary: "Terug naar woordenlijst (550)",
       copiedShort: "Gekopieerd!",
 
       /* Hero Showcase */
@@ -655,7 +675,7 @@
       forkWin5: "Volledige SEO/AIO/GEO + Vercel/Cloudflare-beveiligingsheaders",
 
       /* Disciplines */
-      catAll: "Alles (400)",
+      catAll: "Alles (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Grafisch Ontwerp",
       catWeb: "Web & Beweging",
@@ -830,12 +850,12 @@
       mxSxoKpi: "Conversiepercentage (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Volledige encyclopedie: 400 vak- en stacktermen",
-      glossarySub: "Doorzoek 400 echte concepten uit grafisch ontwerp, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech design systems, Supabase RLS, Stripe en SEO/AIO/GEO.",
-      searchPlaceholder: "Zoek 400 termen: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Volledige encyclopedie: 550 vak- en stacktermen",
+      glossarySub: "Doorzoek 550 echte concepten uit grafisch ontwerp, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech design systems, Supabase RLS, Stripe en SEO/AIO/GEO.",
+      searchPlaceholder: "Zoek 550 termen: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "BEHEERST",
       loadMore: "Meer termen laden",
-      showAll: "Alle 400 tonen",
+      showAll: "Alle 550 tonen",
       practiceTag: "IN DE PRAKTIJK / AI:",
       emptyTerms: "Geen overeenkomende termen gevonden voor",
 
@@ -874,7 +894,7 @@
       errDesc: "Deze URL bestaat niet. Een nette productiearchitectuur geeft een echte 404-status terug met direct themabehoud en duidelijke paden terug de site in.",
       errBack: "Terug naar Craft Atlas",
 
-      nonBgNotice: "De interface, visuele labs, Launch Gate, veelgestelde vragen, prompttitels/-uitleg en het stappenplanoverzicht zijn naar het Nederlands vertaald. De technische prompt-sjablonen en de gedetailleerde definities van de 400 termen blijven in standaard internationaal Engels voor maximale AI-nauwkeurigheid.",
+      nonBgNotice: "De interface, visuele labs, Launch Gate, veelgestelde vragen, prompttitels/-uitleg en het stappenplanoverzicht zijn naar het Nederlands vertaald. De technische prompt-sjablonen en de gedetailleerde definities van de 550 termen blijven in standaard internationaal Engels voor maximale AI-nauwkeurigheid.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Witte flits bij paginawissel in donkere modus", s: "FAIL", c: "chip-fail" },
@@ -1076,11 +1096,21 @@
       /* Navigation & Common */
       skipLink: "Przejdź do treści",
       navAtlas: "Atlas",
+      navGodMode: "Przewodnik God-Mode",
+      catBackend: "Backend i Systemy",
+      catDevops: "Bezpieczeństwo, Git i DevOps",
+      catAiEng: "AI Eng i Senior",
+      eli5Tag: "WYOBRAŹ TO SOBIE JAKO:",
+      lvlLabel: "POZIOM:",
+      lvlAll: "Wszystkie poziomy",
+      lvlNewbie: "Początkujący",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Laboratoria",
       navAiPrompts: "Prompty AI",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Słownik (400)",
+      navGlossary: "Słownik (550)",
       navRoadmap: "Plan nauki",
       themeTitle: "Przełącz motyw jasny / ciemny",
       chooseLangLabel: "Wybierz język",
@@ -1090,12 +1120,12 @@
       heroBadgeNew: "NOWOŚĆ",
       heroPill: "30 promptów krok po kroku do stron produkcyjnych ->",
       heroTitle: "Wizualny atlas rzemiosła dla projektantów stron AI",
-      heroLead: "Opanuj 400 praktycznych pojęć z projektowania graficznego, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, bezpieczeństwa Supabase/Stripe oraz SEO/AIO/GEO bez ręcznego pisania kodu.",
+      heroLead: "Opanuj 550 praktycznych pojęć z projektowania graficznego, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, bezpieczeństwa Supabase/Stripe oraz SEO/AIO/GEO bez ręcznego pisania kodu.",
       heroCopyPill: "$ Kopiuj 1-linijkową specyfikację produkcyjną",
       ctaLabs: "Otwórz 9 laboratoriów",
       ctaPrompts: "30 promptów produkcyjnych",
       ctaRoadmap: "Plan krok po kroku",
-      ctaGlossary: "Wróć do słownika (400)",
+      ctaGlossary: "Wróć do słownika (550)",
       copiedShort: "Skopiowano!",
 
       /* Hero Showcase */
@@ -1187,7 +1217,7 @@
       forkWin5: "Pełne SEO/AIO/GEO + nagłówki bezpieczeństwa Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Wszystkie (400)",
+      catAll: "Wszystkie (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Projektowanie graficzne",
       catWeb: "Web i animacja",
@@ -1362,12 +1392,12 @@
       mxSxoKpi: "Współczynnik konwersji (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Kompletna encyklopedia: 400 pojęć rzemiosła i stacku",
-      glossarySub: "Przeszukuj 400 realnych pojęć z projektowania graficznego, Next.js App Router, GSAP, Tailwind v4, Three.js, systemów projektowych Big Tech, Supabase RLS, Stripe i SEO/AIO/GEO.",
-      searchPlaceholder: "Szukaj 400 pojęć: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Kompletna encyklopedia: 550 pojęć rzemiosła i stacku",
+      glossarySub: "Przeszukuj 550 realnych pojęć z projektowania graficznego, Next.js App Router, GSAP, Tailwind v4, Three.js, systemów projektowych Big Tech, Supabase RLS, Stripe i SEO/AIO/GEO.",
+      searchPlaceholder: "Szukaj 550 pojęć: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "OPANOWANE",
       loadMore: "Załaduj więcej pojęć",
-      showAll: "Pokaż wszystkie 400",
+      showAll: "Pokaż wszystkie 550",
       practiceTag: "W PRAKTYCE / AI:",
       emptyTerms: "Nie znaleziono pasujących pojęć dla",
 
@@ -1406,7 +1436,7 @@
       errDesc: "Ten adres URL nie istnieje. Czysta architektura produkcyjna zwraca prawdziwy status 404 z natychmiastową spójnością motywu i czytelnym powrotem do serwisu.",
       errBack: "Wróć do Craft Atlas",
 
-      nonBgNotice: "Interfejs, laboratoria wizualne, Launch Gate, pytania FAQ, tytuły i opisy promptów oraz zarys planu nauki są przetłumaczone na język polski. Techniczne szablony promptów i szczegółowe definicje 400 pojęć pozostają w standardowym międzynarodowym języku angielskim dla maksymalnej precyzji modeli AI.",
+      nonBgNotice: "Interfejs, laboratoria wizualne, Launch Gate, pytania FAQ, tytuły i opisy promptów oraz zarys planu nauki są przetłumaczone na język polski. Techniczne szablony promptów i szczegółowe definicje 550 pojęć pozostają w standardowym międzynarodowym języku angielskim dla maksymalnej precyzji modeli AI.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Biały błysk przy zmianie stron w trybie ciemnym", s: "FAIL", c: "chip-fail" },
@@ -1608,11 +1638,21 @@
       /* Navigation & Common */
       skipLink: "İçeriğe geç",
       navAtlas: "Atlas",
+      navGodMode: "God-Mode Rehberi",
+      catBackend: "Backend ve Sistemler",
+      catDevops: "Güvenlik, Git ve DevOps",
+      catAiEng: "AI Müh ve Kıdemli",
+      eli5Tag: "BUNU ŞÖYLE DÜŞÜN:",
+      lvlLabel: "SEVİYE:",
+      lvlAll: "Tüm Seviyeler",
+      lvlNewbie: "Başlangıç",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Görsel Laboratuvarlar",
       navAiPrompts: "AI İstemleri",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Sözlük (400)",
+      navGlossary: "Sözlük (550)",
       navRoadmap: "Yol Haritası",
       themeTitle: "Koyu / Açık Temayı Değiştir",
       chooseLangLabel: "Dil Seçin",
@@ -1622,12 +1662,12 @@
       heroBadgeNew: "YENİ",
       heroPill: "30 Adım Adım Prodüksiyon Web Sitesi İstemi ->",
       heroTitle: "AI web tasarımcıları için görsel zanaat atlası",
-      heroLead: "Elle kod yazmadan grafik tasarım, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe güvenliği ve SEO/AIO/GEO alanlarında 400 gerçek terime hakim olun.",
+      heroLead: "Elle kod yazmadan grafik tasarım, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe güvenliği ve SEO/AIO/GEO alanlarında 550 gerçek terime hakim olun.",
       heroCopyPill: "$ 1 Satırlık Prodüksiyon Ana Şartnamesini Kopyala",
       ctaLabs: "9 Görsel Laboratuvarı Aç",
       ctaPrompts: "30 Prodüksiyon İstemi",
       ctaRoadmap: "Adım Adım Plan",
-      ctaGlossary: "Sözlüğe Dön (400)",
+      ctaGlossary: "Sözlüğe Dön (550)",
       copiedShort: "Kopyalandı!",
 
       /* Hero Showcase */
@@ -1719,7 +1759,7 @@
       forkWin5: "Eksiksiz SEO/AIO/GEO + Vercel/Cloudflare güvenlik başlıkları",
 
       /* Disciplines */
-      catAll: "Tümü (400)",
+      catAll: "Tümü (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Grafik Tasarım",
       catWeb: "Web ve Hareket",
@@ -1894,12 +1934,12 @@
       mxSxoKpi: "Dönüşüm Oranı (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Eksiksiz Ansiklopedi: 400 Zanaat ve Teknoloji Terimi",
-      glossarySub: "Grafik tasarım, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech tasarım sistemleri, Supabase RLS, Stripe ve SEO/AIO/GEO genelinde 400 gerçek kavramı arayın.",
-      searchPlaceholder: "400 terim ara: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Eksiksiz Ansiklopedi: 550 Zanaat ve Teknoloji Terimi",
+      glossarySub: "Grafik tasarım, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech tasarım sistemleri, Supabase RLS, Stripe ve SEO/AIO/GEO genelinde 550 gerçek kavramı arayın.",
+      searchPlaceholder: "550 terim ara: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "ÖĞRENİLDİ",
       loadMore: "Daha Fazla Terim Yükle",
-      showAll: "Tüm 400 Terimi Göster",
+      showAll: "Tüm 550 Terimi Göster",
       practiceTag: "PRATİKTE / AI:",
       emptyTerms: "Şunun için eşleşen terim bulunamadı:",
 
@@ -1938,7 +1978,7 @@
       errDesc: "Bu URL mevcut değil. Temiz bir prodüksiyon mimarisi anında tema uyumu ve siteye geri dönen net yollarla gerçek bir 404 durumu döndürür.",
       errBack: "Craft Atlas'a Dön",
 
-      nonBgNotice: "Arayüz, görsel laboratuvarlar, Launch Gate, SSS, istem başlıkları/açıklamaları ve yol haritası özeti Türkçeye çevrilmiştir. Teknik istem şablonları ve 400 terimin ayrıntılı tanımları, AI araçlarıyla en yüksek doğruluk için standart uluslararası İngilizce olarak kalır.",
+      nonBgNotice: "Arayüz, görsel laboratuvarlar, Launch Gate, SSS, istem başlıkları/açıklamaları ve yol haritası özeti Türkçeye çevrilmiştir. Teknik istem şablonları ve 550 terimin ayrıntılı tanımları, AI araçlarıyla en yüksek doğruluk için standart uluslararası İngilizce olarak kalır.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Koyu modda sayfa değiştirirken beyaz parlama", s: "FAIL", c: "chip-fail" },

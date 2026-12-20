@@ -3135,3 +3135,65 @@ html[data-theme="dark"] .footer-wordmark {
   color: var(--muted);
   line-height: 1.45;
 }
+
+/* Encyclopedia ELI5 Analogy Callout + Experience Level Pills */
+.level-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.level-filter-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 2px;
+}
+
+.term-eli5 {
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 12.8px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.term-eli5 strong {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  margin-right: 4px;
+}
+
+.level-dot {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.level-newbie {
+  background: var(--signal-ok-soft);
+  color: var(--signal-ok);
+}
+
+.level-junior {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.level-senior {
+  background: var(--signal-warn-soft);
+  color: var(--signal-warn);
+}

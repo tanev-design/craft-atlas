@@ -1,6 +1,6 @@
 /* ==========================================================================
-   CRAFT ATLAS — CORE ENGINE (ZERO-FOUC THEME, 14 LANGUAGES, 300 TERMS,
-   24 LIVE-CUSTOMIZABLE PRODUCTION PROMPTS, HERO SHOWCASE & LAUNCH GATE)
+   CRAFT ATLAS — CORE ENGINE (ZERO-FOUC THEME, 14 LANGUAGES, 550 TERMS,
+   30 LIVE-CUSTOMIZABLE PRODUCTION PROMPTS, HERO SHOWCASE & LAUNCH GATE)
    ========================================================================== */
 
 (function () {
@@ -20,7 +20,10 @@
     const d = Array.isArray(window.CRAFT_DEEP_TERMS) ? window.CRAFT_DEEP_TERMS : [];
     const e = Array.isArray(window.CRAFT_2026_TERMS) ? window.CRAFT_2026_TERMS : [];
     const f = Array.isArray(window.CRAFT_STACK_TERMS) ? window.CRAFT_STACK_TERMS : [];
-    return a.concat(b, c, d, e, f);
+    const g = Array.isArray(window.CRAFT_BACKEND_TERMS) ? window.CRAFT_BACKEND_TERMS : [];
+    const h = Array.isArray(window.CRAFT_DEVOPS_TERMS) ? window.CRAFT_DEVOPS_TERMS : [];
+    const i = Array.isArray(window.CRAFT_AIENG_TERMS) ? window.CRAFT_AIENG_TERMS : [];
+    return a.concat(b, c, d, e, f, g, h, i);
   }
 
   function escapeHtml(str) {
@@ -532,7 +535,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. 300-TERM ENCYCLOPEDIA (7 DISCIPLINES + INSTANT SEARCH + MASTERY)
+     6. 550-TERM ENCYCLOPEDIA (11 DISCIPLINES + LEVEL FILTER + ELI5 + MASTERY)
      ------------------------------------------------------------------------ */
   function initGlossary() {
     const ledger = document.getElementById("terms-ledger");
@@ -541,6 +544,7 @@
 
     const searchInput = document.getElementById("glossary-search");
     const filterBtns = document.querySelectorAll(".filter-btn[data-cat]");
+    const levelBtns = document.querySelectorAll(".filter-btn[data-level-filter]");
     const countNote = document.getElementById("terms-count-note");
     const progressText = document.getElementById("mastery-text");
     const progressFill = document.getElementById("mastery-fill");
@@ -549,6 +553,7 @@
     const allBtn = document.getElementById("glossary-all-btn");
 
     let activeCat = "all";
+    let activeLevel = "all";
     let query = "";
     let visibleLimit = 18;
     let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTERED) || "[]"));
@@ -573,12 +578,13 @@
 
       const filtered = terms.filter((item) => {
         if (activeCat !== "all" && item.cat !== activeCat) return false;
+        if (activeLevel !== "all" && item.level !== activeLevel) return false;
         if (!q) return true;
-        const hay = `${item.en} ${item.bg} ${item.defBg} ${item.defEn} ${item.tipBg} ${item.tipEn}`.toLowerCase();
+        const hay = `${item.en} ${item.bg} ${item.defBg} ${item.defEn} ${item.tipBg} ${item.tipEn} ${item.eli5En || ""} ${item.eli5Bg || ""} ${item.level || ""}`.toLowerCase();
         return hay.includes(q);
       });
 
-      const shown = q || activeCat !== "all" ? filtered : filtered.slice(0, visibleLimit);
+      const shown = q || activeCat !== "all" || activeLevel !== "all" ? filtered : filtered.slice(0, visibleLimit);
 
       if (countNote) countNote.textContent = `${shown.length} / ${filtered.length}`;
       if (moreWrap) moreWrap.style.display = shown.length < filtered.length ? "flex" : "none";
@@ -590,6 +596,9 @@
 
       const catKeyMap = {
         frameworks: "catFrameworks",
+        backend: "catBackend",
+        devops: "catDevops",
+        aieng: "catAiEng",
         graphic: "catGraphic",
         web: "catWeb",
         uiux: "catUiux",
@@ -599,10 +608,23 @@
         icm: "catIcm"
       };
 
+      const lvlKeyMap = {
+        newbie: "lvlNewbie",
+        junior: "lvlJunior",
+        senior: "lvlSenior"
+      };
+
       ledger.innerHTML = shown
         .map((item) => {
           const isDone = mastered.has(item.id);
           const localizedCat = catKeyMap[item.cat] ? t(catKeyMap[item.cat], item.catLabelEn) : (showBg ? item.catLabelBg : item.catLabelEn);
+          const lvlBadge = item.level
+            ? `<span class="level-dot level-${escapeHtml(item.level)}">${escapeHtml(t(lvlKeyMap[item.level] || "", item.level))}</span>`
+            : "";
+          const eli5Text = showBg ? (item.eli5Bg || item.eli5En || "") : (item.eli5En || "");
+          const eli5Block = eli5Text
+            ? `<p class="term-eli5"><strong>${escapeHtml(t("eli5Tag", "THINK OF IT LIKE:"))}</strong> ${escapeHtml(eli5Text)}</p>`
+            : "";
           return `
           <article class="term-item${isDone ? " is-mastered" : ""}" data-term-id="${escapeHtml(item.id)}">
             <div class="term-head">
@@ -611,6 +633,7 @@
                 ${showBg ? `<span class="term-bg">${escapeHtml(item.bg)}</span>` : ""}
               </div>
               <div class="term-meta">
+                ${lvlBadge}
                 <span class="term-cat">${escapeHtml(localizedCat)}</span>
                 <button
                   type="button"
@@ -625,6 +648,7 @@
               </div>
             </div>
             <div class="term-defs">
+              ${eli5Block}
               ${showBg ? `<p class="term-def-bg">${escapeHtml(item.defBg)}</p>` : ""}
               <p class="term-def-en">${escapeHtml(item.defEn)}</p>
             </div>
@@ -656,6 +680,14 @@
       btn.addEventListener("click", () => {
         activeCat = btn.dataset.cat;
         filterBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+        render();
+      });
+    });
+
+    levelBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeLevel = btn.dataset.levelFilter;
+        levelBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
         render();
       });
     });

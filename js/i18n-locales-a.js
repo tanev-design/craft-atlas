@@ -12,11 +12,21 @@
       /* Navigation & Common */
       skipLink: "Zum Inhalt springen",
       navAtlas: "Atlas",
+      navGodMode: "God-Mode-Guide",
+      catBackend: "Backend & Systeme",
+      catDevops: "Sicherheit, Git & DevOps",
+      catAiEng: "KI-Eng & Senior",
+      eli5Tag: "STELL ES DIR VOR WIE:",
+      lvlLabel: "LEVEL:",
+      lvlAll: "Alle Level",
+      lvlNewbie: "Einsteiger",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Visuelle Labore",
       navAiPrompts: "KI-Prompts",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glossar (400)",
+      navGlossary: "Glossar (550)",
       navRoadmap: "Lernplan",
       themeTitle: "Dunkles / Helles Design wechseln",
       chooseLangLabel: "Sprache wählen",
@@ -26,12 +36,12 @@
       heroBadgeNew: "NEU",
       heroPill: "30 Schritt-für-Schritt-Prompts für produktionsreife Websites ->",
       heroTitle: "Der visuelle Handwerks-Atlas für KI-Webdesigner",
-      heroLead: "Meistere 400 praxisnahe Begriffe aus Grafikdesign, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe-Sicherheit und SEO/AIO/GEO – ganz ohne manuelles Coden.",
+      heroLead: "Meistere 550 praxisnahe Begriffe aus Grafikdesign, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe-Sicherheit und SEO/AIO/GEO – ganz ohne manuelles Coden.",
       heroCopyPill: "$ 1-Zeilen-Produktionsspezifikation kopieren",
       ctaLabs: "9 visuelle Labore öffnen",
       ctaPrompts: "30 Produktions-Prompts",
       ctaRoadmap: "Schritt-für-Schritt-Plan",
-      ctaGlossary: "Zurück zum Glossar (400)",
+      ctaGlossary: "Zurück zum Glossar (550)",
       copiedShort: "Kopiert!",
 
       /* Hero Showcase */
@@ -123,7 +133,7 @@
       forkWin5: "Vollständiges SEO/AIO/GEO + Vercel/Cloudflare-Sicherheitsheader",
 
       /* Disciplines */
-      catAll: "Alle (400)",
+      catAll: "Alle (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Grafikdesign",
       catWeb: "Web & Motion",
@@ -298,12 +308,12 @@
       mxSxoKpi: "Conversion-Rate (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Vollständige Enzyklopädie: 400 Handwerks- & Stack-Begriffe",
-      glossarySub: "Durchsuche 400 echte Konzepte aus Grafikdesign, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech-Designsystemen, Supabase RLS, Stripe und SEO/AIO/GEO.",
-      searchPlaceholder: "400 Begriffe durchsuchen: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Vollständige Enzyklopädie: 550 Handwerks- & Stack-Begriffe",
+      glossarySub: "Durchsuche 550 echte Konzepte aus Grafikdesign, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech-Designsystemen, Supabase RLS, Stripe und SEO/AIO/GEO.",
+      searchPlaceholder: "550 Begriffe durchsuchen: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "GEMEISTERT",
       loadMore: "Weitere Begriffe laden",
-      showAll: "Alle 400 anzeigen",
+      showAll: "Alle 550 anzeigen",
       practiceTag: "PRAXIS / KI:",
       emptyTerms: "Keine passenden Begriffe gefunden für",
 
@@ -342,7 +352,7 @@
       errDesc: "Diese URL existiert nicht. Saubere Produktions-Architektur liefert einen echten 404-Status mit sofortiger Theme-Parität und klaren Wegen zurück auf die Website.",
       errBack: "Zurück zu Craft Atlas",
 
-      nonBgNotice: "Hinweis: Die Benutzeroberfläche, die 9 Labore, das Launch Gate, die FAQs, Prompt-Titel/Erklärungen sowie die Phasenübersicht des Lernplans sind vollständig auf Deutsch. Die technischen Prompt-Templates und die 400 Fachdefinitionen im Glossar bleiben bewusst im präzisen internationalen Englisch.",
+      nonBgNotice: "Hinweis: Die Benutzeroberfläche, die 9 Labore, das Launch Gate, die FAQs, Prompt-Titel/Erklärungen sowie die Phasenübersicht des Lernplans sind vollständig auf Deutsch. Die technischen Prompt-Templates und die 550 Fachdefinitionen im Glossar bleiben bewusst im präzisen internationalen Englisch.",
 
       /* Dynamic Audit Rows (Story 1) */
       auditBefore: [
@@ -546,11 +556,21 @@
       /* Navigation & Common */
       skipLink: "Saltar al contenido",
       navAtlas: "Atlas",
+      navGodMode: "Guía God-Mode",
+      catBackend: "Backend y Sistemas",
+      catDevops: "Seguridad, Git y DevOps",
+      catAiEng: "IA Eng y Senior",
+      eli5Tag: "PIÉNSALO COMO:",
+      lvlLabel: "NIVEL:",
+      lvlAll: "Todos los niveles",
+      lvlNewbie: "Principiante",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Laboratorios",
       navAiPrompts: "Prompts IA",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glosario (400)",
+      navGlossary: "Glosario (550)",
       navRoadmap: "Hoja de ruta",
       themeTitle: "Cambiar tema oscuro / claro",
       chooseLangLabel: "Elegir idioma",
@@ -560,12 +580,12 @@
       heroBadgeNew: "NUEVO",
       heroPill: "30 prompts paso a paso para sitios web de producción ->",
       heroTitle: "El atlas visual de oficio para diseñadores web con IA",
-      heroLead: "Domina 400 términos reales de diseño gráfico, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, seguridad en Supabase/Stripe y SEO/AIO/GEO sin escribir código a mano.",
+      heroLead: "Domina 550 términos reales de diseño gráfico, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, seguridad en Supabase/Stripe y SEO/AIO/GEO sin escribir código a mano.",
       heroCopyPill: "$ Copiar especificación maestra de producción en 1 línea",
       ctaLabs: "Abrir 9 laboratorios visuales",
       ctaPrompts: "30 prompts de producción",
       ctaRoadmap: "Plan paso a paso",
-      ctaGlossary: "Volver al glosario (400)",
+      ctaGlossary: "Volver al glosario (550)",
       copiedShort: "¡Copiado!",
 
       /* Hero Showcase */
@@ -657,7 +677,7 @@
       forkWin5: "SEO/AIO/GEO completo + cabeceras de seguridad para Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Todos (400)",
+      catAll: "Todos (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Diseño Gráfico",
       catWeb: "Web y Motion",
@@ -832,12 +852,12 @@
       mxSxoKpi: "Tasa de conversión (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Enciclopedia completa: 400 términos de oficio y stack",
-      glossarySub: "Explora 400 conceptos reales de diseño gráfico, Next.js App Router, GSAP, Tailwind v4, Three.js, sistemas de diseño Big Tech, Supabase RLS, Stripe y SEO/AIO/GEO.",
-      searchPlaceholder: "Buscar entre 400 términos: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Enciclopedia completa: 550 términos de oficio y stack",
+      glossarySub: "Explora 550 conceptos reales de diseño gráfico, Next.js App Router, GSAP, Tailwind v4, Three.js, sistemas de diseño Big Tech, Supabase RLS, Stripe y SEO/AIO/GEO.",
+      searchPlaceholder: "Buscar entre 550 términos: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "DOMINADOS",
       loadMore: "Cargar más términos",
-      showAll: "Mostrar los 400",
+      showAll: "Mostrar los 550",
       practiceTag: "EN PRÁCTICA / IA:",
       emptyTerms: "No hay términos que coincidan con",
 
@@ -876,7 +896,7 @@
       errDesc: "Esta URL no existe. Una arquitectura limpia de producción devuelve un estado 404 real con paridad instantánea de tema y rutas claras de regreso.",
       errBack: "Volver a Craft Atlas",
 
-      nonBgNotice: "Nota: La interfaz, los 9 laboratorios, el Launch Gate, las preguntas frecuentes, los títulos/explicaciones de los prompts y el resumen de la hoja de ruta están traducidos al español. Las plantillas técnicas de prompts y las 400 definiciones detalladas del glosario permanecen en inglés técnico estándar.",
+      nonBgNotice: "Nota: La interfaz, los 9 laboratorios, el Launch Gate, las preguntas frecuentes, los títulos/explicaciones de los prompts y el resumen de la hoja de ruta están traducidos al español. Las plantillas técnicas de prompts y las 550 definiciones detalladas del glosario permanecen en inglés técnico estándar.",
 
       /* Dynamic Audit Rows (Story 1) */
       auditBefore: [
@@ -1080,11 +1100,21 @@
       /* Navigation & Common */
       skipLink: "Aller au contenu",
       navAtlas: "Atlas",
+      navGodMode: "Guide God-Mode",
+      catBackend: "Backend & Systèmes",
+      catDevops: "Sécurité, Git & DevOps",
+      catAiEng: "IA Eng & Senior",
+      eli5Tag: "IMAGINEZ-LE COMME :",
+      lvlLabel: "NIVEAU :",
+      lvlAll: "Tous niveaux",
+      lvlNewbie: "Débutant",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Laboratoires",
       navAiPrompts: "Prompts IA",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glossaire (400)",
+      navGlossary: "Glossaire (550)",
       navRoadmap: "Feuille de route",
       themeTitle: "Basculer thème sombre / clair",
       chooseLangLabel: "Choisir la langue",
@@ -1094,12 +1124,12 @@
       heroBadgeNew: "NOUVEAU",
       heroPill: "30 prompts étape par étape pour sites web de production ->",
       heroTitle: "L'atlas visuel du savoir-faire pour designers web IA",
-      heroLead: "Maîtrisez 400 notions concrètes en design graphique, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, sécurité Supabase/Stripe et SEO/AIO/GEO sans écrire de code à la main.",
+      heroLead: "Maîtrisez 550 notions concrètes en design graphique, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, sécurité Supabase/Stripe et SEO/AIO/GEO sans écrire de code à la main.",
       heroCopyPill: "$ Copier la spécification de production en 1 ligne",
       ctaLabs: "Ouvrir les 9 laboratoires",
       ctaPrompts: "30 prompts de production",
       ctaRoadmap: "Plan étape par étape",
-      ctaGlossary: "Retour au glossaire (400)",
+      ctaGlossary: "Retour au glossaire (550)",
       copiedShort: "Copié !",
 
       /* Hero Showcase */
@@ -1191,7 +1221,7 @@
       forkWin5: "SEO/AIO/GEO complet + en-têtes de sécurité Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Tout (400)",
+      catAll: "Tout (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Design Graphique",
       catWeb: "Web & Motion",
@@ -1366,12 +1396,12 @@
       mxSxoKpi: "Taux de conversion (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Encyclopédie complète : 400 termes de métier & stack",
-      glossarySub: "Explorez 400 concepts réels en design graphique, Next.js App Router, GSAP, Tailwind v4, Three.js, design systems Big Tech, Supabase RLS, Stripe et SEO/AIO/GEO.",
-      searchPlaceholder: "Rechercher parmi 400 termes : Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Encyclopédie complète : 550 termes de métier & stack",
+      glossarySub: "Explorez 550 concepts réels en design graphique, Next.js App Router, GSAP, Tailwind v4, Three.js, design systems Big Tech, Supabase RLS, Stripe et SEO/AIO/GEO.",
+      searchPlaceholder: "Rechercher parmi 550 termes : Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "MAÎTRISÉS",
       loadMore: "Charger plus de termes",
-      showAll: "Tout afficher (400)",
+      showAll: "Tout afficher (550)",
       practiceTag: "EN PRATIQUE / IA :",
       emptyTerms: "Aucun terme correspondant pour",
 
@@ -1410,7 +1440,7 @@
       errDesc: "Cette URL n'existe pas. Une architecture de production propre renvoie un véritable code 404 avec parité immédiate de thème et des liens clairs pour revenir sur le site.",
       errBack: "Retour à Craft Atlas",
 
-      nonBgNotice: "Note : L'interface, les 9 laboratoires, le Launch Gate, la FAQ, les titres/explications des prompts et l'aperçu de la feuille de route sont traduits en français. Les modèles techniques de prompts et les 400 définitions détaillées du glossaire restent en anglais technique standard.",
+      nonBgNotice: "Note : L'interface, les 9 laboratoires, le Launch Gate, la FAQ, les titres/explications des prompts et l'aperçu de la feuille de route sont traduits en français. Les modèles techniques de prompts et les 550 définitions détaillées du glossaire restent en anglais technique standard.",
 
       /* Dynamic Audit Rows (Story 1) */
       auditBefore: [
@@ -1614,11 +1644,21 @@
       /* Navigation & Common */
       skipLink: "Vai al contenuto",
       navAtlas: "Atlante",
+      navGodMode: "Guida God-Mode",
+      catBackend: "Backend e Sistemi",
+      catDevops: "Sicurezza, Git e DevOps",
+      catAiEng: "AI Eng e Senior",
+      eli5Tag: "IMMAGINALO COME:",
+      lvlLabel: "LIVELLO:",
+      lvlAll: "Tutti i livelli",
+      lvlNewbie: "Principiante",
+      lvlJunior: "Junior",
+      lvlSenior: "Senior",
       navLabs: "Laboratori",
       navAiPrompts: "Prompt IA",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glossario (400)",
+      navGlossary: "Glossario (550)",
       navRoadmap: "Percorso",
       themeTitle: "Cambia tema scuro / chiaro",
       chooseLangLabel: "Scegli lingua",
@@ -1628,12 +1668,12 @@
       heroBadgeNew: "NUOVO",
       heroPill: "30 prompt passo passo per siti web pronti per la produzione ->",
       heroTitle: "L'atlante visivo del mestiere per web designer IA",
-      heroLead: "Padroneggia 400 concetti reali tra graphic design, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, sicurezza Supabase/Stripe e SEO/AIO/GEO senza scrivere codice a mano.",
+      heroLead: "Padroneggia 550 concetti reali tra graphic design, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, sicurezza Supabase/Stripe e SEO/AIO/GEO senza scrivere codice a mano.",
       heroCopyPill: "$ Copia la specifica di produzione in 1 riga",
       ctaLabs: "Apri i 9 laboratori visivi",
       ctaPrompts: "30 prompt di produzione",
       ctaRoadmap: "Piano passo passo",
-      ctaGlossary: "Torna al glossario (400)",
+      ctaGlossary: "Torna al glossario (550)",
       copiedShort: "Copiato!",
 
       /* Hero Showcase */
@@ -1725,7 +1765,7 @@
       forkWin5: "SEO/AIO/GEO completo + header di sicurezza Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Tutti (400)",
+      catAll: "Tutti (550)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Graphic Design",
       catWeb: "Web & Motion",
@@ -1900,12 +1940,12 @@
       mxSxoKpi: "Tasso di conversione (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Enciclopedia completa: 400 termini di mestiere & stack",
-      glossarySub: "Esplora 400 concetti reali tra graphic design, Next.js App Router, GSAP, Tailwind v4, Three.js, design system Big Tech, Supabase RLS, Stripe e SEO/AIO/GEO.",
-      searchPlaceholder: "Cerca tra 400 termini: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Enciclopedia completa: 550 termini di mestiere & stack",
+      glossarySub: "Esplora 550 concetti reali tra graphic design, Next.js App Router, GSAP, Tailwind v4, Three.js, design system Big Tech, Supabase RLS, Stripe e SEO/AIO/GEO.",
+      searchPlaceholder: "Cerca tra 550 termini: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "PADRONANZA",
       loadMore: "Carica altri termini",
-      showAll: "Mostra tutti i 400",
+      showAll: "Mostra tutti i 550",
       practiceTag: "IN PRATICA / IA:",
       emptyTerms: "Nessun termine trovato per",
 
@@ -1944,7 +1984,7 @@
       errDesc: "Questo URL non esiste. Un'architettura di produzione pulita restituisce un vero stato 404 con parità immediata di tema e percorsi chiari per tornare al sito.",
       errBack: "Torna a Craft Atlas",
 
-      nonBgNotice: "Nota: L'interfaccia, i 9 laboratori, il Launch Gate, le FAQ, i titoli/spiegazioni dei prompt e la panoramica del percorso sono tradotti in italiano. I template tecnici dei prompt e le 400 definizioni dettagliate del glossario restano in inglese tecnico internazionale.",
+      nonBgNotice: "Nota: L'interfaccia, i 9 laboratori, il Launch Gate, le FAQ, i titoli/spiegazioni dei prompt e la panoramica del percorso sono tradotti in italiano. I template tecnici dei prompt e le 550 definizioni dettagliate del glossario restano in inglese tecnico internazionale.",
 
       /* Dynamic Audit Rows (Story 1) */
       auditBefore: [

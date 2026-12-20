@@ -1,35 +1,47 @@
 ﻿# Craft Atlas
 
-**Free, open-source visual guide, 400-term encyclopedia, 9 precision interactive visual laboratories, Interactive Production Launch Gate, 30 live-customizable step-by-step production website AI prompts, and 7-phase self-study roadmap for modern AI-native web designers.**
+**Free, open-source 14-language full-stack visual hub: 550 craft & senior engineering terms with 3-second ELI5 analogies, a 10-step animated Zero-to-God-Mode tutorial, 9 interactive visual laboratories, an Interactive Production Launch Gate, 30 live-customizable production AI prompts, 7-phase curriculum, and the open-source `craft-godmode` auto-routing Agent Skill.**
 
-Styled in a **Mineral Paper + Glacial Cobalt Horizon** design language with a **Zero-FOUC Abyssal Blueprint Dark Theme** across every page. Built so anyone can master real design craft, modern web standards, performance optimization, security headers, and senior AI direction for free.
+Styled in a **Mineral Paper + Glacial Cobalt Horizon** design language with a **Zero-FOUC Abyssal Blueprint Dark Theme** across every page. Built so total beginners, juniors, and senior builders alike can master modern design, full-stack engineering, security, AI agents, and production shipping for free.
 
 ---
 
 ## What Is Inside
 
-- **Zero-FOUC Light & Obsidian Dark Theme Engine**
-  - Synchronous `<head>` boot script + `pageshow` (`bfcache`) + multi-tab `storage` sync + theme-native SVGs across every page (`index.html`, `prompts.html`, `roadmap.html`, `404.html`).
-- **Atmospheric Hero Showcase, Interactive Craft Stories & Prompt Fork**
-  - 4-tab frosted interactive hero preview, concentric card-in-card stories with live **Round 1 FAIL -> Round 2 PASS** self-check toggle, live **Speed & Conversion Telemetry** chart, and **Vague vs. Production Prompt** comparison fork.
+- **Zero-to-God-Mode Animated Tutorial (`godmode.html`)**
+  - 10 live interactive visual tutorials covering how the internet works (animated packet simulator), HTML/CSS/JS layers, Git commit & rollback graph, Visual Craft morph slider, Redis Cache vs. Postgres DB speed race, interactive Security Attack Defense Arena (SQLi, XSS, IDOR, Fake Stripe), 5-Step Senior Debugging Loop, animated CI/CD pipeline runner, Context Rot vs. Progressive Disclosure, and a live `craft-godmode` Auto-Routing Simulator.
+  - Built-in Experience Level Selector (`All`, `Total Newbie`, `Junior -> Mid`, `Senior / God-Mode`) + localStorage XP tracker.
+- **Open-Source Auto-Routing Skill (`skills/craft-godmode/`)**
+  - A unique 3-tier Progressive Disclosure Agent Skill (`SKILL.md` 39-line router + 8 focused on-demand engineering playbooks in `references/01-*.md`..`08-*.md`).
+  - Users write one plain-English prompt and the agent auto-detects the stack and loads ONLY the 1–3 exact playbooks needed, saving 65–88% context tokens and preventing Context Rot.
+  - Compatible with Antigravity, Claude Code, Cursor, Codex, Windsurf, and any Agent Skills-compatible coding assistant.
+- **550-Term Full-Stack & Design Encyclopedia (`index.html#encyclopedia`)**
+  - Covers 11 disciplines: **Backend & Systems**, **Security, Git & DevOps**, **AI Engineering & Senior Mindset**, **Next.js / GSAP / 3D**, **Graphic Design**, **Web & Motion**, **UI / UX & CRO**, **Technical SEO**, **AIO / GEO / CEO**, **Production & AI**, and **Workspace / ICM**.
+  - Features **3-second plain-English & Bulgarian ELI5 analogies ("Think of it like...")** and **Experience Level filters (`Newbie`, `Junior`, `Senior`)**.
+- **Zero-FOUC Light & Abyssal Blueprint Dark Theme Engine**
+  - Synchronous `<head>` boot script + `pageshow` (`bfcache`) + multi-tab `storage` sync + theme-native SVGs across every page (`index.html`, `godmode.html`, `prompts.html`, `roadmap.html`, `404.html`).
 - **9 Interactive Visual Laboratories (`index.html#labs`)**
-  1. **Typography Anatomy & Print Prepress** (live Canvas-measured glyph guides + 3mm Bleed / Safe Area)
-  2. **CSS Box Model & Responsive Grid** (`border-box` vs `content-box` + 12 / 8 / 4 column simulator)
-  3. **60-30-10 Color Balance & WCAG 2.2 Contrast** (live UI preview + exact W3C luminance calculator)
-  4. **Gestalt Psychology, Fitts's Law & Design Tokens** (6 dark/light-safe Gestalt diagrams + 20px vs 44px targets)
-  5. **SEO -> AIO -> GEO -> CEO/SXO & Core Web Vitals** (intent pipeline + exact `LCP`, `INP`, `CLS` gauges)
-  6. **Flexbox vs. CSS Grid Sandbox** (live 1D Flex / 2D Bento toggle + CSS output)
-  7. **Easing Curves & Motion Race Track** (`linear`, `ease-in`, `ease-out`, tactile spring overshoot)
-  8. **Visual Hierarchy & CRO Before/After** (equal-weight clutter vs. Von Restorff focal tier)
-  9. **Live OKLCH Palette & Light/Dark Token Generator** (hue & chroma sliders + 1-click Copy CSS)
+  1. Typography Anatomy & Print Prepress
+  2. CSS Box Model & Responsive Grid
+  3. 60-30-10 Color Balance & WCAG 2.2 Contrast
+  4. Gestalt Psychology, Fitts's Law & Design Tokens
+  5. SEO -> AIO -> GEO -> CEO/SXO & Core Web Vitals
+  6. Flexbox vs. CSS Grid Sandbox
+  7. Easing Curves & Motion Race Track
+  8. Visual Hierarchy & CRO Before/After
+  9. Live OKLCH Palette & Light/Dark Token Generator
 - **Interactive Production Launch Gate (`index.html#launch-gate`)**
-  - 16 real pre-launch checks (Visual/Theme, Core Web Vitals, SEO/AIO/GEO, Security Headers CSP/HSTS/X-Frame) with live Readiness Score (`0-100%`) and 1-click **"Copy AI Fix Prompt for Unchecked Gates"**.
+  - 16 pre-launch engineering checks with live Readiness Score (`0-100%`) and 1-click **"Copy AI Fix Prompt for Unchecked Gates"**.
 - **30 Step-by-Step Production Website Prompts (`prompts.html`)**
-  - Organized across 6 workflow stages (`01. Mesmerizing Build` -> `06. Production & Launch`) with a **Live Project Variable Customizer** (`[PROJECT]`, `[NICHE]`, `[AUDIENCE]`, `[MOOD]`) updating all 30 prompts in real time.
-- **400-term Interactive Encyclopedia (`index.html#encyclopedia`)**
-  - Includes 136 deep 2026 & modern stack terms: Next.js App Router (RSC, PPR, `use cache`, `next/og`), Free GSAP Suite (`ScrollTrigger`, `SplitText`, `Flip`, `ScrollSmoother`), Lenis, Motion, Three.js/R3F (Draco, KTX2, `dispose()`), Tailwind CSS v4 (`@theme`), Astro Islands, Radix/shadcn, Apple HIG, Material 3, Stripe, Linear, Shopify Polaris, C.R.A.P., Supabase RLS, Stripe Idempotent Webhooks, Resend, Playwright CI, plus OKLCH, Container Queries, Scroll-Driven Animations, View Transitions, Subgrid, Native Popover, Anti-FOUC, `bfcache`, CSP, HSTS, `OAI-SearchBot`/`PerplexityBot`, Optimistic UI, and Skeleton Loaders.
+  - Organized across 7 workflow stages with a **Live Project Variable Customizer** (`[PROJECT]`, `[NICHE]`, `[AUDIENCE]`, `[MOOD]`).
 - **14 Languages + 7-Phase Curriculum (`roadmap.html`)**
   - Default `EN`, plus `BG`, `DE`, `ES`, `FR`, `IT`, `PT`, `NL`, `PL`, `TR`, `EL`, `RO`, `UK`, `JA` with crisp inline SVG flags.
+
+---
+
+## Install the `craft-godmode` Skill
+
+Copy `skills/craft-godmode/` into your agent's global skills folder (e.g. `~/.gemini/config/skills/craft-godmode/`, `~/.claude/skills/craft-godmode/`, or `.cursor/skills/craft-godmode/`), or read [skills/craft-godmode/README.md](skills/craft-godmode/README.md).
 
 ---
 
@@ -41,24 +53,13 @@ npx serve . -p 4400
 python -m http.server 4400
 ```
 
-Then open `http://127.0.0.1:4400/`.
+Then open `http://127.0.0.1:4400/` or `http://127.0.0.1:4400/godmode.html`.
 
 ---
 
 ## Enabling Optional Donation Links
 
 Edit `js/config.js` (`window.CRAFT_CONFIG.donations`). Empty strings stay hidden automatically so no broken links ever appear.
-
----
-
-## Official Standards & Open References
-
-- MDN Web Docs (HTML, Modern CSS, Layout, Accessibility)
-- Google web.dev & Google Search Central (Core Web Vitals, SEO, Structured Data)
-- W3C WCAG 2.2 (Contrast, Keyboard Focus, Target Size)
-- Laws of UX (Fitts, Hick, Jakob, Gestalt, Von Restorff)
-- Schema.org (JSON-LD `@graph` Entity Markup)
-- Practical Typography & Figma Learn
 
 ---
 

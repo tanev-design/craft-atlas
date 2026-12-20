@@ -1,15 +1,16 @@
 # Craft Atlas
-> Free, open-source 14-language visual guide, 400-term craft & modern stack encyclopedia, 9 interactive visual laboratories, Interactive Production Launch Gate, 30 live-customizable step-by-step production website AI prompts, 34 official docs references, and 7-phase curriculum.
+> Free, open-source 14-language full-stack visual hub: 550 craft & senior engineering terms with ELI5 analogies and experience levels, a 10-step animated Zero-to-God-Mode tutorial, 9 interactive visual laboratories, Interactive Production Launch Gate, 30 live-customizable step-by-step production prompts, 34 official docs references, 7-phase curriculum, and the open-source `craft-godmode` auto-routing Agent Skill.
 
 ## Core Pages
-- [Home: Atmospheric Showcase, Interactive Craft Stories, 9 Visual Labs, Launch Gate, 400-Term Encyclopedia & 34 Official Docs](/index.html)
+- [Home: Atmospheric Showcase, Interactive Craft Stories, 9 Visual Labs, Launch Gate, 550-Term Encyclopedia & 34 Official Docs](/index.html)
+- [Zero-to-God-Mode Guide: 10 Animated Visual Tutorials & Live craft-godmode Auto-Routing Skill Simulator](/godmode.html)
 - [Prompt Studio: 30 Live-Customizable Step-by-Step Production Prompts](/prompts.html)
 - [7-Phase Zero-to-Production Self-Study Roadmap](/roadmap.html)
+- [Open-Source Auto-Routing Skill: craft-godmode SKILL.md](/skills/craft-godmode/SKILL.md)
 
-## Disciplines Covered (400 Terms)
-- Next.js 15/16 App Router (RSC, Server Actions, use cache, PPR, next/image, next/font, Metadata API, next/og)
-- Free GSAP Suite (ScrollTrigger, SplitText, Flip, ScrollSmoother, MorphSVG, DrawSVG), Lenis, Motion & Three.js/R3F/WebGL
-- Tailwind CSS v4 (@theme), Astro Islands, Radix UI / shadcn/ui, Modern CSS (@layer, :has(), OKLCH, Subgrid, Container Queries)
-- Big-Tech Design Systems & Senior Community Rules (Apple HIG, Material 3, Stripe, Linear, Shopify Polaris, C.R.A.P., 8px scale)
-- Full-Stack Production Infrastructure (Supabase RLS, Stripe Idempotent Webhooks, Resend, Cloudflare, Vercel, Security Headers, Playwright CI)
-- Graphic Craft, UI/UX Psychology, WCAG 2.2 AA, Core Web Vitals, SEO, AIO & GEO
+## Disciplines Covered (550 Terms)
+- Backend, APIs, Databases & Distributed Systems (HTTP/HTTPS, DNS, TLS, REST, GraphQL, Postgres Indexes, ACID, N+1, Redis, WebSockets, Queues, Rate Limiting, Circuit Breaker, Microservices vs. Modular Monolith)
+- Security, Git, DevOps & Testing (Git Branch/Rebase/Bisect/Reflog, AuthN vs AuthZ, OAuth 2.0/OIDC, JWT, OWASP Top 10, SQLi, XSS, CSRF, IDOR, CSP, Docker, CI/CD, Playwright E2E, OpenTelemetry, SLO/Error Budgets)
+- AI Engineering, Agentic Systems & Senior Craft (Tokens, Context Rot, Progressive Disclosure, RAG, Embeddings, MCP, Tool Calling, Evals, Prompt Injection, Binary-Search Debugging, ADRs, Tech Debt, YAGNI)
+- Next.js 15/16 App Router, Free GSAP Suite, Lenis, Motion, Three.js/R3F/WebGL, Tailwind CSS v4, Astro Islands, Radix UI / shadcn/ui
+- Graphic Craft, Big-Tech Design Systems, UI/UX Psychology, WCAG 2.2 AA, Core Web Vitals, SEO, AIO & GEO

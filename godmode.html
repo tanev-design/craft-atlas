@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+      } catch(e) {}
+    })();
+  </script>
+  <title>Zero to God-Mode Developer | Interactive Animated Tutorial &amp; Auto-Routing Skill | Craft Atlas</title>
+  <meta name="description" content="Interactive 10-step animated visual tutorial taking total beginners, juniors, and seniors to God-Mode full-stack and AI engineering, plus the open-source craft-godmode auto-routing skill.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/godmode.css">
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
+            <line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span>Craft Atlas</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="/" class="nav-link" data-i18n="navAtlas">Atlas</a></li>
+          <li><a href="godmode.html" class="nav-link" aria-current="page" data-i18n="navGodMode">God-Mode Guide</a></li>
+          <li><a href="/#labs" class="nav-link" data-i18n="navLabs">Visual Labs</a></li>
+          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Prompts</a></li>
+          <li><a href="/#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (550)</a></li>
+          <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"></span>
+            <span id="lang-trigger-name">English</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HERO + INTERACTIVE SKILL LEVEL SELECTOR ==================== -->
+    <section class="hero-atmosphere hero-compact">
+      <div class="container hero-inner">
+        <a href="#skill-router" class="hero-pill">
+          <span class="hero-pill-badge">OPEN SKILL</span>
+          <span>Try the Auto-Routing craft-godmode Skill Engine &rarr;</span>
+        </a>
+
+        <h1 class="hero-title" style="max-width:19ch;">From total newbie to God-Mode developer</h1>
+        <p class="hero-lead">10 live animated visual tutorials covering how the web, Git, design systems, APIs, databases, security, debugging, CI/CD, and AI agents actually work, explained so simply anyone grasps them in 30 seconds.</p>
+
+        <div class="gm-level-bar" role="group" aria-label="Choose your current experience level">
+          <button type="button" class="gm-level-btn is-active" data-gm-level="all" aria-pressed="true">
+            <span class="gm-level-tag">FULL PATH</span>
+            <span class="gm-level-name">All 10 Steps</span>
+            <span class="gm-level-hint">Complete animated journey</span>
+          </button>
+          <button type="button" class="gm-level-btn" data-gm-level="newbie" aria-pressed="false">
+            <span class="gm-level-tag">LEVEL 0</span>
+            <span class="gm-level-name">Total Newbie</span>
+            <span class="gm-level-hint">Steps 01 to 03: Web &amp; Git</span>
+          </button>
+          <button type="button" class="gm-level-btn" data-gm-level="junior" aria-pressed="false">
+            <span class="gm-level-tag">LEVEL 1 TO 2</span>
+            <span class="gm-level-name">Junior &rarr; Mid</span>
+            <span class="gm-level-hint">Steps 04 to 06: UI, APIs, Security</span>
+          </button>
+          <button type="button" class="gm-level-btn" data-gm-level="senior" aria-pressed="false">
+            <span class="gm-level-tag">LEVEL 3</span>
+            <span class="gm-level-name">Senior / God-Mode</span>
+            <span class="gm-level-hint">Steps 07 to 10: Debug, CI, AI Skill</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 10 ANIMATED INTERACTIVE TUTORIAL STEPS ==================== -->
+    <section class="section-block" style="padding-top:32px;">
+      <div class="container">
+        <div class="gm-xp-bar">
+          <div class="progress-strip" style="box-shadow:none;padding:0;" aria-live="polite">
+            <span>TUTORIAL XP</span>
+            <div class="progress-track"><div id="gm-xp-fill" class="progress-fill"></div></div>
+            <span id="gm-xp-text">0/10 (0%)</span>
+          </div>
+          <span id="gm-xp-rank" class="status-chip chip-pass">START YOUR JOURNEY</span>
+        </div>
+
+        <div class="gm-chapters">
+          <!-- STEP 01 -->
+          <article class="gm-chapter" data-level="newbie">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 01</span><span class="gm-level-pill">Total Newbie</span></div>
+              <h2>How the Internet &amp; Every Website Actually Works</h2>
+              <p class="gm-eli5"><strong>Think of it like ordering food:</strong> Your browser is the table, DNS is the address book, the API server is the waiter, and the database is the kitchen fridge.</p>
+              <p class="gm-desc">Every website or app in the world, from a tiny bakery page to Netflix, follows this exact 5-hop loop in under 150 milliseconds.</p>
+              <ul class="gm-takeaways">
+                <li><strong>Frontend</strong> runs on the user's phone/laptop (visible UI).</li>
+                <li><strong>Backend</strong> runs on a secure server (auth, payments, secrets).</li>
+                <li><strong>Database</strong> remembers users, orders, and content permanently.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s01" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage gm-stage-dark">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Live Request Packet Simulator</span>
+                <button type="button" id="gm1-send" class="btn btn-ember" style="min-height:36px;padding:0 14px;font-size:12.5px;">Send HTTPS Request &rarr;</button>
+              </div>
+              <div id="gm1-track" class="packet-track">
+                <div id="gm1-dot" class="packet-dot" aria-hidden="true"></div>
+                <div class="packet-node"><strong>Browser</strong><span>Phone / PC</span></div>
+                <div class="packet-node"><strong>DNS + TLS</strong><span>IP + Lock</span></div>
+                <div class="packet-node"><strong>Edge CDN</strong><span>Fast Cache</span></div>
+                <div class="packet-node"><strong>API Server</strong><span>Logic + Auth</span></div>
+                <div class="packet-node"><strong>Postgres DB</strong><span>Saved Data</span></div>
+              </div>
+              <p id="gm1-log" class="gm-log">Click &quot;Send HTTPS Request&quot; to watch a real web request travel from your browser to the database and back.</p>
+            </div>
+          </article>
+
+          <!-- STEP 02 -->
+          <article class="gm-chapter" data-level="newbie">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 02</span><span class="gm-level-pill">Total Newbie</span></div>
+              <h2>The 3-Layer Frontend Mental Model</h2>
+              <p class="gm-eli5"><strong>Think of it like a human body:</strong> HTML is the skeleton (what exists), CSS is the wardrobe &amp; posture (how it looks), and JavaScript is the nervous system (what reacts).</p>
+              <p class="gm-desc">Even when AI writes React or Next.js for you, the browser ALWAYS turns everything back into these exact 3 layers.</p>
+              <ul class="gm-takeaways">
+                <li>Semantic <strong>HTML</strong> powers Google SEO &amp; screen readers.</li>
+                <li>Token-driven <strong>CSS</strong> controls dark mode, spacing, and mobile layout.</li>
+                <li>Lean <strong>JavaScript</strong> handles clicks, forms, and live data.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s02" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Toggle Layers Live</span>
+                <div class="gm-controls-row">
+                  <button type="button" id="gm2-css" class="seg-btn is-active" aria-pressed="true">CSS Styling: ON</button>
+                  <button type="button" id="gm2-js" class="seg-btn is-active" aria-pressed="true">JS Brain: ON</button>
+                </div>
+              </div>
+              <div id="gm2-demo" class="layer-demo-box">
+                <strong style="display:block;font-size:1rem;">Interactive Product Card</strong>
+                <p style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">Turn CSS off to see raw HTML structure. Turn JS off to feel static HTML without reactivity.</p>
+                <button type="button" id="gm2-action" class="layer-demo-btn">Like (0)</button>
+              </div>
+              <p id="gm2-log" class="gm-log"></p>
+            </div>
+          </article>
+
+          <!-- STEP 03 -->
+          <article class="gm-chapter" data-level="newbie">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 03</span><span class="gm-level-pill">Total Newbie</span></div>
+              <h2>Git: Your Infinite Undo Time Machine</h2>
+              <p class="gm-eli5"><strong>Think of it like video-game save slots:</strong> Before asking AI to make a big change, you save a checkpoint (commit). If anything breaks, you rewind in 1 second.</p>
+              <p class="gm-desc">Seniors never fear breaking code because Git remembers every line ever written, who changed it, and lets you test risky ideas on isolated branches.</p>
+              <ul class="gm-takeaways">
+                <li>Commit small working chunks before every major AI prompt.</li>
+                <li>Never commit <code>.env</code> secrets or API keys (lock them in <code>.gitignore</code>).</li>
+                <li>Use <code>git bisect</code> &amp; <code>git reflog</code> to rescue mistakes fast.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s03" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Live Commit &amp; Rollback Graph</span>
+                <div class="gm-controls-row">
+                  <button type="button" id="gm3-commit" class="seg-btn">+ Commit</button>
+                  <button type="button" id="gm3-break" class="seg-btn">Simulate AI Bug</button>
+                  <button type="button" id="gm3-rollback" class="seg-btn is-active">Rollback 1 Step</button>
+                </div>
+              </div>
+              <svg id="gm3-svg" class="git-graph-svg" viewBox="0 0 540 150" role="img" aria-label="Animated Git commit graph"></svg>
+              <p id="gm3-log" class="gm-log">Click &quot;Simulate AI Bug&quot;, then click &quot;Rollback 1 Step&quot; to see why Git makes coding fearless.</p>
+            </div>
+          </article>
+
+          <!-- STEP 04 -->
+          <article class="gm-chapter" data-level="junior">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 04</span><span class="gm-level-pill">Junior &rarr; Mid</span></div>
+              <h2>Visual Craft &amp; Design Systems in 4 Moves</h2>
+              <p class="gm-eli5"><strong>Think of it like architecture:</strong> Great UI isn't artistic talent: it's obeying 4 repeatable math rules: 8px spacing, 60-30-10 color restraint, concentric radii, and WCAG contrast.</p>
+              <p class="gm-desc">Drag the slider on the right from Level 0 (raw amateur box) to Level 3 (gallery-grade production component) to see how tiny numeric rules transform perception.</p>
+              <ul class="gm-takeaways">
+                <li>Use <code>R_inner = R_outer - padding</code> for concentric hardware polish.</li>
+                <li>Always boot Dark/Light theme synchronously in <code>&lt;head&gt;</code> (zero flash).</li>
+                <li>Check <code>390px</code> mobile &amp; <code>44px</code> touch targets on every build.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s04" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Visual Craft Morph Slider</span>
+                <input type="range" id="gm4-slider" min="0" max="3" step="1" value="0" style="max-width:190px;" aria-label="Craft polish level">
+              </div>
+              <div id="gm4-card" class="craft-morph-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <strong style="font-family:var(--font-display);font-size:1.05rem;">Monthly Revenue</strong>
+                  <span class="status-chip chip-pass">+24.8%</span>
+                </div>
+                <div style="font-family:var(--font-display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;margin:8px 0;">$48,920</div>
+                <p style="margin:0;font-size:13px;color:var(--muted);">Same exact data: notice how spacing, radius, shadow tint, and contrast change trust.</p>
+              </div>
+              <p id="gm4-log" class="gm-log"></p>
+            </div>
+          </article>
+
+          <!-- STEP 05 -->
+          <article class="gm-chapter" data-level="junior">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 05</span><span class="gm-level-pill">Junior &rarr; Mid</span></div>
+              <h2>Backend, Databases &amp; Why Caching Feels Like Magic</h2>
+              <p class="gm-eli5"><strong>Think of it like a desk vs. a warehouse:</strong> Fetching from Postgres every time is walking to the warehouse; Redis/Edge caching keeps hot answers right on your desk.</p>
+              <p class="gm-desc">Seniors design Postgres tables with proper foreign keys, B-tree indexes, cursor pagination, and background queues so apps stay blazing fast at 100,000 users.</p>
+              <ul class="gm-takeaways">
+                <li>Always index foreign keys (<code>user_id</code>, <code>slug</code>) and eliminate N+1 loops.</li>
+                <li>Validate 100% of API inputs at the boundary with <strong>Zod</strong>.</li>
+                <li>Offload slow tasks (emails, AI, webhooks) to background queues.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s05" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage gm-stage-dark">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Cache Hit vs. Unindexed DB Race</span>
+                <button type="button" id="gm5-race" class="btn btn-ember" style="min-height:36px;padding:0 14px;font-size:12.5px;">Run Speed Race &rarr;</button>
+              </div>
+              <div style="display:grid;gap:14px;">
+                <div class="race-lane">
+                  <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;"><span>Redis / Edge Cache</span><span style="color:#34d399;">12 ms</span></div>
+                  <div class="race-bar-wrap"><div id="gm5-bar-cache" class="race-bar-fill" style="background:#34d399;"></div></div>
+                </div>
+                <div class="race-lane">
+                  <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;"><span>Unindexed Full-Table DB Scan</span><span style="color:#fbbf24;">340 ms</span></div>
+                  <div class="race-bar-wrap"><div id="gm5-bar-db" class="race-bar-fill" style="background:#fbbf24;"></div></div>
+                </div>
+              </div>
+              <p id="gm5-log" class="gm-log">Click &quot;Run Speed Race&quot; to feel the 28x latency gap between a cached edge read and an unindexed database query.</p>
+            </div>
+          </article>
+
+          <!-- STEP 06 -->
+          <article class="gm-chapter" data-level="junior">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 06</span><span class="gm-level-pill">Junior &rarr; Mid</span></div>
+              <h2>Security &amp; Auth: Defending Real Users &amp; Money</h2>
+              <p class="gm-eli5"><strong>Think of it like an airport:</strong> Authentication checks your passport at the door; Authorization (RLS) checks whether your boarding pass matches Seat 14A.</p>
+              <p class="gm-desc">One exposed secret key or disabled Supabase RLS table can leak every customer record in 5 minutes. Click any simulated attack to inspect the exact defense.</p>
+              <ul class="gm-takeaways">
+                <li>Enable Postgres <strong>Row Level Security (RLS)</strong> on every public table.</li>
+                <li>Verify Stripe webhooks with <code>constructEvent()</code> + unique <code>event_id</code>.</li>
+                <li>Ship <strong>CSP, HSTS, X-Frame-Options, nosniff</strong> headers in production.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s06" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage gm-stage-dark">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Interactive Attack Defense Arena</span>
+                <div class="gm-controls-row">
+                  <button type="button" class="seg-btn" data-gm6-atk="sqli">SQLi</button>
+                  <button type="button" class="seg-btn" data-gm6-atk="xss">XSS</button>
+                  <button type="button" class="seg-btn" data-gm6-atk="idor">IDOR</button>
+                  <button type="button" class="seg-btn" data-gm6-atk="webhook">Fake Stripe</button>
+                </div>
+              </div>
+              <div class="shield-arena">
+                <div id="gm6-atk" class="shield-node" style="border-color:#f87171;color:#f87171;">Select Attack</div>
+                <div id="gm6-shield" class="shield-core" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div id="gm6-def" class="shield-node" style="border-color:#34d399;color:#34d399;">Active Shield</div>
+              </div>
+              <p id="gm6-log" class="gm-log">Click SQLi, XSS, IDOR, or Fake Stripe above to see how senior defenses neutralize each attack automatically.</p>
+            </div>
+          </article>
+
+          <!-- STEP 07 -->
+          <article class="gm-chapter" data-level="senior">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 07</span><span class="gm-level-pill">Senior</span></div>
+              <h2>Debugging Like a Senior (Zero Random Guessing)</h2>
+              <p class="gm-eli5"><strong>Think of it like a doctor:</strong> Juniors prescribe random pills hoping symptoms vanish; seniors inspect lab results, cut the search space in half, and cure the root cause.</p>
+              <p class="gm-desc">Click through the 5 stages of the Binary-Search Debugging Loop on the right: the exact method principal engineers use to solve &quot;impossible&quot; bugs in minutes.</p>
+              <ul class="gm-takeaways">
+                <li>Read the <em>actual</em> error line &amp; Network tab payload before editing anything.</li>
+                <li>Never stack band-aids (<code>!important</code>, arbitrary <code>setTimeout</code>).</li>
+                <li>Every fixed production bug earns a verification check so it stays dead.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s07" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Click Each Step of the Senior Debug Loop</span>
+              </div>
+              <div id="gm7-pipe" class="pipe-row">
+                <button type="button" class="pipe-step is-active" style="border:0;cursor:pointer;">1. Reproduce</button>
+                <button type="button" class="pipe-step" style="border:0;cursor:pointer;">2. Read Signal</button>
+                <button type="button" class="pipe-step" style="border:0;cursor:pointer;">3. Halve Space</button>
+                <button type="button" class="pipe-step" style="border:0;cursor:pointer;">4. Root Fix</button>
+                <button type="button" class="pipe-step" style="border:0;cursor:pointer;">5. Verify</button>
+              </div>
+              <p id="gm7-log" class="gm-log">1. REPRODUCE: Trigger the bug on demand with exact URL, viewport, and input. Never guess blindly.</p>
+            </div>
+          </article>
+
+          <!-- STEP 08 -->
+          <article class="gm-chapter" data-level="senior">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 08</span><span class="gm-level-pill">Senior</span></div>
+              <h2>CI/CD, Testing &amp; Zero-Downtime Production Launch</h2>
+              <p class="gm-eli5"><strong>Think of it like an airline pre-flight check:</strong> Automated robots verify syntax, mobile layout, security headers, and builds before a single passenger boards.</p>
+              <p class="gm-desc">Click &quot;Push to GitHub&quot; to watch how modern GitHub Actions + Vercel/Cloudflare pipelines deploy atomically with zero downtime and 1-second rollback.</p>
+              <ul class="gm-takeaways">
+                <li>Test critical flows with <strong>Playwright</strong> (1440px + 390px + a11y).</li>
+                <li>Always review changes on an isolated <strong>Preview URL</strong> first.</li>
+                <li>Attach <code>/api/health</code> uptime alerts, error tracking, and Search Console.</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s08" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Live CI/CD Pipeline Simulation</span>
+                <button type="button" id="gm8-deploy" class="btn btn-primary" style="min-height:36px;padding:0 14px;font-size:12.5px;">Push to GitHub &rarr;</button>
+              </div>
+              <div id="gm8-pipe" class="pipe-row">
+                <div class="pipe-step">1. Git Push</div>
+                <div class="pipe-step">2. Lint / Types</div>
+                <div class="pipe-step">3. Playwright</div>
+                <div class="pipe-step">4. Preview</div>
+                <div class="pipe-step">5. Edge Live</div>
+              </div>
+              <p id="gm8-log" class="gm-log">Click &quot;Push to GitHub&quot; to watch an automated zero-downtime release pipeline run end-to-end.</p>
+            </div>
+          </article>
+
+          <!-- STEP 09 -->
+          <article class="gm-chapter" data-level="senior">
+            <div class="gm-copy">
+              <div class="gm-step-meta"><span class="gm-step-num">STEP 09</span><span class="gm-level-pill">God-Mode</span></div>
+              <h2>Why Progressive Disclosure Beats Giant Mega-Prompts</h2>
+              <p class="gm-eli5"><strong>Think of it like a surgeon's tray:</strong> Dumping 500 random tools on the operating table slows you down and causes mistakes. Auto-routing hands the AI ONLY the 2 scalpels needed right now.</p>
+              <p class="gm-desc">Stuffing all design, backend, SEO, and security rules into one huge prompt triggers <strong>Context Rot</strong>. Three-tier skills keep context crystal clear and cut wasted tokens by up to 88%.</p>
+              <ul class="gm-takeaways">
+                <li><strong>Tier 1 (Metadata):</strong> ~80 tokens so the agent knows when to activate.</li>
+                <li><strong>Tier 2 (Router):</strong> Lean 39-line map matching user intent &amp; stack.</li>
+                <li><strong>Tier 3 (Playbooks):</strong> Loads ONLY the 1 to 3 exact modules needed per task!</li>
+              </ul>
+              <div class="gm-foot-actions">
+                <button type="button" class="gm-done-btn" data-gm-done="s09" aria-pressed="false">Mark Step Mastered</button>
+              </div>
+            </div>
+            <div class="gm-stage gm-stage-dark">
+              <div class="gm-stage-head">
+                <span class="gm-stage-title">Context Window Load Comparison</span>
+                <div class="gm-controls-row">
+                  <button type="button" class="seg-btn is-active" data-gm9-mode="modular" aria-pressed="true">Auto-Routed Skill</button>
+                  <button type="button" class="seg-btn" data-gm9-mode="monolith" aria-pressed="false">Giant Mega-Prompt</button>
+                </div>
+              </div>
+              <div style="padding:14px 0;">
+                <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:12px;margin-bottom:8px;"><span>Active Context Pressure</span><span>Lower = Sharper AI Reasoning</span></div>
+                <div class="race-bar-wrap" style="height:28px;"><div id="gm9-bar" class="race-bar-fill" style="width:18%;background:#34d399;"></div></div>
+              </div>
+              <p id="gm9-log" class="gm-log">AUTO-ROUTED SKILL: Loads only 18% context (39-line router + 1-2 needed playbooks). Sharp focus, fast responses, zero rule collisions.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ==================== STEP 10: LIVE AUTO-ROUTING CRAFT-GODMODE SKILL ENGINE ==================== -->
+        <section id="skill-router" style="margin-top:44px;" class="gm-chapter" data-level="senior">
+          <div class="router-hero-card" style="grid-column:1 / -1;">
+            <div class="gm-step-meta" style="margin-bottom:12px;">
+              <span class="gm-step-num" style="background:rgba(56,189,248,0.18);color:#38bdf8;">STEP 10 / OPEN-SOURCE UNIVERSAL SKILL</span>
+              <button type="button" class="gm-done-btn" data-gm-done="s10" aria-pressed="false">Mark Step Mastered</button>
+            </div>
+
+            <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:clamp(1.7rem,3.2vw,2.45rem);letter-spacing:-0.035em;color:#f3f7fd;">Meet <code>craft-godmode</code>: One Simple Prompt, Automatic Context Routing</h2>
+            <p style="margin:0;max-width:68ch;font-size:15px;color:var(--dark-muted);">Type ANY plain-English goal below (or click a preset). Watch our unique 3-tier skill classify your intent and activate <strong>ONLY the 1 to 3 exact engineering playbooks needed</strong>, never polluting context with unrelated rules.</p>
+
+            <div class="router-input-row">
+              <label for="gm10-input" class="sr-only">Test any simple developer or design prompt</label>
+              <input type="text" id="gm10-input" class="router-input" value="Build a fast boutique architecture website with dark mode and SEO" placeholder="Type any simple prompt: e.g. Add Stripe subscriptions + Supabase RLS...">
+              <button type="button" id="gm10-copy-prompt" class="btn btn-ember">Copy Prompt Using Skill</button>
+            </div>
+
+            <div class="gm-controls-row" style="margin-bottom:10px;">
+              <button type="button" class="seg-btn" data-gm10-preset="Build a fast boutique architecture website with dark mode and SEO">New Website + SEO</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Add GSAP ScrollTrigger animations and a compressed 3D Three.js hero">GSAP + 3D Hero</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Add user login with Supabase RLS and Stripe checkout subscriptions">Auth + Stripe SaaS</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Fix my slow Next.js LCP, white theme flash, and Postgres N+1 query">Debug + Speed Fix</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Set up Playwright mobile tests, GitHub Actions CI, and Cloudflare CSP headers">Tests + Launch Gate</button>
+            </div>
+
+            <div class="router-modules-grid">
+              <div class="router-mod" data-mod-id="m1"><span class="router-mod-id">MODULE 01</span><span class="router-mod-name">Design &amp; Zero-FOUC UI</span><span class="router-mod-file">01-design-and-ui.md</span></div>
+              <div class="router-mod" data-mod-id="m2"><span class="router-mod-id">MODULE 02</span><span class="router-mod-name">60fps Motion, GSAP &amp; 3D</span><span class="router-mod-file">02-motion-and-3d.md</span></div>
+              <div class="router-mod" data-mod-id="m3"><span class="router-mod-id">MODULE 03</span><span class="router-mod-name">Next.js, Tailwind v4 &amp; Astro</span><span class="router-mod-file">03-frontend-frameworks.md</span></div>
+              <div class="router-mod" data-mod-id="m4"><span class="router-mod-id">MODULE 04</span><span class="router-mod-name">APIs, Postgres, Cache &amp; Stripe</span><span class="router-mod-file">04-backend-and-data.md</span></div>
+              <div class="router-mod" data-mod-id="m5"><span class="router-mod-id">MODULE 05</span><span class="router-mod-name">Auth, RLS, OWASP &amp; CSP</span><span class="router-mod-file">05-security-and-auth.md</span></div>
+              <div class="router-mod" data-mod-id="m6"><span class="router-mod-id">MODULE 06</span><span class="router-mod-name">SEO, AIO, GEO &amp; JSON-LD</span><span class="router-mod-file">06-seo-aio-geo.md</span></div>
+              <div class="router-mod" data-mod-id="m7"><span class="router-mod-id">MODULE 07</span><span class="router-mod-name">Root Debugging &amp; Vitals</span><span class="router-mod-file">07-debugging-and-perf.md</span></div>
+              <div class="router-mod" data-mod-id="m8"><span class="router-mod-id">MODULE 08</span><span class="router-mod-name">Playwright, CI/CD &amp; Deploy</span><span class="router-mod-file">08-testing-and-launch.md</span></div>
+            </div>
+
+            <div class="router-stats-bar">
+              <div>
+                <strong id="gm10-loaded" class="mono" style="color:#38bdf8;font-size:14px;">2 / 8 Playbooks Activated</strong>
+                <span id="gm10-saved" class="mono" style="margin-left:14px;color:#34d399;font-size:13px;">~75% Context Tokens Saved</span>
+              </div>
+              <div class="gm-controls-row">
+                <button
+                  type="button"
+                  class="btn btn-hero-light"
+                  style="min-height:40px;font-size:13px;"
+                  data-copy-text="npx skills add tanev-design/craft-atlas --skill craft-godmode">
+                  <span data-copy-status>Copy Install Command</span>
+                </button>
+                <a href="skills/craft-godmode/SKILL.md" target="_blank" class="btn btn-ghost-dark" style="min-height:40px;font-size:13px;">View SKILL.md Source</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-meta-bar" style="padding-top:0;">
+        <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
+        <div style="display:flex;gap:18px;">
+          <a href="/" data-i18n="navAtlas">Atlas</a>
+          <a href="prompts.html" data-i18n="navAiPrompts">AI Prompts</a>
+          <a href="/#encyclopedia" data-i18n="navGlossary">Glossary (550)</a>
+          <a href="roadmap.html" data-i18n="navRoadmap">Roadmap</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark-stage">
+      <div class="footer-ember-glow" aria-hidden="true"></div>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top">Craft Atlas</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/flags-and-icons.js" defer></script>
+  <script src="js/i18n-ui.js" defer></script>
+  <script src="js/i18n-locales-a.js" defer></script>
+  <script src="js/i18n-locales-b.js" defer></script>
+  <script src="js/i18n-locales-c.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/godmode.js" defer></script>
+</body>
+</html>
