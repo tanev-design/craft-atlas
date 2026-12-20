@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="bg" data-lang="bg" data-dual="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft Atlas | Визуален гайд за модерния AI уеб дизайнер</title>
+  <meta name="description" content="Пълен визуален наръчник на 14 езика със 134 термина, 5 прецизни лаборатории и 7-фазов план за графичен дизайн, UI/UX, SEO/AIO/GEO и работа с AI без писане на код.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "name": "Craft Atlas: Visual Guide for the Modern AI Web Designer",
+    "inLanguage": ["bg", "en", "de", "es", "fr", "it", "pt", "nl", "pl", "tr", "el", "ro", "uk", "ja"],
+    "description": "Precision visual encyclopedia and 7-phase curriculum covering Graphic Design, Web Design, UI/UX, SEO, AIO, GEO, CEO/SXO, and zero-code AI engineering."
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Към съдържанието / Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span>CRAFT ATLAS</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="/" class="nav-link" aria-current="page" data-i18n="navAtlas">Атлас</a></li>
+          <li><a href="#labs" class="nav-link" data-i18n="navLabs">Лаборатории</a></li>
+          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Промптове</a></li>
+          <li><a href="#search-matrix" class="nav-link" data-i18n="navSearch">SEO / AIO / GEO</a></li>
+          <li><a href="#encyclopedia" class="nav-link">Речник (204)</a></li>
+          <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Учебен план</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"></span>
+            <span id="lang-trigger-name">Български</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== TASTE SKILL PHOTO-LED HERO ==================== -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title" data-i18n="heroTitle">Пълният визуален наръчник за модерния AI уеб дизайнер</h1>
+          <p class="hero-lead" data-i18n="heroLead">Всички реални термини по графичен дизайн, уеб архитектура, UI/UX, SEO/AIO/GEO и работа с AI агенти без писане на код. Колкото по-точно назовавате занаята, толкова по-добре AI изпълнява визията Ви от първия опит.</p>
+          <div class="hero-actions">
+            <a href="#labs" class="btn btn-primary">
+              <span data-i18n="ctaLabs">Отвори лабораториите</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+            </a>
+            <a href="prompts.html" class="btn btn-secondary">16 AI Промпт шаблона</a>
+            <a href="roadmap.html" class="btn btn-secondary" data-i18n="ctaRoadmap">План стъпка по стъпка</a>
+          </div>
+        </div>
+
+        <div class="hero-media-frame">
+          <img src="assets/hero-studio.jpg" alt="Modern design workspace showcasing UI wireframes, color palettes, and layout craft" class="hero-media-img" width="1400" height="962" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODERN AI DESIGNER ECOSYSTEM LOGOS ==================== -->
+    <section class="tools-strip" aria-label="Modern Web Design & AI Ecosystem">
+      <div class="container tools-track">
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8.5 3h3.5v6H8.5a3 3 0 0 1 0-6zM12 3h3.5a3 3 0 0 1 0 6H12V3zM12 9h3.5a3 3 0 1 1 0 6H12V9zM8.5 9H12v6H8.5a3 3 0 1 1 0-6zM8.5 15H12v3a3 3 0 1 1-3.5-3z"/></svg>
+          Figma
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 22 20H2L12 2z"/></svg>
+          Vercel
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          GitHub
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16.5A4.5 4.5 0 0 1 7.5 8a5.5 5.5 0 0 1 10.6 1.6A3.8 3.8 0 0 1 20 17H5.5"/></svg>
+          Cloudflare
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10c1.4-2.8 3.3-4 5.6-4 3.2 0 3.7 2.4 5.4 2.8 1.2.3 2.3-.1 3.4-1.3-1.4 2.8-3.3 4-5.6 4-3.2 0-3.7-2.4-5.4-2.8C6.2 8.4 5.1 8.8 4 10zm2 6c1.4-2.8 3.3-4 5.6-4 3.2 0 3.7 2.4 5.4 2.8 1.2.3 2.3-.1 3.4-1.3-1.4 2.8-3.3 4-5.6 4-3.2 0-3.7-2.4-5.4-2.8-1.2-.3-2.3.1-3.4 1.3z"/></svg>
+          Tailwind CSS
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          Google Search
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/></svg>
+          ChatGPT / GEO
+        </span>
+        <span class="tool-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>
+          Claude &amp; Perplexity
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== 6-DISCIPLINE QUICK JUMP LEDGER (WITH ICONS) ==================== -->
+    <section class="ledger-section" aria-label="6 Disciplines">
+      <div class="container">
+        <div class="ledger-grid">
+          <a href="#encyclopedia" class="ledger-col" data-jump-cat="graphic">
+            <span class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+            </span>
+            <h2 class="ledger-title"><span data-i18n="catGraphic">Графичен дизайн</span></h2>
+            <p class="ledger-desc">Типография, кърнинг, CMYK/RGB/Pantone, Bleed, вектор срещу растер и бранд системи.</p>
+          </a>
+          <a href="#encyclopedia" class="ledger-col" data-jump-cat="web">
+            <span class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="20"/></svg>
+            </span>
+            <h2 class="ledger-title"><span data-i18n="catWeb">Уеб дизайн</span></h2>
+            <p class="ledger-desc">CSS Box Model, 12-колонна мрежа, Flexbox/Grid, clamp(), 60 fps анимации и скорост.</p>
+          </a>
+          <a href="#encyclopedia" class="ledger-col" data-jump-cat="uiux">
+            <span class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/></svg>
+            </span>
+            <h2 class="ledger-title">UI / UX</h2>
+            <p class="ledger-desc">Wireframes, Гещалт, закони на Фитс и Хик, WCAG 2.2 AA достъпност, Atomic Design и CRO.</p>
+          </a>
+          <a href="#encyclopedia" class="ledger-col" data-jump-cat="seo">
+            <span class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="8 11 10 13 14 9"/></svg>
+            </span>
+            <h2 class="ledger-title">SEO</h2>
+            <p class="ledger-desc">Crawl/Index, Technical SEO, Search Intent, Topic Clusters, Schema JSON-LD и Core Web Vitals.</p>
+          </a>
+          <a href="#encyclopedia" class="ledger-col" data-jump-cat="aisearch">
+            <span class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>
+            </span>
+            <h2 class="ledger-title">AIO / GEO / CEO</h2>
+            <p class="ledger-desc">AI Overviews, цитати в ChatGPT/Perplexity, Entity SEO, RAG, llms.txt и SXO.</p>
+          </a>
+          <a href="#encyclopedia" class="ledger-col" data-jump-cat="aiworkflow">
+            <span class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            </span>
+            <h2 class="ledger-title"><span data-i18n="catAiWork">AI Без код (24)</span></h2>
+            <p class="ledger-desc">DESIGN.md, MCP, Skills, Git, Vercel/Cloudflare, DNS, Headless CMS, GDPR и предаване.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5 PRECISION VISUAL LABORATORIES ==================== -->
+    <section id="labs" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="labsTitle">Прецизни визуални лаборатории</h2>
+          <p class="section-sub" data-i18n="labsSub">Всяка диаграма е математически точна спрямо реалните уеб и печатни стандарти. Движете плъзгачите, за да видите точната разлика.</p>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="Visual Labs">
+          <button type="button" class="lab-tab" role="tab" id="tab-typo" data-lab="typo" aria-selected="true" aria-controls="panel-typo">
+            <span class="lab-tab-head">
+              <svg class="lab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              <span data-i18n="tab1">Типография и печат</span>
+            </span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" id="tab-layout" data-lab="layout" aria-selected="false" aria-controls="panel-layout" tabindex="-1">
+            <span class="lab-tab-head">
+              <svg class="lab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+              <span data-i18n="tab2">Box Model и мрежа</span>
+            </span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" id="tab-color" data-lab="color" aria-selected="false" aria-controls="panel-color" tabindex="-1">
+            <span class="lab-tab-head">
+              <svg class="lab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+              <span data-i18n="tab3">Цвят 60-30-10 и WCAG</span>
+            </span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" id="tab-ux" data-lab="ux" aria-selected="false" aria-controls="panel-ux" tabindex="-1">
+            <span class="lab-tab-head">
+              <svg class="lab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+              <span data-i18n="tab4">Гещалт, Фитс и токени</span>
+            </span>
+          </button>
+          <button type="button" class="lab-tab" role="tab" id="tab-search" data-lab="search" aria-selected="false" aria-controls="panel-search" tabindex="-1">
+            <span class="lab-tab-head">
+              <svg class="lab-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+              <span data-i18n="tab5">SEO / AIO / GEO и CWV</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="lab-stage">
+          <!-- LAB 1: PIXEL-MEASURED TYPOGRAPHY ANATOMY & PRINT PREPRESS -->
+          <div id="panel-typo" class="lab-panel is-active" role="tabpanel" aria-labelledby="tab-typo">
+            <div class="lab-split">
+              <div>
+                <svg class="typo-anatomy-svg" viewBox="0 0 640 190" fill="none" role="img" aria-label="Exact measured typography anatomy diagram showing Ascender, Cap Height, x-Height, Baseline, and Descender">
+                  <line data-guide="ascender" x1="16" y1="73" x2="496" y2="73" stroke="#9BA4B5" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+                  <line data-guide="capheight" x1="16" y1="76.5" x2="496" y2="76.5" stroke="#9BA4B5" stroke-width="1" opacity="0.7"/>
+                  <line data-guide="xheight" x1="16" y1="92.4" x2="496" y2="92.4" stroke="#9BA4B5" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+                  <line data-guide="baseline" x1="16" y1="138" x2="496" y2="138" stroke="#1443D8" stroke-width="2.2" opacity="1"/>
+                  <line data-guide="descender" x1="16" y1="156.5" x2="496" y2="156.5" stroke="#9BA4B5" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>
+                  <line x1="506" y1="22" x2="506" y2="176" stroke="#CFD5E0" stroke-width="1"/>
+                  <text id="anatomy-glyph-text" x="28" y="138" font-family="Golos Text, sans-serif" font-weight="700" font-size="86" fill="#0E1116">Бърз hpg</text>
+                  <text data-guide-label="ascender" x="518" y="64" font-family="JetBrains Mono, monospace" font-size="11" fill="#475060">ASCENDER</text>
+                  <text data-guide-label="capheight" x="518" y="80" font-family="JetBrains Mono, monospace" font-size="11" fill="#475060">CAP HEIGHT</text>
+                  <text data-guide-label="xheight" x="518" y="96" font-family="JetBrains Mono, monospace" font-size="11" fill="#475060">X-HEIGHT</text>
+                  <text data-guide-label="baseline" x="518" y="142" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1443D8">BASELINE</text>
+                  <text data-guide-label="descender" x="518" y="167" font-family="JetBrains Mono, monospace" font-size="11" fill="#475060">DESCENDER</text>
+                </svg>
+
+                <div class="anatomy-chips" role="group" aria-label="Type Anatomy Parts">
+                  <button type="button" class="anatomy-chip is-active" data-part="baseline">Baseline</button>
+                  <button type="button" class="anatomy-chip" data-part="xheight">x-Height</button>
+                  <button type="button" class="anatomy-chip" data-part="capheight">Cap Height</button>
+                  <button type="button" class="anatomy-chip" data-part="ascender">Ascender</button>
+                  <button type="button" class="anatomy-chip" data-part="descender">Descender</button>
+                </div>
+
+                <div class="anatomy-readout">
+                  <div id="anatomy-bg" class="lang-bg" style="font-weight:500;">Базова линия (Baseline): точният невидим под, на който стъпват буквите. Всички шрифтове и редови икони се подравняват по нея.</div>
+                  <div id="anatomy-en" class="lang-en" style="color:var(--muted);margin-top:4px;">Baseline: the exact invisible floor letters sit on. Inline icons and mixed font sizes align to this line.</div>
+                </div>
+
+                <div class="typo-live-sample">
+                  <p id="typo-sample-heading" class="typo-sample-heading">Типография и ритъм / Type Craft</p>
+                  <p id="typo-sample-body" class="typo-sample-body">
+                    Оптималната ширина на ред (Measure) е между 55 и 75 знака (ch), а междуредието за кирилица е 1.55 до 1.65. Големите дисплейни заглавия искат леко отрицателен тракинг (-0.02em до -0.04em).
+                  </p>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="typo-size">Display Size</label>
+                    <span id="typo-size-val" class="control-value">32 px</span>
+                  </div>
+                  <input type="range" id="typo-size" min="20" max="52" value="32">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="typo-tracking">Tracking (letter-spacing)</label>
+                    <span id="typo-tracking-val" class="control-value">-0.020 em</span>
+                  </div>
+                  <input type="range" id="typo-tracking" min="-60" max="120" value="-20">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="typo-leading">Leading (line-height)</label>
+                    <span id="typo-leading-val" class="control-value">1.60</span>
+                  </div>
+                  <input type="range" id="typo-leading" min="110" max="220" value="160">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="typo-measure">Measure (Line Width)</label>
+                    <span id="typo-measure-val" class="control-value">65 ch (optimal)</span>
+                  </div>
+                  <input type="range" id="typo-measure" min="32" max="90" value="65">
+                </div>
+
+                <svg class="print-diagram-svg" viewBox="0 0 380 184" fill="none" role="img" aria-label="Print prepress diagram showing 3mm Bleed, Trim cut line, and 5mm Safe Area">
+                  <rect x="2" y="2" width="376" height="180" fill="#DCE3F2" stroke="#1443D8" stroke-width="1.5" stroke-dasharray="6 4"/>
+                  <text x="14" y="20" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#1443D8">BLEED (+3 mm) / CMYK 300 PPI</text>
+                  <rect x="22" y="30" width="336" height="132" fill="#FFFFFF" stroke="#0E1116" stroke-width="1.5"/>
+                  <text x="34" y="48" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0E1116">TRIM LINE (90 x 50 mm)</text>
+                  <rect x="42" y="58" width="296" height="84" fill="#F4F5F7" stroke="#0F7A47" stroke-width="1.5" stroke-dasharray="5 4"/>
+                  <text x="54" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0F7A47">SAFE AREA (-5 mm)</text>
+                  <text x="54" y="102" font-family="Golos Text, sans-serif" font-size="11.5" fill="#0E1116">Текстове и лога стоят вътре в зелената зона.</text>
+                  <text x="54" y="121" font-family="Golos Text, sans-serif" font-size="11" fill="#475060">Keep text inside green; extend bg to bleed.</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 2: TRUE GEOMETRIC CSS BOX MODEL + RESPONSIVE GRID -->
+          <div id="panel-layout" class="lab-panel" role="tabpanel" aria-labelledby="tab-layout">
+            <div class="lab-split">
+              <div>
+                <div class="box-model-stage">
+                  <div id="bm-margin-box" class="bm-margin">
+                    <div id="bm-border-box" class="bm-border">
+                      <div id="bm-padding-box" class="bm-padding">
+                        <div id="bm-content-box" class="bm-content">content: 184px</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="bm-legend">
+                  <span><i class="bm-swatch" style="background:#FDEBD0;border:1px dashed #B9770E;"></i>Margin</span>
+                  <span><i class="bm-swatch" style="background:#1443D8;"></i>Border</span>
+                  <span><i class="bm-swatch" style="background:#D4EFDF;border:1px dashed #0F7A47;"></i>Padding</span>
+                  <span><i class="bm-swatch" style="background:#FFFFFF;border:1px solid #0E1116;"></i>Content</span>
+                </div>
+                <div id="bm-math-readout" class="mono" style="margin-top:10px;padding:10px 12px;background:var(--ground);border:1px solid var(--line);border-radius:var(--radius-sm);font-size:12px;">
+                  box-sizing: border-box | Outer Box = 240px | Content = 184px | With Margin = 280px
+                </div>
+
+                <div class="grid-sim-frame">
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+                    <span id="grid-sim-spec" class="mono" style="font-size:12px;font-weight:600;">Desktop 1440px | 12 cols</span>
+                    <div class="segmented-row">
+                      <button type="button" class="seg-btn is-active" data-bp="desktop" aria-pressed="true">Desktop 12</button>
+                      <button type="button" class="seg-btn" data-bp="tablet" aria-pressed="false">Tablet 8</button>
+                      <button type="button" class="seg-btn" data-bp="mobile" aria-pressed="false">Mobile 4</button>
+                    </div>
+                  </div>
+                  <div id="grid-sim-cols" class="grid-sim-cols"></div>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <div class="control-group">
+                  <span class="control-header">box-sizing (виж разликата в ширината!)</span>
+                  <div class="segmented-row">
+                    <button type="button" class="seg-btn is-active" data-box-sizing="border-box" aria-pressed="true">border-box (Standard)</button>
+                    <button type="button" class="seg-btn" data-box-sizing="content-box" aria-pressed="false">content-box (Expands)</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="bm-width-in">Declared width</label>
+                    <span id="bm-width-val" class="control-value">240 px</span>
+                  </div>
+                  <input type="range" id="bm-width-in" min="180" max="320" value="240">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="bm-padding-in">Padding (вътрешен отстъп)</label>
+                    <span id="bm-padding-val" class="control-value">24 px</span>
+                  </div>
+                  <input type="range" id="bm-padding-in" min="8" max="44" value="24">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="bm-border-in">Border (рамка)</label>
+                    <span id="bm-border-val" class="control-value">4 px</span>
+                  </div>
+                  <input type="range" id="bm-border-in" min="1" max="14" value="4">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="bm-margin-in">Margin (външно отстояние)</label>
+                    <span id="bm-margin-val" class="control-value">20 px</span>
+                  </div>
+                  <input type="range" id="bm-margin-in" min="8" max="44" value="20">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 3: 60-30-10 MINI UI PREVIEW + EXACT WCAG CONTRAST -->
+          <div id="panel-color" class="lab-panel" role="tabpanel" aria-labelledby="tab-color">
+            <div class="lab-split">
+              <div>
+                <div class="ratio-bar" aria-label="60-30-10 color balance bar">
+                  <div id="ratio-60" class="ratio-seg" style="background:#F4F5F7;color:#0E1116;">60% GROUND</div>
+                  <div id="ratio-30" class="ratio-seg" style="background:#FFFFFF;color:#0E1116;">30% SURFACE</div>
+                  <div id="ratio-10" class="ratio-seg" style="background:#1443D8;color:#FFFFFF;">10%</div>
+                </div>
+
+                <div id="contrast-preview" class="mini-ui-preview" style="background:#F4F5F7;color:#0E1116;">
+                  <div id="mini-ui-surface" class="mini-ui-surface" style="background:#FFFFFF;">
+                    <div>
+                      <strong style="display:block;font-size:1rem;margin-bottom:4px;">Контраст и 60-30-10 баланс / Live UI Preview</strong>
+                      <span style="font-size:13.5px;opacity:0.86;">Текст 16px изисква &gt;= 4.5:1 (WCAG AA). Акцентът стои само върху CTA бутона.</span>
+                    </div>
+                    <span id="mini-ui-cta" class="mini-ui-cta" style="background:#1443D8;color:#FFFFFF;">10% Accent CTA</span>
+                  </div>
+                </div>
+
+                <div class="contrast-metrics">
+                  <div class="metric-box">
+                    <span class="metric-label">CONTRAST RATIO</span>
+                    <span id="wcag-ratio" class="metric-val">17.50:1</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-label">AA NORMAL (4.5)</span>
+                    <span id="wcag-aa-normal" class="metric-val badge-pass">PASS</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-label">AA LARGE (3.0)</span>
+                    <span id="wcag-aa-large" class="metric-val badge-pass">PASS</span>
+                  </div>
+                  <div class="metric-box">
+                    <span class="metric-label">AAA (7.0)</span>
+                    <span id="wcag-aaa" class="metric-val badge-pass">PASS</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <div class="control-group">
+                  <span class="control-header">60-30-10 Palette Presets</span>
+                  <div class="segmented-row">
+                    <button type="button" class="seg-btn is-active" data-palette="cobalt" aria-pressed="true">Swiss Cobalt</button>
+                    <button type="button" class="seg-btn" data-palette="carbon" aria-pressed="false">Carbon Dark</button>
+                    <button type="button" class="seg-btn" data-palette="emerald" aria-pressed="false">Botanical</button>
+                    <button type="button" class="seg-btn" data-palette="signal" aria-pressed="false">Signal Red</button>
+                  </div>
+                </div>
+
+                <div class="color-input-row">
+                  <div class="control-group">
+                    <label for="fg-hex-input" class="control-header">Text / Ink HEX</label>
+                    <div class="color-picker-wrap">
+                      <input type="color" id="fg-color-picker" value="#0E1116" aria-label="Pick text color">
+                      <input type="text" id="fg-hex-input" class="color-hex-input" value="#0E1116" maxlength="7">
+                    </div>
+                  </div>
+                  <div class="control-group">
+                    <label for="bg-hex-input" class="control-header">Background HEX</label>
+                    <div class="color-picker-wrap">
+                      <input type="color" id="bg-color-picker" value="#F4F5F7" aria-label="Pick background color">
+                      <input type="text" id="bg-hex-input" class="color-hex-input" value="#F4F5F7" maxlength="7">
+                    </div>
+                  </div>
+                </div>
+
+                <p style="margin:0;font-size:13.5px;color:var(--muted);">
+                  AI инструкция: „Използвай 60-30-10 йерархия и провери всеки текст да има минимум 4.5:1 контраст по WCAG AA (без бледосиви текстове като #999 на бяло).“
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 4: TEXTBOOK-EXACT GESTALT DIAGRAMS, FITTS & TOKENS -->
+          <div id="panel-ux" class="lab-panel" role="tabpanel" aria-labelledby="tab-ux">
+            <div class="lab-split">
+              <div class="gestalt-grid">
+                <div class="gestalt-tile">
+                  <svg viewBox="0 0 160 76" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="6" fill="#0E1116"/><circle cx="40" cy="24" r="6" fill="#0E1116"/>
+                    <circle cx="24" cy="40" r="6" fill="#0E1116"/><circle cx="40" cy="40" r="6" fill="#0E1116"/>
+                    <circle cx="116" cy="24" r="6" fill="#0E1116"/><circle cx="132" cy="24" r="6" fill="#0E1116"/>
+                    <circle cx="116" cy="40" r="6" fill="#0E1116"/><circle cx="132" cy="40" r="6" fill="#0E1116"/>
+                  </svg>
+                  <h4>Proximity / Близост</h4>
+                  <p>Еднакви елементи, разделени с голям интервал, се четат като 2 отделни групи без рамки.</p>
+                </div>
+
+                <div class="gestalt-tile">
+                  <svg viewBox="0 0 160 76" fill="none" aria-hidden="true">
+                    <rect x="22" y="16" width="14" height="14" fill="#1443D8"/><rect x="54" y="16" width="14" height="14" fill="#1443D8"/>
+                    <rect x="86" y="16" width="14" height="14" fill="#1443D8"/><rect x="118" y="16" width="14" height="14" fill="#1443D8"/>
+                    <circle cx="29" cy="52" r="7" fill="#0E1116"/><circle cx="61" cy="52" r="7" fill="#0E1116"/>
+                    <circle cx="93" cy="52" r="7" fill="#0E1116"/><circle cx="125" cy="52" r="7" fill="#0E1116"/>
+                  </svg>
+                  <h4>Similarity / Сходство</h4>
+                  <p>Еднаквият цвят и форма свързват визуално елементите в една функционална категория.</p>
+                </div>
+
+                <div class="gestalt-tile">
+                  <svg viewBox="0 0 160 76" fill="none" aria-hidden="true">
+                    <circle cx="54" cy="20" r="10" fill="#0E1116"/>
+                    <circle cx="106" cy="20" r="10" fill="#0E1116"/>
+                    <circle cx="54" cy="56" r="10" fill="#0E1116"/>
+                    <circle cx="106" cy="56" r="10" fill="#0E1116"/>
+                    <rect x="54" y="20" width="52" height="36" fill="#FFFFFF"/>
+                  </svg>
+                  <h4>Closure / Затвореност</h4>
+                  <p>Мозъкът сам „вижда“ белия правоъгълник, въпреки че няма начертана рамка (ефект на Каниза).</p>
+                </div>
+
+                <div class="gestalt-tile">
+                  <svg viewBox="0 0 160 76" fill="none" aria-hidden="true">
+                    <path d="M14 58 C 52 58, 56 18, 92 18 C 122 18, 128 46, 146 46" stroke="#1443D8" stroke-width="3" fill="none"/>
+                    <line x1="14" y1="38" x2="146" y2="38" stroke="#0E1116" stroke-width="2" stroke-dasharray="4 4"/>
+                  </svg>
+                  <h4>Continuity / Непрекъснатост</h4>
+                  <p>Погледът следва плавната непрекъсната крива вместо резките прекъсвания.</p>
+                </div>
+
+                <div class="gestalt-tile">
+                  <svg viewBox="0 0 160 76" fill="none" aria-hidden="true">
+                    <rect x="14" y="10" width="132" height="56" fill="#0E1116"/>
+                    <rect x="48" y="20" width="64" height="36" rx="3" fill="#FFFFFF"/>
+                    <rect x="58" y="34" width="44" height="8" rx="2" fill="#1443D8"/>
+                  </svg>
+                  <h4>Figure / Ground</h4>
+                  <p>Високият контраст отделя активния прозорец (фигура) от затъмнения фон.</p>
+                </div>
+
+                <div class="gestalt-tile">
+                  <svg viewBox="0 0 160 76" fill="none" aria-hidden="true">
+                    <rect x="18" y="18" width="62" height="40" rx="4" fill="#E7EDFD" stroke="#1443D8" stroke-width="1.5"/>
+                    <circle cx="34" cy="38" r="6" fill="#1443D8"/><circle cx="64" cy="38" r="6" fill="#1443D8"/>
+                    <circle cx="94" cy="38" r="6" fill="#0E1116"/><circle cx="124" cy="38" r="6" fill="#0E1116"/>
+                  </svg>
+                  <h4>Common Region</h4>
+                  <p>Въпреки еднаквото разстояние между точките, общата област групира първите две.</p>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">Design Tokens Cascade</h3>
+                <div class="token-cascade">
+                  <div class="token-tier">
+                    <strong>1. Primitive</strong>
+                    <code class="mono">--blue-600: #1443D8</code>
+                  </div>
+                  <div class="token-tier">
+                    <strong>2. Semantic</strong>
+                    <code class="mono">--accent: var(--blue-600)</code>
+                  </div>
+                  <div class="token-tier">
+                    <strong>3. Component</strong>
+                    <code class="mono">--btn-bg: var(--accent)</code>
+                  </div>
+                </div>
+
+                <h3 style="margin:6px 0 0;font-family:var(--font-display);font-size:1rem;">Fitts's Law (Touch Target)</h3>
+                <div class="fitts-compare">
+                  <div style="text-align:center;">
+                    <div style="width:20px;height:20px;margin:0 auto 6px;background:var(--signal-bad-soft);border:1.5px solid var(--signal-bad);border-radius:3px;"></div>
+                    <span class="mono" style="font-size:11px;color:var(--signal-bad);font-weight:600;">20x20px FAIL</span>
+                  </div>
+                  <div style="text-align:center;">
+                    <div style="width:44px;height:44px;margin:0 auto 6px;background:var(--signal-ok-soft);border:1.5px solid var(--signal-ok);border-radius:4px;display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:var(--signal-ok);font-weight:700;">44px</div>
+                    <span class="mono" style="font-size:11px;color:var(--signal-ok);font-weight:600;">44x44px PASS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LAB 5: SEARCH PIPELINE + MATHEMATICALLY EXACT CWV GAUGES -->
+          <div id="panel-search" class="lab-panel" role="tabpanel" aria-labelledby="tab-search">
+            <div class="lab-split">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                  <span class="mono" style="font-size:12px;font-weight:600;color:var(--accent);">QUERY INTENT SIMULATOR</span>
+                  <div class="segmented-row">
+                    <button type="button" class="seg-btn is-active" data-intent="informational" aria-pressed="true">Informational</button>
+                    <button type="button" class="seg-btn" data-intent="commercial" aria-pressed="false">Commercial</button>
+                    <button type="button" class="seg-btn" data-intent="transactional" aria-pressed="false">Transactional</button>
+                  </div>
+                </div>
+
+                <div id="pipeline-query-display" class="mono" style="padding:10px 14px;background:var(--ground);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:12.5px;"></div>
+
+                <div class="pipeline-steps">
+                  <div class="pipeline-node">
+                    <span class="pipeline-code">1. SEO</span>
+                    <h4>Crawl &amp; Rank</h4>
+                    <p id="pipe-seo-desc"></p>
+                  </div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-code">2. AIO</span>
+                    <h4>AI Overviews</h4>
+                    <p id="pipe-aio-desc"></p>
+                  </div>
+                  <div class="pipeline-node is-highlighted">
+                    <span class="pipeline-code">3. GEO</span>
+                    <h4>LLM Citations</h4>
+                    <p id="pipe-geo-desc"></p>
+                  </div>
+                  <div class="pipeline-node">
+                    <span class="pipeline-code">4. CEO / SXO</span>
+                    <h4>UX &amp; Convert</h4>
+                    <p id="pipe-ceo-desc"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">Core Web Vitals (Exact Google Thresholds)</h3>
+                <div class="cwv-grid">
+                  <div class="cwv-row">
+                    <div class="control-header">
+                      <label for="cwv-lcp">LCP (Loading)</label>
+                      <span><strong id="lcp-val" class="mono">1.8 s</strong> <span id="lcp-status" class="cwv-status ok">GOOD &lt;= 2.5s</span></span>
+                    </div>
+                    <div class="cwv-bar-track cwv-bar-lcp"><div id="lcp-marker" class="cwv-marker" style="left:32.7%;"></div></div>
+                    <div class="cwv-ticks"><span>0s</span><span>2.5s (Good)</span><span>4.0s (Poor)</span><span>5.5s</span></div>
+                    <input type="range" id="cwv-lcp" min="0" max="55" value="18">
+                  </div>
+
+                  <div class="cwv-row">
+                    <div class="control-header">
+                      <label for="cwv-inp">INP (Responsiveness)</label>
+                      <span><strong id="inp-val" class="mono">140 ms</strong> <span id="inp-status" class="cwv-status ok">GOOD &lt;= 200ms</span></span>
+                    </div>
+                    <div class="cwv-bar-track cwv-bar-inp"><div id="inp-marker" class="cwv-marker" style="left:20%;"></div></div>
+                    <div class="cwv-ticks"><span>0ms</span><span>200ms</span><span>500ms</span><span>700ms</span></div>
+                    <input type="range" id="cwv-inp" min="0" max="700" value="140">
+                  </div>
+
+                  <div class="cwv-row">
+                    <div class="control-header">
+                      <label for="cwv-cls">CLS (Visual Stability)</label>
+                      <span><strong id="cls-val" class="mono">0.04</strong> <span id="cls-status" class="cwv-status ok">GOOD &lt;= 0.10</span></span>
+                    </div>
+                    <div class="cwv-bar-track cwv-bar-cls"><div id="cls-marker" class="cwv-marker" style="left:10%;"></div></div>
+                    <div class="cwv-ticks"><span>0.00</span><span>0.10</span><span>0.25</span><span>0.40</span></div>
+                    <input type="range" id="cwv-cls" min="0" max="40" value="4">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDITORIAL VISUAL BREAK (TASTE SKILL SCALE CHANGE) ==================== -->
+    <section class="editorial-gallery" aria-label="Visual Craft Showcase">
+      <div class="container">
+        <div class="gallery-grid">
+          <figure class="gallery-figure">
+            <img src="assets/print-craft.jpg" alt="Graphic design color swatches, typography prints, and physical brand materials" loading="lazy" width="1200" height="800">
+            <figcaption class="gallery-scrim">
+              <strong>Graphic Craft &amp; Color Systems</strong>
+              <span>CMYK, Pantone, Bleed, Type Hierarchy</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="assets/ui-desk.jpg" alt="UI and UX interface wireframes and interactive design systems on studio screen" loading="lazy" width="1200" height="900">
+            <figcaption class="gallery-scrim">
+              <strong>UI Systems &amp; AI Direction</strong>
+              <span>Design Tokens, WCAG AA, Figma to Live Web</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-figure">
+            <img src="assets/arch-grid.jpg" alt="Clean minimalist architectural proportion and negative space study" loading="lazy" width="1200" height="900">
+            <figcaption class="gallery-scrim">
+              <strong>Space, Grids &amp; Speed</strong>
+              <span>12-Column Rhythm, 60 fps Motion, Core Web Vitals</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 16 COPY-READY PROMPT BLUEPRINTS PREVIEW ==================== -->
+    <section id="prompt-blueprints" class="section-block reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Готови AI промпт шаблони (копирай с 1 клик)</h2>
+          <p class="section-sub">Извлечени от реалната практика: дизайн системи, ICM „Една папка“, анимации по Emil Kowalski, мобилна 390px композиция и пълен SEO/AIO/GEO одит.</p>
+        </div>
+        <div id="prompts-grid" class="prompts-grid" data-limit="6"></div>
+        <div style="display:flex;justify-content:center;margin-top:24px;">
+          <a href="prompts.html" class="btn btn-primary">
+            <span>Виж всички 16 промпт шаблона</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AI PROMPT TRANSLATOR (NO-CODE DESIGNER SUPERPOWER) ==================== -->
+    <section id="ai-prompts" class="section-block" style="background:var(--surface);">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="promptsTitle">Как да говорите с AI като старши дизайнер</h2>
+          <p class="section-sub" data-i18n="promptsSub">Не пишете код, но управлявате резултата чрез точните термини. Вижте разликата между неясна заявка и прецизна дизайнерска инструкция.</p>
+        </div>
+
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Цел / Goal</th>
+                <th>Неясна заявка (Слаб резултат)</th>
+                <th>Прецизна AI инструкция (Точни термини)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Типография и четимост</strong></td>
+                <td class="prompt-bad">„Направи шрифта по-красив и модерен.“</td>
+                <td><span class="prompt-good">„Задай fluid typography с clamp(), отрицателен tracking -0.03em на H1, line-height 1.6 за българска кирилица, max-width 65ch на абзаците и font-feature-settings: 'locl'.“</span></td>
+              </tr>
+              <tr>
+                <td><strong>Цветове и достъпност</strong></td>
+                <td class="prompt-bad">„Избери приятни цветове, които си отиват.“</td>
+                <td><span class="prompt-good">„Приложи 60-30-10 йерархия чрез CSS Custom Properties в DESIGN.md. Всеки текст да минава WCAG 2.2 AA (&gt;= 4.5:1), а бутоните да имат видим :focus-visible контур.“</span></td>
+              </tr>
+              <tr>
+                <td><strong>Мобилна версия</strong></td>
+                <td class="prompt-bad">„Оправи сайта да работи и на телефон.“</td>
+                <td><span class="prompt-good">„Проектирай 4-колонна мобилна композиция за 390px без хоризонтален overflow, с 100dvh вместо 100vh и минимум 44x44px touch targets по закона на Фитс.“</span></td>
+              </tr>
+              <tr>
+                <td><strong>Анимации (Emil Kowalski)</strong></td>
+                <td class="prompt-bad">„Добави готини анимации навсякъде.“</td>
+                <td><span class="prompt-good">„Анимирай само transform и opacity с ease-out cubic-bezier(0.23, 1, 0.32, 1) под 250ms, добави scale(0.97) при :active и пълна поддръжка на prefers-reduced-motion.“</span></td>
+              </tr>
+              <tr>
+                <td><strong>SEO, AIO и GEO</strong></td>
+                <td class="prompt-bad">„Направи му SEO да излиза в Google.“</td>
+                <td><span class="prompt-good">„Използвай семантичен HTML5, един H1, уникални Title/Description, canonical, Open Graph 1200x630, LocalBusiness + FAQPage JSON-LD, WebP/WOFF2 за LCP &lt; 2.5s и CLS 0, и Answer-First отговори под H2 за AI Overviews и Perplexity.“</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEO vs AIO vs GEO vs CEO / SXO MATRIX ==================== -->
+    <section id="search-matrix" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="matrixTitle">Карта на търсенето: SEO, AIO, GEO, CEO и SXO</h2>
+          <p class="section-sub" data-i18n="matrixSub">Реалните разлики между съвременните абревиатури в дигиталния маркетинг и как всяка от тях работи на практика.</p>
+        </div>
+
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Acronym</th>
+                <th>Full Name</th>
+                <th>Surface</th>
+                <th>What You Actually Optimize</th>
+                <th>Core KPI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="acronym-tag">SEO</span></td>
+                <td><strong>Search Engine Optimization</strong></td>
+                <td>Google, Bing, Maps</td>
+                <td>Crawl/Index, Core Web Vitals, On-Page структура, Schema JSON-LD, Topic Clusters и качествени обратни линкове.</td>
+                <td class="mono">Rankings, Clicks, CTR</td>
+              </tr>
+              <tr>
+                <td><span class="acronym-tag is-accent">AIO</span></td>
+                <td><strong>AI Optimization / AI Overviews</strong></td>
+                <td>Google AI Overviews, Copilot</td>
+                <td>Answer-First отговори (40 до 60 думи) веднага под H2, чист HTML, структурирани списъци и E-E-A-T сигнали.</td>
+                <td class="mono">AI Overview Citations</td>
+              </tr>
+              <tr>
+                <td><span class="acronym-tag is-accent">GEO</span></td>
+                <td><strong>Generative Engine Optimization</strong></td>
+                <td>ChatGPT, Perplexity, Claude, Gemini</td>
+                <td>Оригинални данни и числа, HTML таблици, Entity Schema (sameAs), достъп за AI ботове, llms.txt и споменавания на бранда.</td>
+                <td class="mono">LLM Share of Voice</td>
+              </tr>
+              <tr>
+                <td><span class="acronym-tag">CEO</span></td>
+                <td><strong>Content Engine Optimization</strong></td>
+                <td>Full Content Ecosystem</td>
+                <td>Системна машина за експертно съдържание (Pillar + Cluster + реални кейсове). В практиката често се бърка със SXO или CRO.</td>
+                <td class="mono">Topical Authority</td>
+              </tr>
+              <tr>
+                <td><span class="acronym-tag">SXO / CRO</span></td>
+                <td><strong>Search Experience &amp; Conversion</strong></td>
+                <td>On-Site UX &amp; Funnel</td>
+                <td>Скорост под 2s, ясен мобилен UI, форми без триене, Microsoft Clarity heatmaps и A/B тестване на офертата.</td>
+                <td class="mono">Conversion Rate (%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 134-TERM ENCYCLOPEDIA ==================== -->
+    <section id="encyclopedia" class="section-block" style="background:var(--surface);">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="glossaryTitle">Пълен речник: 134 термина в занаята</h2>
+          <p class="section-sub" data-i18n="glossarySub">Търсете по българска или английска дума, филтрирайте по дисциплина и отбелязвайте наученото. Всеки термин включва практическо правило за работа с AI.</p>
+        </div>
+
+        <p id="locale-notice" style="display:none;margin:0 0 14px;padding:10px 14px;background:var(--accent-soft);border:1px solid rgba(20,67,216,0.22);border-radius:var(--radius-sm);font-size:13px;color:var(--ink);"></p>
+
+        <div class="glossary-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <label for="glossary-search" class="sr-only">Search terms</label>
+            <input type="search" id="glossary-search" class="search-input" data-i18n-placeholder="searchPlaceholder" placeholder="Търси: kerning, bleed, WCAG, MCP, Vercel, JSON-LD, GEO...">
+          </div>
+
+          <div class="progress-strip" aria-live="polite">
+            <span data-i18n="masteredLabel">НАУЧЕНИ</span>
+            <div class="progress-track"><div id="mastery-fill" class="progress-fill"></div></div>
+            <span id="mastery-text">0/204 (0%)</span>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Filter by Discipline">
+            <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Всички (204)</button>
+            <button type="button" class="filter-btn" data-cat="graphic" aria-pressed="false" data-i18n="catGraphic">Графичен дизайн</button>
+            <button type="button" class="filter-btn" data-cat="web" aria-pressed="false" data-i18n="catWeb">Уеб дизайн</button>
+            <button type="button" class="filter-btn" data-cat="uiux" aria-pressed="false" data-i18n="catUiux">UI / UX</button>
+            <button type="button" class="filter-btn" data-cat="seo" aria-pressed="false" data-i18n="catSeo">SEO</button>
+            <button type="button" class="filter-btn" data-cat="aisearch" aria-pressed="false" data-i18n="catAiSearch">AIO / GEO / CEO</button>
+            <button type="button" class="filter-btn" data-cat="aiworkflow" aria-pressed="false">AI Без код</button>
+            <button type="button" class="filter-btn" data-cat="icm" aria-pressed="false">One Folder / ICM</button>
+            <span id="terms-count-note" class="terms-count-note">18 / 204</span>
+          </div>
+        </div>
+
+        <div id="terms-ledger" class="terms-ledger" aria-live="polite"></div>
+
+        <div id="glossary-more-wrap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px;">
+          <button type="button" id="glossary-more-btn" class="btn btn-secondary" data-i18n="loadMore">Покажи още термини</button>
+          <button type="button" id="glossary-all-btn" class="btn btn-primary">Покажи всички 204</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FREE CREATORS & LEARNING ECOSYSTEM ==================== -->
+    <section id="creators" class="section-block reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Безплатните световни източници зад този наръчник</h2>
+          <p class="section-sub">Знанието, за което курсовете искат хиляди долари, вече е свободно достъпно. Ето каналите и официалните документации, синтезирани в Craft Atlas.</p>
+        </div>
+        <div id="creators-grid" class="creators-grid"></div>
+        <div id="free-docs-strip" class="docs-strip"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ROADMAP HANDOFF & OPEN-SOURCE SUPPORT ==================== -->
+    <section class="carbon-band">
+      <div class="container">
+        <div class="carbon-grid">
+          <div>
+            <h2 class="section-title" data-i18n="handoffTitle">Пълен 7-фазов план от нула до самостоятелен AI дизайнер</h2>
+            <p data-i18n="handoffSub">От графичните основи и UI системите до SEO/GEO, домейн, DNS, деплой през Vercel и предаване на клиент.</p>
+          </div>
+          <div>
+            <a href="roadmap.html" class="btn btn-inverted">
+              <span data-i18n="ctaRoadmap">План стъпка по стъпка</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="support-panel">
+          <div>
+            <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.05rem;color:var(--dark-ink);">100% Безплатен отворен проект (Open-Source Mission)</h3>
+            <p style="margin:0;font-size:14px;color:var(--dark-muted);max-width:62ch;">
+              Craft Atlas е създаден, за да помогне на всеки да овладее дизайна и работата с AI без скъпи курсове. Подкрепете проекта със звезда в GitHub, Pull Request или доброволно дарение.
+            </p>
+          </div>
+          <div id="support-actions" class="support-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--dark-ink);font-family:var(--font-display);">CRAFT ATLAS</strong>
+        <span style="margin-left:10px;">14-Language Visual Reference for Modern AI Web Designers</span>
+      </div>
+      <div class="footer-links">
+        <a href="#labs" data-i18n="navLabs">Лаборатории</a>
+        <a href="#ai-prompts" data-i18n="navAiPrompts">AI Промптове</a>
+        <a href="#search-matrix" data-i18n="navSearch">SEO / AIO / GEO</a>
+        <a href="#encyclopedia" data-i18n="navGlossary">Речник (134)</a>
+        <a href="roadmap.html" data-i18n="navRoadmap">Учебен план</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/flags-and-icons.js" defer></script>
+  <script src="js/i18n-ui.js" defer></script>
+  <script src="js/data-terms.js" defer></script>
+  <script src="js/data-ai-terms.js" defer></script>
+  <script src="js/data-expanded-terms.js" defer></script>
+  <script src="js/data-prompts.js" defer></script>
+  <script src="js/data-creators.js" defer></script>
+  <script src="js/labs.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Craft Atlas
+> Free, open-source 14-language visual guide, 204-term encyclopedia, 5 precision visual laboratories, 16 copy-ready AI prompt blueprints, and 7-phase curriculum for modern AI-native web, graphic, UI/UX, and SEO/AIO/GEO designers.
+
+## Core Pages
+- [Home: Visual Labs, Prompt Preview, Search Matrix, 204-Term Glossary & Free Creators](/index.html)
+- [16 Copy-Ready AI Prompt Blueprints](/prompts.html)
+- [7-Phase Zero-to-Senior Self-Study Roadmap](/roadmap.html)
+
+## Disciplines Covered (204 Terms)
+- Graphic Design & Print Craft (36 terms)
+- Web Design, Layout & Motion Engineering (42 terms)
+- UI / UX Systems, Psychology & Accessibility (26 terms)
+- Technical, On-Page & Off-Page SEO (28 terms)
+- AIO, GEO, AEO & CEO / SXO (22 terms)
+- Zero-Code AI Web Design & Full-Stack Delivery (32 terms)
+- One Folder / ICM & Agentic OS Architecture (18 terms)

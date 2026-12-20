@@ -1,0 +1,20 @@
+# Secrets & Environment
+.env
+*.env
+.env.*
+
+# Local QA & Tooling Caches
+.jury/
+.shots/
+.taste-skill/
+node_modules/
+
+# Never commit third-party reference videos
+*.mp4
+*.webm
+*.mov
+
+# OS Junk
+.DS_Store
+Thumbs.db
+desktop.ini
