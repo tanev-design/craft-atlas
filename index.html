@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bg" data-lang="bg" data-dual="true">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Craft Atlas | Визуален гайд за модерния AI уеб дизайнер</title>
-  <meta name="description" content="Пълен визуален наръчник на 14 езика със 134 термина, 5 прецизни лаборатории и 7-фазов план за графичен дизайн, UI/UX, SEO/AIO/GEO и работа с AI без писане на код.">
+  <title>Craft Atlas | Complete Visual Guide for Modern AI Web Designers</title>
+  <meta name="description" content="Free 14-language visual reference with 204 industry terms, 5 interactive labs, 16 AI prompt blueprints, and a 7-phase roadmap for graphic, web, UI/UX, and SEO/AIO/GEO craft.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,20 +43,30 @@
 
       <nav aria-label="Primary Navigation">
         <ul id="primary-nav-list" class="nav-links">
-          <li><a href="/" class="nav-link" aria-current="page" data-i18n="navAtlas">Атлас</a></li>
-          <li><a href="#labs" class="nav-link" data-i18n="navLabs">Лаборатории</a></li>
-          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Промптове</a></li>
+          <li><a href="/" class="nav-link" aria-current="page" data-i18n="navAtlas">Atlas</a></li>
+          <li><a href="#labs" class="nav-link" data-i18n="navLabs">Visual Labs</a></li>
+          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Prompts</a></li>
           <li><a href="#search-matrix" class="nav-link" data-i18n="navSearch">SEO / AIO / GEO</a></li>
-          <li><a href="#encyclopedia" class="nav-link">Речник (204)</a></li>
-          <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Учебен план</a></li>
+          <li><a href="#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (204)</a></li>
+          <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
         </ul>
       </nav>
 
       <div class="header-controls">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" title="Toggle Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
         <div class="lang-dropdown">
           <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
             <span id="lang-trigger-flag" class="flag-wrap"></span>
-            <span id="lang-trigger-name">Български</span>
+            <span id="lang-trigger-name">English</span>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
@@ -81,19 +91,19 @@
     <section class="hero-section">
       <div class="container hero-grid">
         <div>
-          <h1 class="hero-title" data-i18n="heroTitle">Пълният визуален наръчник за модерния AI уеб дизайнер</h1>
-          <p class="hero-lead" data-i18n="heroLead">Всички реални термини по графичен дизайн, уеб архитектура, UI/UX, SEO/AIO/GEO и работа с AI агенти без писане на код. Колкото по-точно назовавате занаята, толкова по-добре AI изпълнява визията Ви от първия опит.</p>
+          <h1 class="hero-title" data-i18n="heroTitle">The Complete Visual Guide for the Modern AI Web Designer</h1>
+          <p class="hero-lead" data-i18n="heroLead">Every real concept across graphic design, web architecture, UI/UX, SEO/AIO/GEO, and directing AI agents without writing code. The more precisely you name the craft, the better AI executes your vision on the first try.</p>
           <div class="hero-actions">
             <a href="#labs" class="btn btn-primary">
-              <span data-i18n="ctaLabs">Отвори лабораториите</span>
+              <span data-i18n="ctaLabs">Open Visual Labs</span>
               <span class="btn-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/>
                 </svg>
               </span>
             </a>
-            <a href="prompts.html" class="btn btn-secondary">16 AI Промпт шаблона</a>
-            <a href="roadmap.html" class="btn btn-secondary" data-i18n="ctaRoadmap">План стъпка по стъпка</a>
+            <a href="prompts.html" class="btn btn-secondary" data-i18n="ctaPrompts">16 AI Prompt Blueprints</a>
+            <a href="roadmap.html" class="btn btn-secondary" data-i18n="ctaRoadmap">Step-by-Step Plan</a>
           </div>
         </div>
 
@@ -149,43 +159,43 @@
             <span class="ledger-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
             </span>
-            <h2 class="ledger-title"><span data-i18n="catGraphic">Графичен дизайн</span></h2>
-            <p class="ledger-desc">Типография, кърнинг, CMYK/RGB/Pantone, Bleed, вектор срещу растер и бранд системи.</p>
+            <h2 class="ledger-title"><span data-i18n="catGraphic">Graphic Design</span></h2>
+            <p class="ledger-desc" data-i18n="descGraphic">Typography, kerning, CMYK/RGB/Pantone, print bleed, vector vs. raster, logo grids, and identity systems.</p>
           </a>
           <a href="#encyclopedia" class="ledger-col" data-jump-cat="web">
             <span class="ledger-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="20"/></svg>
             </span>
-            <h2 class="ledger-title"><span data-i18n="catWeb">Уеб дизайн</span></h2>
-            <p class="ledger-desc">CSS Box Model, 12-колонна мрежа, Flexbox/Grid, clamp(), 60 fps анимации и скорост.</p>
+            <h2 class="ledger-title"><span data-i18n="catWeb">Web &amp; Motion</span></h2>
+            <p class="ledger-desc" data-i18n="descWeb">CSS Box Model, 12-column grids, Flexbox/Grid, clamp(), scroll choreography, 60 fps motion, and speed.</p>
           </a>
           <a href="#encyclopedia" class="ledger-col" data-jump-cat="uiux">
             <span class="ledger-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3.5"/></svg>
             </span>
-            <h2 class="ledger-title">UI / UX</h2>
-            <p class="ledger-desc">Wireframes, Гещалт, закони на Фитс и Хик, WCAG 2.2 AA достъпност, Atomic Design и CRO.</p>
+            <h2 class="ledger-title" data-i18n="catUiux">UI / UX</h2>
+            <p class="ledger-desc" data-i18n="descUiux">Wireframes, Gestalt psychology, Fitts and Hick laws, WCAG 2.2 AA accessibility, Design Tokens, and CRO.</p>
           </a>
           <a href="#encyclopedia" class="ledger-col" data-jump-cat="seo">
             <span class="ledger-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="8 11 10 13 14 9"/></svg>
             </span>
-            <h2 class="ledger-title">SEO</h2>
-            <p class="ledger-desc">Crawl/Index, Technical SEO, Search Intent, Topic Clusters, Schema JSON-LD и Core Web Vitals.</p>
+            <h2 class="ledger-title" data-i18n="catSeo">SEO</h2>
+            <p class="ledger-desc" data-i18n="descSeo">Crawl/Index, Technical SEO, Search Intent, Topic Clusters, connected Schema JSON-LD, and Core Web Vitals.</p>
           </a>
           <a href="#encyclopedia" class="ledger-col" data-jump-cat="aisearch">
             <span class="ledger-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>
             </span>
-            <h2 class="ledger-title">AIO / GEO / CEO</h2>
-            <p class="ledger-desc">AI Overviews, цитати в ChatGPT/Perplexity, Entity SEO, RAG, llms.txt и SXO.</p>
+            <h2 class="ledger-title" data-i18n="catAiSearch">AIO / GEO / CEO</h2>
+            <p class="ledger-desc" data-i18n="descAiSearch">AI Overviews, LLM citations in ChatGPT and Perplexity, Query Fan-Out, Entity SEO, llms.txt, and SXO.</p>
           </a>
           <a href="#encyclopedia" class="ledger-col" data-jump-cat="aiworkflow">
             <span class="ledger-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
             </span>
-            <h2 class="ledger-title"><span data-i18n="catAiWork">AI Без код (24)</span></h2>
-            <p class="ledger-desc">DESIGN.md, MCP, Skills, Git, Vercel/Cloudflare, DNS, Headless CMS, GDPR и предаване.</p>
+            <h2 class="ledger-title"><span data-i18n="catAiWork">AI No-Code</span></h2>
+            <p class="ledger-desc" data-i18n="descAiWork">DESIGN.md specs, MCP, Skills, Git rollbacks, Vercel/Cloudflare, DNS, Headless CMS, GDPR, and handover.</p>
           </a>
         </div>
       </div>
@@ -661,22 +671,22 @@
           <figure class="gallery-figure">
             <img src="assets/print-craft.jpg" alt="Graphic design color swatches, typography prints, and physical brand materials" loading="lazy" width="1200" height="800">
             <figcaption class="gallery-scrim">
-              <strong>Graphic Craft &amp; Color Systems</strong>
-              <span>CMYK, Pantone, Bleed, Type Hierarchy</span>
+              <strong data-i18n="gal1Title">Graphic Craft &amp; Color Systems</strong>
+              <span data-i18n="gal1Sub">CMYK, Pantone, Bleed, Type Hierarchy</span>
             </figcaption>
           </figure>
           <figure class="gallery-figure">
             <img src="assets/ui-desk.jpg" alt="UI and UX interface wireframes and interactive design systems on studio screen" loading="lazy" width="1200" height="900">
             <figcaption class="gallery-scrim">
-              <strong>UI Systems &amp; AI Direction</strong>
-              <span>Design Tokens, WCAG AA, Figma to Live Web</span>
+              <strong data-i18n="gal2Title">UI Systems &amp; AI Direction</strong>
+              <span data-i18n="gal2Sub">Design Tokens, WCAG AA, Figma to Live Web</span>
             </figcaption>
           </figure>
           <figure class="gallery-figure">
             <img src="assets/arch-grid.jpg" alt="Clean minimalist architectural proportion and negative space study" loading="lazy" width="1200" height="900">
             <figcaption class="gallery-scrim">
-              <strong>Space, Grids &amp; Speed</strong>
-              <span>12-Column Rhythm, 60 fps Motion, Core Web Vitals</span>
+              <strong data-i18n="gal3Title">Space, Grids &amp; Speed</strong>
+              <span data-i18n="gal3Sub">12-Column Rhythm, 60 fps Motion, Core Web Vitals</span>
             </figcaption>
           </figure>
         </div>
@@ -687,13 +697,13 @@
     <section id="prompt-blueprints" class="section-block reveal">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Готови AI промпт шаблони (копирай с 1 клик)</h2>
-          <p class="section-sub">Извлечени от реалната практика: дизайн системи, ICM „Една папка“, анимации по Emil Kowalski, мобилна 390px композиция и пълен SEO/AIO/GEO одит.</p>
+          <h2 class="section-title" data-i18n="bpTitle">Copy-Ready AI Prompt Blueprints</h2>
+          <p class="section-sub" data-i18n="bpSub">Proven structural prompts covering design systems, folder-native ICM workspaces, responsive 390px fixes, tactile motion, and SEO/AIO/GEO audits. Prompts remain in English for maximum AI accuracy.</p>
         </div>
         <div id="prompts-grid" class="prompts-grid" data-limit="6"></div>
         <div style="display:flex;justify-content:center;margin-top:24px;">
           <a href="prompts.html" class="btn btn-primary">
-            <span>Виж всички 16 промпт шаблона</span>
+            <span data-i18n="bpViewAll">View All 16 Prompt Blueprints</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/>
@@ -708,44 +718,44 @@
     <section id="ai-prompts" class="section-block" style="background:var(--surface);">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" data-i18n="promptsTitle">Как да говорите с AI като старши дизайнер</h2>
-          <p class="section-sub" data-i18n="promptsSub">Не пишете код, но управлявате резултата чрез точните термини. Вижте разликата между неясна заявка и прецизна дизайнерска инструкция.</p>
+          <h2 class="section-title" data-i18n="promptsTitle">How to Direct AI Like a Senior Designer</h2>
+          <p class="section-sub" data-i18n="promptsSub">You do not need to write code to command senior output. Compare vague requests against exact craft vocabulary.</p>
         </div>
 
         <div class="matrix-table-wrap">
           <table class="matrix-table">
             <thead>
               <tr>
-                <th>Цел / Goal</th>
-                <th>Неясна заявка (Слаб резултат)</th>
-                <th>Прецизна AI инструкция (Точни термини)</th>
+                <th data-i18n="thGoal">Goal</th>
+                <th data-i18n="thBad">Vague Prompt (Weak Output)</th>
+                <th data-i18n="thGood">Precise AI Direction (Exact Craft Terms)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Типография и четимост</strong></td>
-                <td class="prompt-bad">„Направи шрифта по-красив и модерен.“</td>
-                <td><span class="prompt-good">„Задай fluid typography с clamp(), отрицателен tracking -0.03em на H1, line-height 1.6 за българска кирилица, max-width 65ch на абзаците и font-feature-settings: 'locl'.“</span></td>
+                <td><strong>Typography &amp; Legibility</strong></td>
+                <td class="prompt-bad">"Make the font look nicer and modern."</td>
+                <td><span class="prompt-good">"Use fluid clamp() typography, -0.03em tracking on H1, line-height 1.6 on body text, max-width 65ch measure, and self-hosted subsetted WOFF2 fonts."</span></td>
               </tr>
               <tr>
-                <td><strong>Цветове и достъпност</strong></td>
-                <td class="prompt-bad">„Избери приятни цветове, които си отиват.“</td>
-                <td><span class="prompt-good">„Приложи 60-30-10 йерархия чрез CSS Custom Properties в DESIGN.md. Всеки текст да минава WCAG 2.2 AA (&gt;= 4.5:1), а бутоните да имат видим :focus-visible контур.“</span></td>
+                <td><strong>Color &amp; Accessibility</strong></td>
+                <td class="prompt-bad">"Pick nice colors that go well together."</td>
+                <td><span class="prompt-good">"Apply a 60-30-10 token hierarchy in DESIGN.md. Verify every text pair meets WCAG 2.2 AA (&gt;= 4.5:1) with visible :focus-visible rings."</span></td>
               </tr>
               <tr>
-                <td><strong>Мобилна версия</strong></td>
-                <td class="prompt-bad">„Оправи сайта да работи и на телефон.“</td>
-                <td><span class="prompt-good">„Проектирай 4-колонна мобилна композиция за 390px без хоризонтален overflow, с 100dvh вместо 100vh и минимум 44x44px touch targets по закона на Фитс.“</span></td>
+                <td><strong>Mobile Responsiveness</strong></td>
+                <td class="prompt-bad">"Make it work on mobile phones too."</td>
+                <td><span class="prompt-good">"Compose a 4-column layout for 390px with zero horizontal overflow, 100dvh instead of 100vh, and minimum 44x44px touch targets (Fitts's Law)."</span></td>
               </tr>
               <tr>
-                <td><strong>Анимации (Emil Kowalski)</strong></td>
-                <td class="prompt-bad">„Добави готини анимации навсякъде.“</td>
-                <td><span class="prompt-good">„Анимирай само transform и opacity с ease-out cubic-bezier(0.23, 1, 0.32, 1) под 250ms, добави scale(0.97) при :active и пълна поддръжка на prefers-reduced-motion.“</span></td>
+                <td><strong>Tactile Motion</strong></td>
+                <td class="prompt-bad">"Add cool animations everywhere."</td>
+                <td><span class="prompt-good">"Animate only transform and opacity using ease-out cubic-bezier(0.23, 1, 0.32, 1) under 250ms, add :active scale(0.97), and honor prefers-reduced-motion."</span></td>
               </tr>
               <tr>
-                <td><strong>SEO, AIO и GEO</strong></td>
-                <td class="prompt-bad">„Направи му SEO да излиза в Google.“</td>
-                <td><span class="prompt-good">„Използвай семантичен HTML5, един H1, уникални Title/Description, canonical, Open Graph 1200x630, LocalBusiness + FAQPage JSON-LD, WebP/WOFF2 за LCP &lt; 2.5s и CLS 0, и Answer-First отговори под H2 за AI Overviews и Perplexity.“</span></td>
+                <td><strong>SEO, AIO &amp; GEO</strong></td>
+                <td class="prompt-bad">"Add SEO so it ranks on Google."</td>
+                <td><span class="prompt-good">"Use semantic HTML5, one H1, unique Title/Description, canonical, 1200x630 og:image, nested JSON-LD Schema, WebP/WOFF2 for LCP &lt; 2.5s and CLS 0, plus Answer-First H2 summaries for AI search."</span></td>
               </tr>
             </tbody>
           </table>
@@ -757,19 +767,19 @@
     <section id="search-matrix" class="section-block">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title" data-i18n="matrixTitle">Карта на търсенето: SEO, AIO, GEO, CEO и SXO</h2>
-          <p class="section-sub" data-i18n="matrixSub">Реалните разлики между съвременните абревиатури в дигиталния маркетинг и как всяка от тях работи на практика.</p>
+          <h2 class="section-title" data-i18n="matrixTitle">Modern Search Matrix: SEO, AIO, GEO, CEO &amp; SXO</h2>
+          <p class="section-sub" data-i18n="matrixSub">Real differences between modern search and conversion acronyms and how each one works in practice.</p>
         </div>
 
         <div class="matrix-table-wrap">
           <table class="matrix-table">
             <thead>
               <tr>
-                <th>Acronym</th>
-                <th>Full Name</th>
-                <th>Surface</th>
-                <th>What You Actually Optimize</th>
-                <th>Core KPI</th>
+                <th data-i18n="thAcronym">Acronym</th>
+                <th data-i18n="thFullName">Full Name</th>
+                <th data-i18n="thSurface">Surface</th>
+                <th data-i18n="thOptimize">What You Optimize</th>
+                <th data-i18n="thKpi">Core KPI</th>
               </tr>
             </thead>
             <tbody>
@@ -777,35 +787,35 @@
                 <td><span class="acronym-tag">SEO</span></td>
                 <td><strong>Search Engine Optimization</strong></td>
                 <td>Google, Bing, Maps</td>
-                <td>Crawl/Index, Core Web Vitals, On-Page структура, Schema JSON-LD, Topic Clusters и качествени обратни линкове.</td>
+                <td>Crawl/Index hygiene, Core Web Vitals, On-Page hierarchy, Schema JSON-LD, Topic Clusters, and editorial backlinks.</td>
                 <td class="mono">Rankings, Clicks, CTR</td>
               </tr>
               <tr>
                 <td><span class="acronym-tag is-accent">AIO</span></td>
                 <td><strong>AI Optimization / AI Overviews</strong></td>
                 <td>Google AI Overviews, Copilot</td>
-                <td>Answer-First отговори (40 до 60 думи) веднага под H2, чист HTML, структурирани списъци и E-E-A-T сигнали.</td>
+                <td>Answer-First 40 to 60 word summaries directly under H2 headings, clean semantic HTML, structured lists, and E-E-A-T authority.</td>
                 <td class="mono">AI Overview Citations</td>
               </tr>
               <tr>
                 <td><span class="acronym-tag is-accent">GEO</span></td>
                 <td><strong>Generative Engine Optimization</strong></td>
                 <td>ChatGPT, Perplexity, Claude, Gemini</td>
-                <td>Оригинални данни и числа, HTML таблици, Entity Schema (sameAs), достъп за AI ботове, llms.txt и споменавания на бранда.</td>
+                <td>Verifiable metrics, semantic HTML comparison tables, Entity Schema (sameAs), AI crawler access, llms.txt, and unlinked brand mentions.</td>
                 <td class="mono">LLM Share of Voice</td>
               </tr>
               <tr>
                 <td><span class="acronym-tag">CEO</span></td>
                 <td><strong>Content Engine Optimization</strong></td>
                 <td>Full Content Ecosystem</td>
-                <td>Системна машина за експертно съдържание (Pillar + Cluster + реални кейсове). В практиката често се бърка със SXO или CRO.</td>
+                <td>Systematic expert publishing (Pillar + Cluster + real case studies) feeding SEO and GEO. Often confused with SXO or CRO in agency briefs.</td>
                 <td class="mono">Topical Authority</td>
               </tr>
               <tr>
                 <td><span class="acronym-tag">SXO / CRO</span></td>
                 <td><strong>Search Experience &amp; Conversion</strong></td>
                 <td>On-Site UX &amp; Funnel</td>
-                <td>Скорост под 2s, ясен мобилен UI, форми без триене, Microsoft Clarity heatmaps и A/B тестване на офертата.</td>
+                <td>Sub-2s load speed, crisp mobile UI, frictionless forms, session heatmaps, and A/B tested calls to action.</td>
                 <td class="mono">Conversion Rate (%)</td>
               </tr>
             </tbody>
@@ -841,14 +851,14 @@
           </div>
 
           <div class="filter-row" role="group" aria-label="Filter by Discipline">
-            <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">Всички (204)</button>
-            <button type="button" class="filter-btn" data-cat="graphic" aria-pressed="false" data-i18n="catGraphic">Графичен дизайн</button>
-            <button type="button" class="filter-btn" data-cat="web" aria-pressed="false" data-i18n="catWeb">Уеб дизайн</button>
+            <button type="button" class="filter-btn" data-cat="all" aria-pressed="true" data-i18n="catAll">All (204)</button>
+            <button type="button" class="filter-btn" data-cat="graphic" aria-pressed="false" data-i18n="catGraphic">Graphic Design</button>
+            <button type="button" class="filter-btn" data-cat="web" aria-pressed="false" data-i18n="catWeb">Web &amp; Motion</button>
             <button type="button" class="filter-btn" data-cat="uiux" aria-pressed="false" data-i18n="catUiux">UI / UX</button>
             <button type="button" class="filter-btn" data-cat="seo" aria-pressed="false" data-i18n="catSeo">SEO</button>
             <button type="button" class="filter-btn" data-cat="aisearch" aria-pressed="false" data-i18n="catAiSearch">AIO / GEO / CEO</button>
-            <button type="button" class="filter-btn" data-cat="aiworkflow" aria-pressed="false">AI Без код</button>
-            <button type="button" class="filter-btn" data-cat="icm" aria-pressed="false">One Folder / ICM</button>
+            <button type="button" class="filter-btn" data-cat="aiworkflow" aria-pressed="false" data-i18n="catAiWork">AI No-Code</button>
+            <button type="button" class="filter-btn" data-cat="icm" aria-pressed="false" data-i18n="catIcm">One Folder / ICM</button>
             <span id="terms-count-note" class="terms-count-note">18 / 204</span>
           </div>
         </div>
@@ -856,21 +866,20 @@
         <div id="terms-ledger" class="terms-ledger" aria-live="polite"></div>
 
         <div id="glossary-more-wrap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px;">
-          <button type="button" id="glossary-more-btn" class="btn btn-secondary" data-i18n="loadMore">Покажи още термини</button>
-          <button type="button" id="glossary-all-btn" class="btn btn-primary">Покажи всички 204</button>
+          <button type="button" id="glossary-more-btn" class="btn btn-secondary" data-i18n="loadMore">Load More Terms</button>
+          <button type="button" id="glossary-all-btn" class="btn btn-primary" data-i18n="showAll">Show All 204</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== FREE CREATORS & LEARNING ECOSYSTEM ==================== -->
-    <section id="creators" class="section-block reveal">
+    <!-- ==================== FREE OFFICIAL STANDARDS & DOCS ==================== -->
+    <section id="resources" class="section-block reveal">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">Безплатните световни източници зад този наръчник</h2>
-          <p class="section-sub">Знанието, за което курсовете искат хиляди долари, вече е свободно достъпно. Ето каналите и официалните документации, синтезирани в Craft Atlas.</p>
+          <h2 class="section-title" data-i18n="resourcesTitle">Free Authoritative Standards &amp; Documentation</h2>
+          <p class="section-sub" data-i18n="resourcesSub">Everything gated behind expensive courses is documented freely by official web standards bodies and open references.</p>
         </div>
-        <div id="creators-grid" class="creators-grid"></div>
-        <div id="free-docs-strip" class="docs-strip"></div>
+        <div id="free-docs-strip" class="docs-strip" style="margin-top:0;"></div>
       </div>
     </section>
 
@@ -879,12 +888,12 @@
       <div class="container">
         <div class="carbon-grid">
           <div>
-            <h2 class="section-title" data-i18n="handoffTitle">Пълен 7-фазов план от нула до самостоятелен AI дизайнер</h2>
-            <p data-i18n="handoffSub">От графичните основи и UI системите до SEO/GEO, домейн, DNS, деплой през Vercel и предаване на клиент.</p>
+            <h2 class="section-title" data-i18n="handoffTitle">Complete 7-Phase Roadmap from Zero to Solo AI Designer</h2>
+            <p data-i18n="handoffSub">From typography and UI systems to SEO/GEO, Git, Vercel deployment, DNS, GDPR analytics, and client handover.</p>
           </div>
           <div>
             <a href="roadmap.html" class="btn btn-inverted">
-              <span data-i18n="ctaRoadmap">План стъпка по стъпка</span>
+              <span data-i18n="ctaRoadmap">Step-by-Step Plan</span>
               <span class="btn-arrow" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/>
@@ -896,9 +905,9 @@
 
         <div class="support-panel">
           <div>
-            <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.05rem;color:var(--dark-ink);">100% Безплатен отворен проект (Open-Source Mission)</h3>
-            <p style="margin:0;font-size:14px;color:var(--dark-muted);max-width:62ch;">
-              Craft Atlas е създаден, за да помогне на всеки да овладее дизайна и работата с AI без скъпи курсове. Подкрепете проекта със звезда в GitHub, Pull Request или доброволно дарение.
+            <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.05rem;color:var(--dark-ink);" data-i18n="supportTitle">100% Free Open-Source Education</h3>
+            <p style="margin:0;font-size:14px;color:var(--dark-muted);max-width:62ch;" data-i18n="supportDesc">
+              Craft Atlas is built so anyone can master design and AI direction without paying for gated courses. Star on GitHub, contribute a Pull Request, or support voluntarily.
             </p>
           </div>
           <div id="support-actions" class="support-actions"></div>
@@ -911,7 +920,7 @@
     <div class="container footer-inner">
       <div>
         <strong style="color:var(--dark-ink);font-family:var(--font-display);">CRAFT ATLAS</strong>
-        <span style="margin-left:10px;">14-Language Visual Reference for Modern AI Web Designers</span>
+        <span style="margin-left:10px;" data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
       </div>
       <div class="footer-links">
         <a href="#labs" data-i18n="navLabs">Лаборатории</a>

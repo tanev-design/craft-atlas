@@ -5,7 +5,8 @@
 (function () {
   "use strict";
 
-  const STORAGE_LANG = "craftAtlasLangV3";
+  const STORAGE_LANG = "craftAtlasLangV4";
+  const STORAGE_THEME = "craftAtlasTheme";
   const STORAGE_MASTERED = "craftAtlasMasteredTerms";
   const STORAGE_ROADMAP = "craftAtlasRoadmapTasks";
 
@@ -24,8 +25,31 @@
       .replace(/"/g, "&quot;");
   }
 
-  let currentLang = localStorage.getItem(STORAGE_LANG) || "bg";
+  let currentLang = localStorage.getItem(STORAGE_LANG) || "en";
   const rerenderCallbacks = [];
+
+  /* ------------------------------------------------------------------------
+     0. DARK / LIGHT THEME SWITCH CONTROLLER
+     ------------------------------------------------------------------------ */
+  function initTheme() {
+    const btn = document.getElementById("theme-toggle");
+    const saved = localStorage.getItem(STORAGE_THEME);
+    const initial = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+    function applyTheme(mode) {
+      document.documentElement.setAttribute("data-theme", mode);
+      localStorage.setItem(STORAGE_THEME, mode);
+      if (btn) btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+    }
+
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    }
+    applyTheme(initial);
+  }
 
   /* ------------------------------------------------------------------------
      1. 2px GPU SCROLL PROGRESS BAR & TASTEFUL REVEALS
@@ -366,6 +390,7 @@
     let query = "";
 
     function renderPrompts() {
+      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || window.CRAFT_I18N.en;
       const showBg = currentLang === "bg";
       const q = query.trim().toLowerCase();
 
@@ -397,12 +422,12 @@
           <p class="prompt-why">${escapeHtml(showBg ? p.whyBg : p.whyEn)}</p>
           <pre class="prompt-code-box">${escapeHtml(p.prompt)}</pre>
           <div class="prompt-card-foot">
-            <span class="mono" style="font-size:11.5px;color:var(--muted);">Ready for Antigravity / Claude / Cursor / Lovable</span>
+            <span class="mono" style="font-size:11.5px;color:var(--muted);">English Prompt (AI-Optimized)</span>
             <button type="button" class="copy-prompt-btn" data-copy-id="${escapeHtml(p.id)}">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
               </svg>
-              <span>${showBg ? "Копирай промпта" : "Copy Prompt"}</span>
+              <span>${escapeHtml(dict.copyBtn || "Copy Prompt")}</span>
             </button>
           </div>
         </article>`
@@ -427,10 +452,11 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
+      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || window.CRAFT_I18N.en;
       const label = btn.querySelector("span");
       const orig = label.textContent;
       btn.classList.add("is-copied");
-      label.textContent = currentLang === "bg" ? "Копирано!" : "Copied!";
+      label.textContent = dict.copiedBtn || "Copied!";
       setTimeout(() => {
         btn.classList.remove("is-copied");
         label.textContent = orig;
@@ -602,6 +628,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
     initScrollChrome();
     initGlossary();
     initPromptBlueprints();

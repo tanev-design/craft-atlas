@@ -69,6 +69,40 @@
   /* Subtle Depth */
   --shadow-sm: 0 1px 2px rgba(14, 17, 22, 0.04), 0 4px 12px rgba(14, 17, 22, 0.04);
   --shadow-md: 0 8px 24px rgba(14, 17, 22, 0.09);
+  --header-bg: rgba(244, 245, 247, 0.92);
+}
+
+/* Dark Theme Palette (Obsidian Drafting Table — WCAG AA/AAA Verified) */
+html[data-theme="dark"] {
+  --ground: #0B0D12;
+  --surface: #131720;
+  --surface-alt: #1B2130;
+  --ink: #F2F4F8;
+  --muted: #9FA8BA;
+  --line: #242B3A;
+  --line-strong: #343E52;
+
+  --accent: #4E7BFF;
+  --accent-hover: #6B91FF;
+  --accent-soft: rgba(78, 123, 255, 0.16);
+  --accent-ink: #FFFFFF;
+
+  --signal-ok: #2FD081;
+  --signal-ok-soft: rgba(47, 208, 129, 0.14);
+  --signal-warn: #F0A93B;
+  --signal-warn-soft: rgba(240, 169, 59, 0.14);
+  --signal-bad: #F26365;
+  --signal-bad-soft: rgba(242, 99, 101, 0.14);
+
+  --curtain: #07090D;
+  --dark-surface: #11151E;
+  --dark-ink: #F2F4F8;
+  --dark-muted: #9FA8BA;
+  --dark-line: #222938;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --header-bg: rgba(11, 13, 18, 0.88);
 }
 
 *,

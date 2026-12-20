@@ -88,23 +88,37 @@
     const yBase = baselineY;
     const yDesc = Number((baselineY + descDescent).toFixed(1));
 
-    const positions = {
-      ascender: { lineY: yAsc, labelY: Math.min(yAsc - 4, yCap - 14) },
-      capheight: { lineY: yCap, labelY: Math.max(yCap + 4, yAsc + 12) },
-      xheight: { lineY: yX, labelY: yX + 4 },
-      baseline: { lineY: yBase, labelY: yBase + 4 },
-      descender: { lineY: yDesc, labelY: yDesc + 11 }
-    };
+    // Keep all 5 guide lines at exact measured glyph pixels, and enforce >= 18px gap between right-rail labels
+    const rawLabels = [
+      { key: "ascender", lineY: yAsc, y: yAsc - 6 },
+      { key: "capheight", lineY: yCap, y: yCap + 3 },
+      { key: "xheight", lineY: yX, y: yX + 4 },
+      { key: "baseline", lineY: yBase, y: yBase + 4 },
+      { key: "descender", lineY: yDesc, y: yDesc + 11 }
+    ];
+    const minGap = 18;
+    for (let i = 1; i < rawLabels.length; i++) {
+      if (rawLabels[i].y - rawLabels[i - 1].y < minGap) {
+        rawLabels[i].y = rawLabels[i - 1].y + minGap;
+      }
+    }
+    // Pull top labels up slightly if ascender & capheight collided, keeping x-height aligned to its line
+    if (rawLabels[1].y > yCap + 8) {
+      const shift = rawLabels[1].y - (yCap + 4);
+      rawLabels[0].y = Math.max(16, rawLabels[0].y - shift);
+      rawLabels[1].y = rawLabels[0].y + minGap;
+      rawLabels[2].y = Math.max(yX + 6, rawLabels[1].y + minGap);
+    }
 
-    Object.entries(positions).forEach(([key, pos]) => {
-      const line = document.querySelector(`[data-guide="${key}"]`);
-      const label = document.querySelector(`[data-guide-label="${key}"]`);
+    rawLabels.forEach((pos) => {
+      const line = document.querySelector(`[data-guide="${pos.key}"]`);
+      const label = document.querySelector(`[data-guide-label="${pos.key}"]`);
       if (line) {
         line.setAttribute("y1", pos.lineY);
         line.setAttribute("y2", pos.lineY);
       }
       if (label) {
-        label.setAttribute("y", pos.labelY);
+        label.setAttribute("y", Number(pos.y.toFixed(1)));
       }
     });
   }

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bg" data-lang="bg" data-dual="true">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>7-фазов учебен план за AI уеб дизайнер | Craft Atlas</title>
-  <meta name="description" content="Стъпка по стъпка 7-фазов план за самостоятелно обучение по графичен дизайн, UI/UX, SEO/AIO/GEO и работа с AI без код.">
+  <title>7-Phase AI Web Designer Roadmap | Craft Atlas</title>
+  <meta name="description" content="Step-by-step 7-phase self-study roadmap covering graphic craft, UI/UX, SEO/AIO/GEO, and zero-code AI delivery.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,19 +33,29 @@
 
       <nav aria-label="Primary Navigation">
         <ul id="primary-nav-list" class="nav-links">
-          <li><a href="/" class="nav-link" data-i18n="navAtlas">Атлас</a></li>
-          <li><a href="/#labs" class="nav-link" data-i18n="navLabs">Лаборатории</a></li>
-          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Промптове</a></li>
-          <li><a href="/#encyclopedia" class="nav-link">Речник (204)</a></li>
-          <li><a href="roadmap.html" class="nav-link" aria-current="page" data-i18n="navRoadmap">Учебен план</a></li>
+          <li><a href="/" class="nav-link" data-i18n="navAtlas">Atlas</a></li>
+          <li><a href="/#labs" class="nav-link" data-i18n="navLabs">Visual Labs</a></li>
+          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Prompts</a></li>
+          <li><a href="/#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (204)</a></li>
+          <li><a href="roadmap.html" class="nav-link" aria-current="page" data-i18n="navRoadmap">Roadmap</a></li>
         </ul>
       </nav>
 
       <div class="header-controls">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" title="Toggle Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
         <div class="lang-dropdown">
           <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
             <span id="lang-trigger-flag" class="flag-wrap"></span>
-            <span id="lang-trigger-name">Български</span>
+            <span id="lang-trigger-name">English</span>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
@@ -68,16 +78,16 @@
   <main id="main-content">
     <section class="hero-section">
       <div class="container">
-        <h1 class="hero-title" style="max-width:24ch;" data-i18n="roadmapTitle">Стъпка по стъпка план за овладяване в 7 фази</h1>
-        <p class="hero-lead" data-i18n="roadmapLead">Ясна последователност без излишна теория. Включва целия цикъл на модерния AI уеб дизайнер, който доставя цялостни проекти без да пише код на ръка.</p>
+        <h1 class="hero-title" style="max-width:24ch;" data-i18n="roadmapTitle">Step-by-Step 7-Phase Mastery Curriculum</h1>
+        <p class="hero-lead" data-i18n="roadmapLead">Follow the exact learning sequence designed for modern AI-powered designers shipping complete projects without manual coding.</p>
 
         <div class="roadmap-progress-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-md);">
           <div class="progress-strip" aria-live="polite">
-            <span data-i18n="progressPlan">ПРОГРЕС ПО ПЛАНА</span>
+            <span data-i18n="progressPlan">CURRICULUM PROGRESS</span>
             <div class="progress-track"><div id="roadmap-progress-fill" class="progress-fill"></div></div>
             <span id="roadmap-progress-text">0/28 (0%)</span>
           </div>
-          <a href="/#encyclopedia" class="btn btn-secondary" data-i18n="ctaGlossary">Към речника (134)</a>
+          <a href="/#encyclopedia" class="btn btn-secondary" data-i18n="ctaGlossary">Back to Glossary (204)</a>
         </div>
       </div>
     </section>
