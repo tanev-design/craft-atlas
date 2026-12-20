@@ -19,7 +19,8 @@
     const c = Array.isArray(window.CRAFT_EXPANDED_TERMS) ? window.CRAFT_EXPANDED_TERMS : [];
     const d = Array.isArray(window.CRAFT_DEEP_TERMS) ? window.CRAFT_DEEP_TERMS : [];
     const e = Array.isArray(window.CRAFT_2026_TERMS) ? window.CRAFT_2026_TERMS : [];
-    return a.concat(b, c, d, e);
+    const f = Array.isArray(window.CRAFT_STACK_TERMS) ? window.CRAFT_STACK_TERMS : [];
+    return a.concat(b, c, d, e, f);
   }
 
   function escapeHtml(str) {

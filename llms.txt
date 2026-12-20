@@ -1,15 +1,15 @@
 # Craft Atlas
-> Free, open-source 14-language visual guide, 300-term encyclopedia, 9 precision interactive visual laboratories, Interactive Production Launch Gate, 24 live-customizable step-by-step production website AI prompts, and 7-phase curriculum.
+> Free, open-source 14-language visual guide, 400-term craft & modern stack encyclopedia, 9 interactive visual laboratories, Interactive Production Launch Gate, 30 live-customizable step-by-step production website AI prompts, 34 official docs references, and 7-phase curriculum.
 
 ## Core Pages
-- [Home: Atmospheric Showcase, Interactive Craft Stories, 9 Visual Labs, Launch Gate & 300-Term Encyclopedia](/index.html)
-- [Prompt Studio: 24 Live-Customizable Step-by-Step Production Prompts](/prompts.html)
+- [Home: Atmospheric Showcase, Interactive Craft Stories, 9 Visual Labs, Launch Gate, 400-Term Encyclopedia & 34 Official Docs](/index.html)
+- [Prompt Studio: 30 Live-Customizable Step-by-Step Production Prompts](/prompts.html)
 - [7-Phase Zero-to-Production Self-Study Roadmap](/roadmap.html)
 
-## Disciplines Covered (300 Terms)
-- Graphic Design, Typography, Film Grain & Optical Framing
-- Modern CSS (OKLCH, Subgrid, Container Queries, Scroll-Driven Animations, View Transitions, Zero-FOUC)
-- UI / UX Psychology, WCAG 2.2 AA, Optimistic UI & CRO
-- Technical SEO, Core Web Vitals (LCP/INP/CLS) & Connected JSON-LD @graph
-- AIO, GEO, AI Retrieval Bots (OAI-SearchBot / PerplexityBot) & /llms.txt
-- Production Security Headers (CSP, HSTS, X-Frame-Options, nosniff), Edge Caching & Launch Readiness
+## Disciplines Covered (400 Terms)
+- Next.js 15/16 App Router (RSC, Server Actions, use cache, PPR, next/image, next/font, Metadata API, next/og)
+- Free GSAP Suite (ScrollTrigger, SplitText, Flip, ScrollSmoother, MorphSVG, DrawSVG), Lenis, Motion & Three.js/R3F/WebGL
+- Tailwind CSS v4 (@theme), Astro Islands, Radix UI / shadcn/ui, Modern CSS (@layer, :has(), OKLCH, Subgrid, Container Queries)
+- Big-Tech Design Systems & Senior Community Rules (Apple HIG, Material 3, Stripe, Linear, Shopify Polaris, C.R.A.P., 8px scale)
+- Full-Stack Production Infrastructure (Supabase RLS, Stripe Idempotent Webhooks, Resend, Cloudflare, Vercel, Security Headers, Playwright CI)
+- Graphic Craft, UI/UX Psychology, WCAG 2.2 AA, Core Web Vitals, SEO, AIO & GEO
