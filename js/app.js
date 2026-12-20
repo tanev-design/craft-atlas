@@ -14,7 +14,8 @@
     const base = Array.isArray(window.CRAFT_TERMS) ? window.CRAFT_TERMS : [];
     const ai = Array.isArray(window.CRAFT_AI_TERMS) ? window.CRAFT_AI_TERMS : [];
     const exp = Array.isArray(window.CRAFT_EXPANDED_TERMS) ? window.CRAFT_EXPANDED_TERMS : [];
-    return base.concat(ai, exp);
+    const deep = Array.isArray(window.CRAFT_DEEP_TERMS) ? window.CRAFT_DEEP_TERMS : [];
+    return base.concat(ai, exp, deep);
   }
 
   function escapeHtml(str) {

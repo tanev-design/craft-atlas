@@ -1,16 +1,16 @@
 # Craft Atlas
-> Free, open-source 14-language visual guide, 204-term encyclopedia, 5 precision visual laboratories, 16 copy-ready AI prompt blueprints, and 7-phase curriculum for modern AI-native web, graphic, UI/UX, and SEO/AIO/GEO designers.
+> Free, open-source 14-language visual guide, 264-term encyclopedia, 8 precision visual laboratories, 24 copy-ready AI prompt blueprints (including 8 Full-Send Awwwards prompts), and 7-phase curriculum for modern AI-native web, graphic, UI/UX, and SEO/AIO/GEO designers.
 
 ## Core Pages
-- [Home: Visual Labs, Prompt Preview, Search Matrix, 204-Term Glossary & Free Creators](/index.html)
-- [16 Copy-Ready AI Prompt Blueprints](/prompts.html)
+- [Home: 8 Visual Labs, 5-Number Visual Cheat Sheet, Prompt Preview, Search Matrix, 264-Term Glossary](/index.html)
+- [24 Copy-Ready AI Prompt Blueprints](/prompts.html)
 - [7-Phase Zero-to-Senior Self-Study Roadmap](/roadmap.html)
 
-## Disciplines Covered (204 Terms)
-- Graphic Design & Print Craft (36 terms)
-- Web Design, Layout & Motion Engineering (42 terms)
-- UI / UX Systems, Psychology & Accessibility (26 terms)
-- Technical, On-Page & Off-Page SEO (28 terms)
+## Disciplines Covered (264 Terms)
+- Graphic Design & Print Craft (48 terms)
+- Web Design, Layout & Motion Engineering (54 terms)
+- UI / UX Systems, Psychology, CRO & Accessibility (38 terms)
+- Technical, On-Page & Off-Page SEO (40 terms)
 - AIO, GEO, AEO & CEO / SXO (22 terms)
-- Zero-Code AI Web Design & Full-Stack Delivery (32 terms)
+- Zero-Code AI Web Design & Full-Stack Delivery (44 terms)
 - One Folder / ICM & Agentic OS Architecture (18 terms)

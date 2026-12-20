@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CRAFT ATLAS — 100% MATHEMATICALLY PRECISE VISUAL LABORATORIES
+   CRAFT ATLAS: 100% MATHEMATICALLY PRECISE VISUAL LABORATORIES
    Emil Kowalski motion philosophy + real Canvas TextMetrics glyph locking.
    ========================================================================== */
 
@@ -149,8 +149,8 @@
         en: "Cap Height: exact top edge of flat uppercase letters (H, A). In modern grotesks it sits right next to the ascender line."
       },
       ascender: {
-        bg: "Горна дължина (Ascender): най-високият щрих на малки букви като h, k, b, d — често съвсем леко над главните букви за оптичен баланс.",
-        en: "Ascender: highest stroke of lowercase letters like h, k, b, d — often slightly above Cap Height for optical balance."
+        bg: "Горна дължина (Ascender): най-високият щрих на малки букви като h, k, b, d: често съвсем леко над главните букви за оптичен баланс.",
+        en: "Ascender: highest stroke of lowercase letters like h, k, b, d: often slightly above Cap Height for optical balance."
       },
       descender: {
         bg: "Долна дължина (Descender): елементите под базовата линия (р, у, p, g). Прекалено тясното междуредие ги сблъсква със следващия ред.",
@@ -530,11 +530,113 @@
     updateCwv();
   }
 
+  /* ------------------------------------------------------------------------
+     6. LAB 6: FLEXBOX VS CSS GRID LIVE SANDBOX
+     ------------------------------------------------------------------------ */
+  function initLabFlexGrid() {
+    const stage = document.getElementById("fg-stage");
+    const gapIn = document.getElementById("fg-gap");
+    const gapVal = document.getElementById("fg-gap-val");
+    const cssOut = document.getElementById("fg-css-out");
+    const modeBtns = document.querySelectorAll("[data-fg-mode]");
+    if (!stage) return;
+
+    let mode = "flex-between";
+
+    function render() {
+      const gap = gapIn ? Number(gapIn.value) : 16;
+      if (gapVal) gapVal.textContent = `${gap} px`;
+      stage.style.gap = `${gap}px`;
+      stage.className = `fg-stage fg-${mode}`;
+      const snippets = {
+        "flex-between": `display: flex; justify-content: space-between; align-items: center; gap: ${gap}px;`,
+        "flex-center": `display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: ${gap}px;`,
+        "grid-bento": `display: grid; grid-template-columns: 7fr 5fr; gap: ${gap}px; /* Asymmetric 7+5 Bento */`,
+        "grid-3": `display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: ${gap}px;`
+      };
+      if (cssOut) cssOut.textContent = snippets[mode] || "";
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.fgMode;
+        modeBtns.forEach((b) => {
+          const a = b === btn;
+          b.classList.toggle("is-active", a);
+          b.setAttribute("aria-pressed", a ? "true" : "false");
+        });
+        render();
+      });
+    });
+    if (gapIn) gapIn.addEventListener("input", render);
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     7. LAB 7: EASING CURVES & MOTION TIMING RACE TRACK
+     ------------------------------------------------------------------------ */
+  function initLabMotion() {
+    const replayBtn = document.getElementById("motion-replay-btn");
+    const durIn = document.getElementById("motion-dur");
+    const durVal = document.getElementById("motion-dur-val");
+    const pucks = document.querySelectorAll(".motion-puck");
+    if (!replayBtn || !pucks.length) return;
+
+    let toggled = false;
+
+    function trigger() {
+      const ms = durIn ? Number(durIn.value) : 240;
+      if (durVal) durVal.textContent = `${ms} ms`;
+      toggled = !toggled;
+      pucks.forEach((puck) => {
+        puck.style.transitionDuration = `${ms}ms`;
+        puck.classList.toggle("is-end", toggled);
+      });
+    }
+
+    replayBtn.addEventListener("click", trigger);
+    if (durIn) {
+      durIn.addEventListener("input", () => {
+        if (durVal) durVal.textContent = `${durIn.value} ms`;
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. LAB 8: VISUAL HIERARCHY & CRO BEFORE/AFTER TOGGLE
+     ------------------------------------------------------------------------ */
+  function initLabHierarchy() {
+    const btns = document.querySelectorAll("[data-hier-mode]");
+    const stage = document.getElementById("hier-stage");
+    const note = document.getElementById("hier-note");
+    if (!stage) return;
+
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const after = btn.dataset.hierMode === "after";
+        btns.forEach((b) => {
+          const a = b === btn;
+          b.classList.toggle("is-active", a);
+          b.setAttribute("aria-pressed", a ? "true" : "false");
+        });
+        stage.classList.toggle("is-polished", after);
+        if (note) {
+          note.textContent = after
+            ? "AFTER: Clear scale contrast, Von Restorff focal tier, 60-30-10 accent restraint, and scannable outcomes."
+            : "BEFORE: Equal weights, competing borders, zero focal point: visitors freeze (Hick's Law) and leave.";
+        }
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLabTabs();
     initLabTypography();
     initLabBoxModel();
     initLabColor();
     initLabSearch();
+    initLabFlexGrid();
+    initLabMotion();
+    initLabHierarchy();
   });
 })();
