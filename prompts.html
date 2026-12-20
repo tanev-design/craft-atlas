@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body id="top">
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
 
   <header class="site-header">
     <div class="header-inner">
@@ -106,20 +106,20 @@
         <!-- LIVE VARIABLE CUSTOMIZER BAR -->
         <div class="var-studio-bar" aria-label="Live Prompt Customizer">
           <div class="var-field">
-            <label for="var-project">[PROJECT] Name</label>
-            <input type="text" id="var-project" placeholder="e.g. Atelier Solis">
+            <label for="var-project" data-i18n="varProjectLabel">[PROJECT] Name</label>
+            <input type="text" id="var-project" data-i18n-placeholder="varProjectPh" placeholder="e.g. Atelier Solis">
           </div>
           <div class="var-field">
-            <label for="var-niche">[NICHE] Industry</label>
-            <input type="text" id="var-niche" placeholder="e.g. boutique architecture studio">
+            <label for="var-niche" data-i18n="varNicheLabel">[NICHE] Industry</label>
+            <input type="text" id="var-niche" data-i18n-placeholder="varNichePh" placeholder="e.g. boutique architecture studio">
           </div>
           <div class="var-field">
-            <label for="var-audience">[AUDIENCE] Buyers</label>
-            <input type="text" id="var-audience" placeholder="e.g. homeowners &amp; founders">
+            <label for="var-audience" data-i18n="varAudienceLabel">[AUDIENCE] Buyers</label>
+            <input type="text" id="var-audience" data-i18n-placeholder="varAudiencePh" placeholder="e.g. homeowners &amp; founders">
           </div>
           <div class="var-field">
-            <label for="var-mood">[MOOD] Visual Tone</label>
-            <input type="text" id="var-mood" placeholder="e.g. architectural mineral paper + cobalt">
+            <label for="var-mood" data-i18n="varMoodLabel">[MOOD] Visual Tone</label>
+            <input type="text" id="var-mood" data-i18n-placeholder="varMoodPh" placeholder="e.g. architectural mineral paper + cobalt">
           </div>
         </div>
 
@@ -168,6 +168,9 @@
   <script src="js/config.js" defer></script>
   <script src="js/flags-and-icons.js" defer></script>
   <script src="js/i18n-ui.js" defer></script>
+  <script src="js/i18n-locales-a.js" defer></script>
+  <script src="js/i18n-locales-b.js" defer></script>
+  <script src="js/i18n-locales-c.js" defer></script>
   <script src="js/data-prompts.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>

@@ -2646,14 +2646,24 @@ input[type="range"] {
 }
 
 /* --------------------------------------------------------------------------
-   MONUMENTAL SUNRISE EMBER FOOTER (Inspired by tasteskill.dev Finale)
+   MONUMENTAL ADAPTIVE FOOTER (Light Mineral Paper + Dark Abyssal Blueprint)
    -------------------------------------------------------------------------- */
 .site-footer {
   position: relative;
   padding-top: clamp(64px, 8vw, 96px);
-  background: #060b14;
-  color: #f3f7fd;
+  background: linear-gradient(180deg, var(--ground) 0%, #e9f1fc 58%, #d7e7fc 100%);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
   overflow: hidden;
+  transition: background-color var(--dur-med) var(--ease-out),
+    color var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out);
+}
+
+html[data-theme="dark"] .site-footer {
+  background: linear-gradient(180deg, #070b12 0%, #060b14 100%);
+  border-top: 1px solid rgba(196, 220, 255, 0.11);
+  color: #f3f7fd;
 }
 
 .footer-top-grid {
@@ -2661,7 +2671,11 @@ input[type="range"] {
   grid-template-columns: 1.35fr 0.65fr 0.65fr;
   gap: 36px;
   padding-bottom: 48px;
-  border-bottom: 1px solid rgba(196, 220, 255, 0.12);
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-theme="dark"] .footer-top-grid {
+  border-bottom-color: rgba(196, 220, 255, 0.12);
 }
 
 .footer-cta-title {
@@ -2670,20 +2684,32 @@ input[type="range"] {
   font-size: clamp(1.65rem, 3vw, 2.3rem);
   font-weight: 700;
   letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .footer-cta-title {
   color: #f3f7fd;
 }
 
 .footer-cta-sub {
   margin: 0 0 20px;
   max-width: 48ch;
-  color: var(--dark-muted);
+  color: var(--muted);
   font-size: 14.5px;
+}
+
+html[data-theme="dark"] .footer-cta-sub {
+  color: var(--dark-muted);
 }
 
 .footer-col-title {
   margin: 0 0 14px;
   font-size: 13px;
   font-weight: 700;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .footer-col-title {
   color: #f3f7fd;
 }
 
@@ -2698,11 +2724,19 @@ input[type="range"] {
 .footer-col-links a {
   text-decoration: none;
   font-size: 14px;
-  color: var(--dark-muted);
+  color: var(--muted);
   transition: color var(--dur-fast) var(--ease-out);
 }
 
 .footer-col-links a:hover {
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .footer-col-links a {
+  color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .footer-col-links a:hover {
   color: #ffffff;
 }
 
@@ -2714,7 +2748,24 @@ input[type="range"] {
   gap: 14px;
   padding: 22px 0 36px;
   font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-meta-bar a {
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.footer-meta-bar a:hover {
+  color: var(--accent);
+}
+
+html[data-theme="dark"] .footer-meta-bar {
   color: var(--dark-muted);
+}
+
+html[data-theme="dark"] .footer-meta-bar a:hover {
+  color: #ffffff;
 }
 
 .support-actions {
@@ -2738,8 +2789,12 @@ input[type="range"] {
   transform: translateX(-50%);
   width: 110%;
   height: 155%;
-  background: radial-gradient(ellipse 58% 68% at 50% 82%, rgba(29, 99, 255, 0.76) 0%, rgba(56, 189, 248, 0.36) 44%, transparent 72%);
+  background: radial-gradient(ellipse 58% 68% at 50% 82%, rgba(29, 99, 255, 0.30) 0%, rgba(56, 189, 248, 0.22) 44%, transparent 72%);
   pointer-events: none;
+}
+
+html[data-theme="dark"] .footer-ember-glow {
+  background: radial-gradient(ellipse 58% 68% at 50% 82%, rgba(29, 99, 255, 0.76) 0%, rgba(56, 189, 248, 0.36) 44%, transparent 72%);
 }
 
 .footer-wordmark {
@@ -2752,9 +2807,13 @@ input[type="range"] {
   font-weight: 700;
   line-height: 0.84;
   letter-spacing: -0.055em;
-  color: #f3f7fd;
+  color: var(--ink);
   user-select: none;
   transform: translateY(10%);
+}
+
+html[data-theme="dark"] .footer-wordmark {
+  color: #f3f7fd;
 }
 
 /* 404 Stage */

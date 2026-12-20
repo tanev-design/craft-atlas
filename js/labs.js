@@ -613,22 +613,28 @@
     const note = document.getElementById("hier-note");
     if (!stage) return;
 
+    let isAfter = false;
+    function updateNote() {
+      if (!note) return;
+      const tr = window.CRAFT_T || ((_, f) => f);
+      note.textContent = isAfter
+        ? tr("lab8NoteAfter", "AFTER: Clear scale contrast, Von Restorff focal tier, 60-30-10 accent restraint, and scannable outcomes.")
+        : tr("lab8NoteBefore", "BEFORE: Equal weights, competing borders, zero focal point: visitors freeze (Hick's Law) and leave.");
+    }
+
     btns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const after = btn.dataset.hierMode === "after";
+        isAfter = btn.dataset.hierMode === "after";
         btns.forEach((b) => {
           const a = b === btn;
           b.classList.toggle("is-active", a);
           b.setAttribute("aria-pressed", a ? "true" : "false");
         });
-        stage.classList.toggle("is-polished", after);
-        if (note) {
-          note.textContent = after
-            ? "AFTER: Clear scale contrast, Von Restorff focal tier, 60-30-10 accent restraint, and scannable outcomes."
-            : "BEFORE: Equal weights, competing borders, zero focal point: visitors freeze (Hick's Law) and leave.";
-        }
+        stage.classList.toggle("is-polished", isAfter);
+        updateNote();
       });
     });
+    document.addEventListener("craft:langchange", updateNote);
   }
 
   /* ------------------------------------------------------------------------
@@ -675,9 +681,9 @@
       copyBtn.addEventListener("click", async () => {
         const text = cssOut ? cssOut.textContent : "";
         try { await navigator.clipboard.writeText(text); } catch (_) {}
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "Copied CSS Tokens!";
-        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+        const tr = window.CRAFT_T || ((_, f) => f);
+        copyBtn.textContent = tr("lab9Copied", "Copied CSS Tokens!");
+        setTimeout(() => { copyBtn.textContent = tr("lab9Copy", "Copy Light & Dark CSS Tokens"); }, 1600);
       });
     }
     renderOklch();

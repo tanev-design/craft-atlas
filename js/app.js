@@ -52,6 +52,22 @@
     return true;
   }
 
+  function getDict(lang) {
+    const code = lang || currentLang;
+    return (window.CRAFT_I18N && (window.CRAFT_I18N[code] || window.CRAFT_I18N.en)) || {};
+  }
+
+  function t(key, fallback) {
+    const dict = getDict();
+    if (dict[key] !== undefined && dict[key] !== "") return dict[key];
+    const en = (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
+    if (en[key] !== undefined) return en[key];
+    return fallback !== undefined ? fallback : key;
+  }
+
+  window.CRAFT_T = t;
+  window.CRAFT_GET_LANG = () => currentLang;
+
   let currentLang = localStorage.getItem(STORAGE_LANG) || "en";
   const rerenderCallbacks = [];
 
@@ -220,44 +236,35 @@
     const auditSummary = document.getElementById("story-audit-summary");
     if (auditBtn && auditRows) {
       let fixed = false;
-      const beforeRows = [
-        { k: "theme-fouc", d: "White flash when switching pages in dark mode", s: "FAIL", c: "chip-fail" },
-        { k: "mobile-390-overflow", d: "Horizontal scrollbar (+28px) at 390px width", s: "FAIL", c: "chip-fail" },
-        { k: "lcp-hero-lazy", d: "Hero image uses loading='lazy' (LCP 4.1s)", s: "FAIL", c: "chip-fail" },
-        { k: "contrast-muted", d: "Muted caption contrast is 3.2:1 (needs 4.5:1)", s: "WARN", c: "chip-warn" },
-        { k: "missing-headers", d: "No CSP or HSTS security header config", s: "WARN", c: "chip-warn" }
-      ];
-      const afterRows = [
-        { k: "theme-fouc", d: "Head boot script + bfcache sync active", s: "PASS", c: "chip-pass" },
-        { k: "mobile-390-overflow", d: "Zero overflow across 1440 / 768 / 390 / 320", s: "PASS", c: "chip-pass" },
-        { k: "lcp-hero-lazy", d: "fetchpriority='high' + WOFF2 preload (LCP 1.2s)", s: "PASS", c: "chip-pass" },
-        { k: "contrast-muted", d: "All text & dark surfaces >= 6.4:1 AA/AAA", s: "PASS", c: "chip-pass" },
-        { k: "security-headers", d: "CSP, HSTS, X-Frame-Options, nosniff ready", s: "PASS", c: "chip-pass" }
-      ];
 
       function renderAudit() {
-        const list = fixed ? afterRows : beforeRows;
+        const dict = getDict();
+        const en = (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
+        const list = fixed
+          ? (Array.isArray(dict.auditAfter) ? dict.auditAfter : en.auditAfter || [])
+          : (Array.isArray(dict.auditBefore) ? dict.auditBefore : en.auditBefore || []);
         auditRows.innerHTML = list.map((r) => `
           <div class="audit-row">
             <div>
-              <span class="audit-row-title">${r.k}</span>
-              <span class="audit-row-desc">${r.d}</span>
+              <span class="audit-row-title">${escapeHtml(r.k)}</span>
+              <span class="audit-row-desc">${escapeHtml(r.d)}</span>
             </div>
-            <span class="status-chip ${r.c}">${r.s}</span>
+            <span class="status-chip ${escapeHtml(r.c)}">${escapeHtml(r.s)}</span>
           </div>
         `).join("");
-        if (auditRound) auditRound.textContent = fixed ? "Round 2 (Fixed)" : "Round 1 (Raw AI Output)";
+        if (auditRound) auditRound.textContent = fixed ? t("storyAuditR2", "Round 2 (Fixed)") : t("storyAuditR1", "Round 1 (Raw AI Output)");
         if (auditSummary) {
-          auditSummary.textContent = fixed ? "0 FAIL, 0 WARN" : "3 FAIL, 2 WARN";
+          auditSummary.textContent = fixed ? t("storyAuditSum2", "0 FAIL, 0 WARN") : t("storyAuditSum1", "3 FAIL, 2 WARN");
           auditSummary.style.color = fixed ? "var(--signal-ok)" : "var(--signal-bad)";
         }
-        auditBtn.textContent = fixed ? "Show Round 1 Issues" : "Run Production Fix Pass ->";
+        auditBtn.textContent = fixed ? t("storyAuditBtnRaw", "Show Round 1 Issues") : t("storyAuditBtnFix", "Run Production Fix Pass ->");
       }
 
       auditBtn.addEventListener("click", () => {
         fixed = !fixed;
         renderAudit();
       });
+      rerenderCallbacks.push(renderAudit);
       renderAudit();
     }
 
@@ -279,13 +286,14 @@
           bar.style.height = `${heights[i] || 50}%`;
           bar.classList.toggle("is-peak", optimized && i === 5);
         });
-        perfBtn.textContent = optimized ? "Compare Unoptimized Template" : "Apply Production Optimization ->";
+        perfBtn.textContent = optimized ? t("storyPerfBtnUnopt", "Compare Unoptimized Template") : t("storyPerfBtnOpt", "Apply Production Optimization ->");
       }
 
       perfBtn.addEventListener("click", () => {
         optimized = !optimized;
         renderPerf();
       });
+      rerenderCallbacks.push(renderPerf);
       renderPerf();
     }
   }
@@ -303,43 +311,50 @@
     const resetBtn = document.getElementById("gate-reset-btn");
 
     const gates = [
-      { id: "g1", track: "Visual & Theme", title: "Zero-FOUC Dark/Light boot script in <head> + bfcache pageshow sync", fix: "Add a synchronous anti-FOUC theme boot script inside <head> on every page and sync theme on pageshow and storage events." },
-      { id: "g2", track: "Visual & Theme", title: "Disciplined 60-30-10 color tokens & concentric border radii", fix: "Refactor styling onto :root 60-30-10 color tokens with concentric card radii (inner = outer - padding) and dark-safe SVGs." },
-      { id: "g3", track: "Visual & Theme", title: "Zero horizontal overflow at 390px and 320px + 44px tap targets", fix: "Fix any horizontal overflow at 390px/320px using overflow-x: clip and enforce >= 44x44px touch targets on all mobile controls." },
-      { id: "g4", track: "Visual & Theme", title: "WCAG 2.2 AA contrast (>= 4.5:1) & visible :focus-visible rings", fix: "Verify >= 4.5:1 text contrast in both Light and Dark mode, add Skip-to-Content link, and style 2px :focus-visible rings." },
-      { id: "g5", track: "Speed & Vitals", title: "Hero LCP image has fetchpriority='high' (never lazy-loaded)", fix: "Remove loading='lazy' from the above-the-fold LCP hero image, add fetchpriority='high', and compress to WebP/AVIF under 140KB." },
-      { id: "g6", track: "Speed & Vitals", title: "Explicit width/height on all images & metric-matched font fallbacks (CLS 0)", fix: "Add explicit width and height attributes to every image/media element and metric-matched font fallback overrides for CLS = 0.00." },
-      { id: "g7", track: "Speed & Vitals", title: "GPU-only transitions (transform/opacity) + prefers-reduced-motion", fix: "Remove transition: all and layout animations; animate only transform/opacity under 240ms ease-out with prefers-reduced-motion fallback." },
-      { id: "g8", track: "Speed & Vitals", title: "Self-hosted subsetted WOFF2 fonts + deferred JS scripts", fix: "Self-host subsetted WOFF2 fonts with font-display: swap, preload only the 2 critical subsets, and defer non-critical JS." },
-      { id: "g9", track: "SEO / AIO / GEO", title: "Unique <title>, <meta description>, canonical & 1200x630 Open Graph", fix: "Add unique 55-char <title>, 150-char meta description, canonical URL, and 1200x630 Open Graph + Twitter Card tags on every page." },
-      { id: "g10", track: "SEO / AIO / GEO", title: "Connected JSON-LD @graph Schema (Organization + WebSite + FAQ)", fix: "Add one valid connected Schema.org JSON-LD @graph linking Organization, WebSite, Service/Product, and visible FAQPage." },
-      { id: "g11", track: "SEO / AIO / GEO", title: "Answer-First 40-60w H2 summaries + semantic HTML comparison tables", fix: "Structure key H2 headings with direct 40-60 word Answer-First summaries and at least one semantic HTML comparison table for GEO." },
-      { id: "g12", track: "SEO / AIO / GEO", title: "robots.txt (AI search bots configured), sitemap.xml & /llms.txt", fix: "Generate clean robots.txt allowing search/AI retrieval bots (Googlebot, OAI-SearchBot, PerplexityBot), valid sitemap.xml, and /llms.txt." },
-      { id: "g13", track: "Security & Launch", title: "HTTP Security Headers (CSP, HSTS, X-Frame-Options, nosniff)", fix: "Create vercel.json / Cloudflare _headers with strict Content-Security-Policy, HSTS, X-Frame-Options: DENY, and X-Content-Type-Options: nosniff." },
-      { id: "g14", track: "Security & Launch", title: "Branded 404 page + tested contact form with honeypot anti-spam", fix: "Add a theme-synced 404.html route and wire contact form validation, honeypot spam field, and working email delivery." },
-      { id: "g15", track: "Security & Launch", title: "Zero exposed API keys/.env files & clean .gitignore", fix: "Audit the repository to ensure zero API keys or .env secrets exist in client files or git history." },
-      { id: "g16", track: "Security & Launch", title: "HTTPS SSL verified, privacy-first analytics & Search Console submitted", fix: "Verify HTTPS redirects across apex/www, connect cookieless GDPR-friendly analytics, and submit sitemap.xml to Google Search Console." }
+      { id: "g1", trackKey: "gateTrackVisual", fix: "Add a synchronous anti-FOUC theme boot script inside <head> on every page and sync theme on pageshow and storage events." },
+      { id: "g2", trackKey: "gateTrackVisual", fix: "Refactor styling onto :root 60-30-10 color tokens with concentric card radii (inner = outer - padding) and dark-safe SVGs." },
+      { id: "g3", trackKey: "gateTrackVisual", fix: "Fix any horizontal overflow at 390px/320px using overflow-x: clip and enforce >= 44x44px touch targets on all mobile controls." },
+      { id: "g4", trackKey: "gateTrackVisual", fix: "Verify >= 4.5:1 text contrast in both Light and Dark mode, add Skip-to-Content link, and style 2px :focus-visible rings." },
+      { id: "g5", trackKey: "gateTrackSpeed", fix: "Remove loading='lazy' from the above-the-fold LCP hero image, add fetchpriority='high', and compress to WebP/AVIF under 140KB." },
+      { id: "g6", trackKey: "gateTrackSpeed", fix: "Add explicit width and height attributes to every image/media element and metric-matched font fallback overrides for CLS = 0.00." },
+      { id: "g7", trackKey: "gateTrackSpeed", fix: "Remove transition: all and layout animations; animate only transform/opacity under 240ms ease-out with prefers-reduced-motion fallback." },
+      { id: "g8", trackKey: "gateTrackSpeed", fix: "Self-host subsetted WOFF2 fonts with font-display: block, preload only the 2-3 critical subsets, and defer non-critical JS." },
+      { id: "g9", trackKey: "gateTrackGeo", fix: "Add unique 55-char <title>, 150-char meta description, canonical URL, and 1200x630 Open Graph + Twitter Card tags on every page." },
+      { id: "g10", trackKey: "gateTrackGeo", fix: "Add one valid connected Schema.org JSON-LD @graph linking Organization, WebSite, Service/Product, and visible FAQPage." },
+      { id: "g11", trackKey: "gateTrackGeo", fix: "Structure key H2 headings with direct 40-60 word Answer-First summaries and at least one semantic HTML comparison table for GEO." },
+      { id: "g12", trackKey: "gateTrackGeo", fix: "Generate clean robots.txt allowing search/AI retrieval bots (Googlebot, OAI-SearchBot, PerplexityBot), valid sitemap.xml, and /llms.txt." },
+      { id: "g13", trackKey: "gateTrackSec", fix: "Create vercel.json / Cloudflare _headers with strict Content-Security-Policy, HSTS, X-Frame-Options: DENY, and X-Content-Type-Options: nosniff." },
+      { id: "g14", trackKey: "gateTrackSec", fix: "Add a theme-synced 404.html route and wire contact form validation, honeypot spam field, and working email delivery." },
+      { id: "g15", trackKey: "gateTrackSec", fix: "Audit the repository to ensure zero API keys or .env secrets exist in client files or git history." },
+      { id: "g16", trackKey: "gateTrackSec", fix: "Verify HTTPS redirects across apex/www, connect cookieless GDPR-friendly analytics, and submit sitemap.xml to Google Search Console." }
     ];
 
     let checked = new Set(JSON.parse(localStorage.getItem(STORAGE_GATE) || "[]"));
 
     function saveAndRender() {
       localStorage.setItem(STORAGE_GATE, JSON.stringify(Array.from(checked)));
+      const dict = getDict();
+      const en = (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
+      const gateTitles = dict.gates || en.gates || {};
       const pct = Math.round((checked.size / gates.length) * 100);
       if (scoreEl) scoreEl.textContent = `${pct}%`;
       if (statusEl) {
         statusEl.textContent = pct === 100
-          ? "16/16 Ready to Ship!"
-          : `${checked.size}/${gates.length} Passed — ${gates.length - checked.size} left before launch`;
+          ? t("gateReadyAll", "16/16 Ready to Ship!")
+          : t("gateRemainingTpl", "{done}/{total} Passed — {left} left")
+              .replace("{done}", checked.size)
+              .replace("{total}", gates.length)
+              .replace("{left}", gates.length - checked.size);
       }
       grid.innerHTML = gates.map((g) => {
         const isOn = checked.has(g.id);
+        const title = gateTitles[g.id] || (en.gates && en.gates[g.id]) || g.id;
         return `
           <label class="gate-item${isOn ? " is-checked" : ""}">
             <input type="checkbox" data-gate-id="${g.id}" ${isOn ? "checked" : ""}>
             <span>
-              <span class="gate-item-title">${escapeHtml(g.title)}</span>
-              <span class="gate-item-tag">${escapeHtml(g.track)}</span>
+              <span class="gate-item-title">${escapeHtml(title)}</span>
+              <span class="gate-item-tag">${escapeHtml(t(g.trackKey))}</span>
             </span>
           </label>`;
       }).join("");
@@ -358,12 +373,12 @@
         const missing = gates.filter((g) => !checked.has(g.id));
         const text = missing.length
           ? "Fix the following unchecked Production Launch Gate items on my website in exact numbered steps without breaking existing visual design:\n\n" +
-            missing.map((m, idx) => `Step ${idx + 1} (${m.track}): ${m.fix}`).join("\n") +
+            missing.map((m, idx) => `Step ${idx + 1} (${m.trackKey.replace("gateTrack", "")}): ${m.fix}`).join("\n") +
             "\n\nAfter applying all fixes, verify clean JS/HTML syntax and summarize every changed file."
           : "All 16 Production Launch Gate items are checked! Run a final 390px mobile and Lighthouse Mobile verification pass before live deployment.";
         await copyTextSafe(text);
-        const orig = copyFixBtn.textContent;
-        copyFixBtn.textContent = missing.length ? `Copied ${missing.length}-Step Fix Prompt!` : "All 16 Passed — Smoke Prompt Copied!";
+        const orig = t("gateCopyFix", "Copy AI Fix Prompt for Unchecked Gates");
+        copyFixBtn.textContent = t("gateCopiedPrefix", "Copied Fix Prompt!");
         setTimeout(() => { copyFixBtn.textContent = orig; }, 2200);
       });
     }
@@ -375,6 +390,7 @@
       });
     }
 
+    rerenderCallbacks.push(saveAndRender);
     saveAndRender();
   }
 
@@ -414,6 +430,16 @@
       if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
     });
 
+    document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-title");
+      if (dict[key] !== undefined) el.setAttribute("title", dict[key]);
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+    });
+
     const noticeEl = document.getElementById("locale-notice");
     if (noticeEl) {
       if (dict.nonBgNotice) {
@@ -425,6 +451,7 @@
     }
 
     rerenderCallbacks.forEach((fn) => fn());
+    document.dispatchEvent(new CustomEvent("craft:langchange", { detail: { lang: langCode } }));
   }
 
   function initLanguageMenu() {
@@ -557,28 +584,40 @@
       if (moreWrap) moreWrap.style.display = shown.length < filtered.length ? "flex" : "none";
 
       if (!filtered.length) {
-        ledger.innerHTML = `<div class="empty-state">No matching terms found for "${escapeHtml(query)}".</div>`;
+        ledger.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyTerms", "No matching terms found for"))} "${escapeHtml(query)}".</div>`;
         return;
       }
 
+      const catKeyMap = {
+        frameworks: "catFrameworks",
+        graphic: "catGraphic",
+        web: "catWeb",
+        uiux: "catUiux",
+        seo: "catSeo",
+        aisearch: "catAiSearch",
+        aiworkflow: "catAiWork",
+        icm: "catIcm"
+      };
+
       ledger.innerHTML = shown
-        .map((t) => {
-          const isDone = mastered.has(t.id);
+        .map((item) => {
+          const isDone = mastered.has(item.id);
+          const localizedCat = catKeyMap[item.cat] ? t(catKeyMap[item.cat], item.catLabelEn) : (showBg ? item.catLabelBg : item.catLabelEn);
           return `
-          <article class="term-item${isDone ? " is-mastered" : ""}" data-term-id="${escapeHtml(t.id)}">
+          <article class="term-item${isDone ? " is-mastered" : ""}" data-term-id="${escapeHtml(item.id)}">
             <div class="term-head">
               <div class="term-names">
-                <h3 class="term-en">${escapeHtml(t.en)}</h3>
-                ${showBg ? `<span class="term-bg">${escapeHtml(t.bg)}</span>` : ""}
+                <h3 class="term-en">${escapeHtml(item.en)}</h3>
+                ${showBg ? `<span class="term-bg">${escapeHtml(item.bg)}</span>` : ""}
               </div>
               <div class="term-meta">
-                <span class="term-cat">${escapeHtml(showBg ? t.catLabelBg : t.catLabelEn)}</span>
+                <span class="term-cat">${escapeHtml(localizedCat)}</span>
                 <button
                   type="button"
                   class="master-toggle"
-                  data-master-id="${escapeHtml(t.id)}"
+                  data-master-id="${escapeHtml(item.id)}"
                   aria-pressed="${isDone ? "true" : "false"}"
-                  aria-label="Mark ${escapeHtml(t.en)} as mastered">
+                  aria-label="Mark ${escapeHtml(item.en)} as mastered">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
                   </svg>
@@ -586,12 +625,12 @@
               </div>
             </div>
             <div class="term-defs">
-              ${showBg ? `<p class="term-def-bg">${escapeHtml(t.defBg)}</p>` : ""}
-              <p class="term-def-en">${escapeHtml(t.defEn)}</p>
+              ${showBg ? `<p class="term-def-bg">${escapeHtml(item.defBg)}</p>` : ""}
+              <p class="term-def-en">${escapeHtml(item.defEn)}</p>
             </div>
             <div class="term-tip">
-              ${showBg ? `<div><strong>${escapeHtml(dict.practiceTag || "IN PRACTICE:")}</strong> ${escapeHtml(t.tipBg)}</div>` : ""}
-              <div style="${showBg ? "margin-top:4px;" : ""}"><strong>IN PRACTICE / AI:</strong> ${escapeHtml(t.tipEn)}</div>
+              ${showBg ? `<div><strong>${escapeHtml(dict.practiceTag || "IN PRACTICE:")}</strong> ${escapeHtml(item.tipBg)}</div>` : ""}
+              <div style="${showBg ? "margin-top:4px;" : ""}"><strong>${escapeHtml(showBg ? "IN PRACTICE / AI:" : t("practiceTag", "IN PRACTICE / AI:"))}</strong> ${escapeHtml(item.tipEn)}</div>
             </div>
           </article>`;
         })
@@ -711,28 +750,43 @@
       if (countEl) countEl.textContent = `${list.length} / ${window.CRAFT_PROMPTS.length}`;
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-state">No prompt blueprints matched "${escapeHtml(query)}".</div>`;
+        grid.innerHTML = `<div class="empty-state">${escapeHtml(t("emptyPrompts", "No prompt blueprints matched"))} "${escapeHtml(query)}".</div>`;
         return;
       }
+
+      const pCatKeyMap = {
+        build: "pCatBuild",
+        craft: "pCatCraft",
+        stack: "pCatStack",
+        speed: "pCatSpeed",
+        ux: "pCatUx",
+        seo: "pCatSeo",
+        launch: "pCatLaunch"
+      };
+      const localizedPrompts = dict.prompts || {};
 
       grid.innerHTML = list
         .map((p) => {
           const finalPrompt = interpolatePrompt(p.prompt);
+          const lp = localizedPrompts[p.id];
+          const title = (lp && lp.title) || (showBg ? p.titleBg : p.titleEn);
+          const why = (lp && lp.why) || (showBg ? p.whyBg : p.whyEn);
+          const catLabel = pCatKeyMap[p.cat] ? t(pCatKeyMap[p.cat], p.catLabelEn) : (showBg ? p.catLabelBg : p.catLabelEn);
           return `
           <article class="prompt-card">
             <div class="prompt-card-head">
-              <h3>${escapeHtml(showBg ? p.titleBg : p.titleEn)}</h3>
-              <span class="term-cat">${escapeHtml(showBg ? p.catLabelBg : p.catLabelEn)}</span>
+              <h3>${escapeHtml(title)}</h3>
+              <span class="term-cat">${escapeHtml(catLabel)}</span>
             </div>
-            <p class="prompt-why">${escapeHtml(showBg ? p.whyBg : p.whyEn)}</p>
+            <p class="prompt-why">${escapeHtml(why)}</p>
             <pre class="prompt-code-box">${escapeHtml(finalPrompt)}</pre>
             <div class="prompt-card-foot">
-              <span class="mono" style="font-size:11.5px;color:var(--muted);">Step-by-Step English Prompt</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">${escapeHtml(t("promptLangNote", "English Prompt (AI-Optimized)"))}</span>
               <button type="button" class="copy-prompt-btn" data-copy-id="${escapeHtml(p.id)}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
-                <span>${escapeHtml(dict.copyBtn || "Copy Prompt")}</span>
+                <span>${escapeHtml(t("copyBtn", "Copy Prompt"))}</span>
               </button>
             </div>
           </article>`;
@@ -815,16 +869,16 @@
       const cfg = window.CRAFT_CONFIG;
       const buttons = [];
       if (cfg.repoUrl) {
-        buttons.push(`<a href="${escapeHtml(cfg.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-light">GitHub Repository</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="btnGithubRepo">GitHub Repository</a>`);
       }
       if (cfg.donations && cfg.donations.buyMeACoffee) {
-        buttons.push(`<a href="${escapeHtml(cfg.donations.buyMeACoffee)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">Buy Me a Coffee</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.donations.buyMeACoffee)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buy Me a Coffee</a>`);
       }
       if (cfg.donations && cfg.donations.githubSponsors) {
-        buttons.push(`<a href="${escapeHtml(cfg.donations.githubSponsors)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">GitHub Sponsors</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.donations.githubSponsors)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Sponsors</a>`);
       }
       if (cfg.donations && cfg.donations.kofi) {
-        buttons.push(`<a href="${escapeHtml(cfg.donations.kofi)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">Ko-fi</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.donations.kofi)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ko-fi</a>`);
       }
       supportActions.innerHTML = buttons.join("");
     }
@@ -855,22 +909,28 @@
 
     function renderRoadmap() {
       const showBg = currentLang === "bg";
-      root.innerHTML = window.CRAFT_ROADMAP.map(
-        (phase) => `
+      const dict = getDict();
+      const locRm = dict.roadmap || {};
+      root.innerHTML = window.CRAFT_ROADMAP.map((phase) => {
+        const lp = locRm[phase.id];
+        const weeks = (lp && lp.weeks) || (showBg ? phase.weeksBg : phase.weeksEn);
+        const title = (lp && lp.title) || (showBg ? phase.titleBg : phase.titleEn);
+        const summary = (lp && lp.summary) || (showBg ? phase.summaryBg : phase.summaryEn);
+        return `
         <section class="roadmap-phase" id="${phase.id}">
           <div class="phase-rail">
             <span class="phase-num">${phase.num}</span>
-            ${showBg ? `<span class="phase-weeks">${phase.weeksBg}</span>` : ""}
-            <span class="phase-weeks">${phase.weeksEn}</span>
+            <span class="phase-weeks">${escapeHtml(weeks)}</span>
+            ${showBg ? `<span class="phase-weeks">${escapeHtml(phase.weeksEn)}</span>` : ""}
           </div>
           <div class="phase-body">
             <h2>
-              ${showBg ? `<span>${phase.titleBg}</span>` : ""}
-              <span style="display:block;color:${showBg ? "var(--muted)" : "var(--ink)"};font-family:${showBg ? "var(--font-body)" : "var(--font-display)"};font-size:${showBg ? "0.95rem" : "1.25rem"};font-weight:${showBg ? "500" : "700"};margin-top:${showBg ? "4px" : "0"};">${phase.titleEn}</span>
+              <span>${escapeHtml(title)}</span>
+              ${showBg ? `<span style="display:block;color:var(--muted);font-family:var(--font-body);font-size:0.95rem;font-weight:500;margin-top:4px;">${escapeHtml(phase.titleEn)}</span>` : ""}
             </h2>
             <p class="phase-summary">
-              ${showBg ? `<span>${phase.summaryBg}</span>` : ""}
-              <span style="display:block;margin-top:${showBg ? "6px" : "0"};">${phase.summaryEn}</span>
+              <span>${escapeHtml(summary)}</span>
+              ${showBg ? `<span style="display:block;margin-top:6px;">${escapeHtml(phase.summaryEn)}</span>` : ""}
             </p>
             <ul class="phase-tasks">
               ${phase.tasks
@@ -880,8 +940,8 @@
                   <li class="phase-task${checked ? " is-done" : ""}">
                     <input type="checkbox" id="${task.id}" data-task-id="${task.id}" ${checked ? "checked" : ""}>
                     <label for="${task.id}">
-                      ${showBg ? `<span style="display:block;color:var(--ink);font-weight:500;">${task.bg}</span>` : ""}
-                      <span style="display:block;color:${showBg ? "var(--muted)" : "var(--ink)"};font-size:${showBg ? "0.9rem" : "0.95rem"};margin-top:${showBg ? "3px" : "0"};">${task.en}</span>
+                      ${showBg ? `<span style="display:block;color:var(--ink);font-weight:500;">${escapeHtml(task.bg)}</span>` : ""}
+                      <span style="display:block;color:${showBg ? "var(--muted)" : "var(--ink)"};font-size:${showBg ? "0.9rem" : "0.95rem"};margin-top:${showBg ? "3px" : "0"};">${escapeHtml(task.en)}</span>
                     </label>
                   </li>`;
                 })
@@ -892,7 +952,7 @@
                 .map(
                   (r) => `
                 <a class="resource-link" href="${r.url}" target="_blank" rel="noopener noreferrer">
-                  <span>${r.label}</span>
+                  <span>${escapeHtml(r.label)}</span>
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M5 11L11 5M11 5H6M11 5V10" stroke="currentColor" stroke-width="1.6"/>
                   </svg>
@@ -901,8 +961,8 @@
                 .join("")}
             </div>
           </div>
-        </section>`
-      ).join("");
+        </section>`;
+      }).join("");
     }
 
     rerenderCallbacks.push(renderRoadmap);

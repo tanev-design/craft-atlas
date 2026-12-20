@@ -60,7 +60,7 @@
   </script>
 </head>
 <body id="top">
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
 
   <!-- ==================== FLOATING CAPSULE NAVIGATION ==================== -->
   <header class="site-header">
@@ -88,7 +88,7 @@
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" title="Switch Dark / Light Theme">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -126,8 +126,8 @@
     <section class="hero-atmosphere">
       <div class="container hero-inner">
         <a href="prompts.html" class="hero-pill">
-          <span class="hero-pill-badge">NEW</span>
-          <span data-i18n="heroPill">30 Step-by-Step Production Website Prompts &rarr;</span>
+          <span class="hero-pill-badge" data-i18n="heroBadgeNew">NEW</span>
+          <span data-i18n="heroPill">30 Step-by-Step Production Website Prompts -></span>
         </a>
 
         <h1 class="hero-title" data-i18n="heroTitle">The visual craft atlas for AI web designers</h1>
@@ -138,7 +138,7 @@
             type="button"
             class="hero-copy-pill"
             data-copy-text="Build a production-ready website with 60-30-10 color tokens, concentric card radii, fluid clamp() typography, zero-FOUC dark/light theme, 390px mobile perfection, LCP under 1.8s, WCAG 2.2 AA contrast, connected JSON-LD Schema, and CSP/HSTS headers.">
-            <span class="hero-copy-text">$ Copy 1-Line Production Master Spec</span>
+            <span class="hero-copy-text" data-i18n="heroCopyPill">$ Copy 1-Line Production Master Spec</span>
             <span class="hero-copy-icon" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </span>
@@ -155,10 +155,10 @@
         <!-- OVERLAPPING FROSTED 4-TAB INTERACTIVE PREVIEW FRAME -->
         <div class="hero-showcase-wrap">
           <div class="showcase-tabs" role="tablist" aria-label="Interactive Craft Preview">
-            <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-showcase-tab="tokens">60-30-10 Tokens</button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="checks">Browser Self-Check</button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="vitals">Core Web Vitals</button>
-            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="geo">SEO / AIO / GEO</button>
+            <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-showcase-tab="tokens" data-i18n="scTabTokens">60-30-10 Tokens</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="checks" data-i18n="scTabChecks">Browser Self-Check</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="vitals" data-i18n="scTabVitals">Core Web Vitals</button>
+            <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-showcase-tab="geo" data-i18n="scTabGeo">SEO / AIO / GEO</button>
           </div>
 
           <div class="showcase-frame">
@@ -166,25 +166,25 @@
               <div class="window-chrome">
                 <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                 <span class="window-url">craft-atlas / production-blueprint</span>
-                <span class="status-chip chip-pass">PRODUCTION READY</span>
+                <span class="status-chip chip-pass" data-i18n="scStatusReady">PRODUCTION READY</span>
               </div>
 
               <!-- Preview 1: 60-30-10 Tokens -->
               <div class="showcase-panel is-active" data-showcase-panel="tokens">
                 <div class="preview-grid-2">
                   <div>
-                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;">Mineral Paper + Concentric Depth</h2>
-                    <p style="margin:0;font-size:14px;color:var(--muted);">Disciplined 60% calm canvas, 30% elevated card surfaces, and 10% luminous cobalt accent give websites calm authority in both Light and Dark themes.</p>
+                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;" data-i18n="scTokTitle">Mineral Paper + Concentric Depth</h2>
+                    <p style="margin:0;font-size:14px;color:var(--muted);" data-i18n="scTokDesc">Disciplined 60% calm canvas, 30% elevated card surfaces, and 10% luminous cobalt accent give websites calm authority in both Light and Dark themes.</p>
                     <div class="preview-swatches" aria-label="60-30-10 Swatch Preview">
-                      <div class="preview-swatch sw-60">60% Ground</div>
-                      <div class="preview-swatch sw-30">30% Surface</div>
-                      <div class="preview-swatch sw-10">10%</div>
+                      <div class="preview-swatch sw-60" data-i18n="sw60">60% Ground</div>
+                      <div class="preview-swatch sw-30" data-i18n="sw30">30% Surface</div>
+                      <div class="preview-swatch sw-10" data-i18n="sw10">10%</div>
                     </div>
                   </div>
                   <div class="kpi-trio">
-                    <div class="kpi-cell"><span class="kpi-label">Contrast</span><span class="kpi-value">16.8:1</span><span class="kpi-delta">WCAG AAA</span></div>
-                    <div class="kpi-cell"><span class="kpi-label">Radii</span><span class="kpi-value">24/18px</span><span class="kpi-delta">Concentric</span></div>
-                    <div class="kpi-cell"><span class="kpi-label">Theme</span><span class="kpi-value">0ms</span><span class="kpi-delta">Zero FOUC</span></div>
+                    <div class="kpi-cell"><span class="kpi-label" data-i18n="scKpiContrast">Contrast</span><span class="kpi-value">16.8:1</span><span class="kpi-delta">WCAG AAA</span></div>
+                    <div class="kpi-cell"><span class="kpi-label" data-i18n="scKpiRadii">Radii</span><span class="kpi-value">24/18px</span><span class="kpi-delta" data-i18n="scKpiConcentric">Concentric</span></div>
+                    <div class="kpi-cell"><span class="kpi-label" data-i18n="scKpiTheme">Theme</span><span class="kpi-value">0ms</span><span class="kpi-delta" data-i18n="scKpiZeroFouc">Zero FOUC</span></div>
                   </div>
                 </div>
               </div>
@@ -193,13 +193,13 @@
               <div class="showcase-panel" data-showcase-panel="checks">
                 <div class="preview-grid-2">
                   <div>
-                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;">Verify Every Viewport Before Shipping</h2>
-                    <p style="margin:0;font-size:14px;color:var(--muted);">Great AI direction does not stop at desktop 1440px. Inspect tablet 768px, mobile 390px, touch target size, focus rings, and theme persistence on Back/Forward navigation.</p>
+                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;" data-i18n="scChkTitle">Verify Every Viewport Before Shipping</h2>
+                    <p style="margin:0;font-size:14px;color:var(--muted);" data-i18n="scChkDesc">Great AI direction does not stop at desktop 1440px. Inspect tablet 768px, mobile 390px, touch target size, focus rings, and theme persistence on Back/Forward navigation.</p>
                   </div>
                   <div class="audit-card-ui" style="box-shadow:var(--ring);">
-                    <div class="audit-row"><div><span class="audit-row-title">overflow-390px</span><span class="audit-row-desc">0px horizontal scroll across all sections</span></div><span class="status-chip chip-pass">PASS</span></div>
-                    <div class="audit-row"><div><span class="audit-row-title">fitts-tap-targets</span><span class="audit-row-desc">All buttons &amp; links &gt;= 44x44px</span></div><span class="status-chip chip-pass">PASS</span></div>
-                    <div class="audit-row" style="border:0;"><div><span class="audit-row-title">theme-bfcache-sync</span><span class="audit-row-desc">Zero flash on reload or Back button</span></div><span class="status-chip chip-pass">PASS</span></div>
+                    <div class="audit-row"><div><span class="audit-row-title">overflow-390px</span><span class="audit-row-desc" data-i18n="scChk1Desc">0px horizontal scroll across all sections</span></div><span class="status-chip chip-pass">PASS</span></div>
+                    <div class="audit-row"><div><span class="audit-row-title">fitts-tap-targets</span><span class="audit-row-desc" data-i18n="scChk2Desc">All buttons &amp; links &gt;= 44x44px</span></div><span class="status-chip chip-pass">PASS</span></div>
+                    <div class="audit-row" style="border:0;"><div><span class="audit-row-title">theme-bfcache-sync</span><span class="audit-row-desc" data-i18n="scChk3Desc">Zero flash on reload or Back button</span></div><span class="status-chip chip-pass">PASS</span></div>
                   </div>
                 </div>
               </div>
@@ -208,13 +208,13 @@
               <div class="showcase-panel" data-showcase-panel="vitals">
                 <div class="preview-grid-2">
                   <div>
-                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;">Sub-2-Second Speed &amp; Zero Layout Jump</h2>
-                    <p style="margin:0;font-size:14px;color:var(--muted);">Preload critical WOFF2 subsets, set fetchpriority=&quot;high&quot; on the LCP hero media, lock explicit width/height on images, and animate strictly on GPU compositor properties.</p>
+                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;" data-i18n="scVitTitle">Sub-2-Second Speed &amp; Zero Layout Jump</h2>
+                    <p style="margin:0;font-size:14px;color:var(--muted);" data-i18n="scVitDesc">Preload critical WOFF2 subsets, set fetchpriority=&quot;high&quot; on the LCP hero media, lock explicit width/height on images, and animate strictly on GPU compositor properties.</p>
                   </div>
                   <div class="kpi-trio">
                     <div class="kpi-cell"><span class="kpi-label">LCP</span><span class="kpi-value">1.1 s</span><span class="kpi-delta">Good &lt;= 2.5s</span></div>
                     <div class="kpi-cell"><span class="kpi-label">INP</span><span class="kpi-value">42 ms</span><span class="kpi-delta">Good &lt;= 200ms</span></div>
-                    <div class="kpi-cell"><span class="kpi-label">CLS</span><span class="kpi-value">0.00</span><span class="kpi-delta">Zero Shift</span></div>
+                    <div class="kpi-cell"><span class="kpi-label">CLS</span><span class="kpi-value">0.00</span><span class="kpi-delta" data-i18n="scVitClsNote">Zero Shift</span></div>
                   </div>
                 </div>
               </div>
@@ -223,13 +223,13 @@
               <div class="showcase-panel" data-showcase-panel="geo">
                 <div class="preview-grid-2">
                   <div>
-                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;">Rank in Google &amp; Earn AI Search Citations</h2>
-                    <p style="margin:0;font-size:14px;color:var(--muted);">Pair Answer-First 40-60 word summaries under descriptive H2s with semantic comparison tables, connected JSON-LD @graph entities, AI crawler rules, and /llms.txt.</p>
+                    <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:1.45rem;letter-spacing:-0.03em;" data-i18n="scGeoTitle">Rank in Google &amp; Earn AI Search Citations</h2>
+                    <p style="margin:0;font-size:14px;color:var(--muted);" data-i18n="scGeoDesc">Pair Answer-First 40-60 word summaries under descriptive H2s with semantic comparison tables, connected JSON-LD @graph entities, AI crawler rules, and /llms.txt.</p>
                   </div>
                   <div class="kpi-trio">
-                    <div class="kpi-cell"><span class="kpi-label">Schema</span><span class="kpi-value">@graph</span><span class="kpi-delta">Connected</span></div>
-                    <div class="kpi-cell"><span class="kpi-label">GEO Bots</span><span class="kpi-value">Open</span><span class="kpi-delta">robots.txt</span></div>
-                    <div class="kpi-cell"><span class="kpi-label">Index</span><span class="kpi-value">/llms</span><span class="kpi-delta">AI-Ready</span></div>
+                    <div class="kpi-cell"><span class="kpi-label" data-i18n="scGeoSchema">Schema</span><span class="kpi-value">@graph</span><span class="kpi-delta" data-i18n="scGeoConnected">Connected</span></div>
+                    <div class="kpi-cell"><span class="kpi-label" data-i18n="scGeoBots">GEO Bots</span><span class="kpi-value" data-i18n="scGeoOpen">Open</span><span class="kpi-delta">robots.txt</span></div>
+                    <div class="kpi-cell"><span class="kpi-label" data-i18n="scGeoIndex">Index</span><span class="kpi-value">/llms</span><span class="kpi-delta" data-i18n="scGeoAiReady">AI-Ready</span></div>
                   </div>
                 </div>
               </div>
@@ -245,28 +245,28 @@
         <div class="cells-grid cells-5">
           <div class="cell-card">
             <span class="cheat-num">16px / 65ch</span>
-            <span class="cheat-label">Readable Body Rule</span>
-            <p class="cheat-rule">Minimum 16px text, 1.55-1.65 line-height, max 65 characters per line.</p>
+            <span class="cheat-label" data-i18n="cheat1Label">Readable Body Rule</span>
+            <p class="cheat-rule" data-i18n="cheat1Rule">Minimum 16px text, 1.55-1.65 line-height, max 65 characters per line.</p>
           </div>
           <div class="cell-card">
             <span class="cheat-num">4.5 : 1 AA</span>
-            <span class="cheat-label">WCAG Contrast Floor</span>
-            <p class="cheat-rule">Normal text clears 4.5:1 contrast; large headings and icons clear 3:1.</p>
+            <span class="cheat-label" data-i18n="cheat2Label">WCAG Contrast Floor</span>
+            <p class="cheat-rule" data-i18n="cheat2Rule">Normal text clears 4.5:1 contrast; large headings and icons clear 3:1.</p>
           </div>
           <div class="cell-card">
             <span class="cheat-num">44 x 44 px</span>
-            <span class="cheat-label">Fitts Mobile Target</span>
-            <p class="cheat-rule">Every touch button, chip, and nav link clears 44px height on mobile.</p>
+            <span class="cheat-label" data-i18n="cheat3Label">Fitts Mobile Target</span>
+            <p class="cheat-rule" data-i18n="cheat3Rule">Every touch button, chip, and nav link clears 44px height on mobile.</p>
           </div>
           <div class="cell-card">
             <span class="cheat-num">&lt;= 240 ms</span>
-            <span class="cheat-label">GPU Ease-Out Motion</span>
-            <p class="cheat-rule">Animate transform &amp; opacity only with ease-out; ban layout shifts.</p>
+            <span class="cheat-label" data-i18n="cheat4Label">GPU Ease-Out Motion</span>
+            <p class="cheat-rule" data-i18n="cheat4Rule">Animate transform &amp; opacity only with ease-out; ban layout shifts.</p>
           </div>
           <div class="cell-card">
             <span class="cheat-num">1.8s / 0 CLS</span>
-            <span class="cheat-label">Production Speed Bar</span>
-            <p class="cheat-rule">Hero loads fast (LCP), zero shift (CLS 0), instant click (INP &lt;= 200ms).</p>
+            <span class="cheat-label" data-i18n="cheat5Label">Production Speed Bar</span>
+            <p class="cheat-rule" data-i18n="cheat5Rule">Hero loads fast (LCP), zero shift (CLS 0), instant click (INP &lt;= 200ms).</p>
           </div>
         </div>
       </div>
@@ -293,7 +293,7 @@
             <div class="story-art story-art-ember">
               <div class="audit-card-ui">
                 <div class="audit-card-head">
-                  <span>Browser &amp; Theme Checks</span>
+                  <span data-i18n="storyAuditHead">Browser &amp; Theme Checks</span>
                   <span class="vp-pills"><span>1440</span><span>768</span><span>390</span></span>
                 </div>
                 <div id="story-audit-rows" class="audit-rows"></div>
@@ -317,23 +317,23 @@
             <div class="story-art story-art-peach">
               <div class="audit-card-ui">
                 <div class="audit-card-head">
-                  <span>Production Telemetry</span>
-                  <span class="mono" style="font-size:11px;color:var(--muted);">7-Day Mobile Field Data</span>
+                  <span data-i18n="storyPerfHead">Production Telemetry</span>
+                  <span class="mono" style="font-size:11px;color:var(--muted);" data-i18n="storyPerfSub">7-Day Mobile Field Data</span>
                 </div>
                 <div class="kpi-trio" style="border-radius:0;box-shadow:none;border-bottom:1px solid var(--hair);">
-                  <div class="kpi-cell"><span class="kpi-label">LCP Speed</span><span id="story-kpi-lcp" class="kpi-value">1.1 s</span></div>
-                  <div class="kpi-cell"><span class="kpi-label">CLS Shift</span><span id="story-kpi-cls" class="kpi-value">0.00</span></div>
-                  <div class="kpi-cell"><span class="kpi-label">Conversion</span><span id="story-kpi-cr" class="kpi-value">4.6%</span></div>
+                  <div class="kpi-cell"><span class="kpi-label" data-i18n="kpiLcpSpeed">LCP Speed</span><span id="story-kpi-lcp" class="kpi-value">1.1 s</span></div>
+                  <div class="kpi-cell"><span class="kpi-label" data-i18n="kpiClsShift">CLS Shift</span><span id="story-kpi-cls" class="kpi-value">0.00</span></div>
+                  <div class="kpi-cell"><span class="kpi-label" data-i18n="kpiConversion">Conversion</span><span id="story-kpi-cr" class="kpi-value">4.6%</span></div>
                 </div>
                 <div style="padding:14px 16px;">
                   <div class="chart-bars" aria-label="Daily performance chart">
-                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:58%;"></div><span class="chart-bar-label">Mon</span></div>
-                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:66%;"></div><span class="chart-bar-label">Tue</span></div>
-                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:72%;"></div><span class="chart-bar-label">Wed</span></div>
-                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:78%;"></div><span class="chart-bar-label">Thu</span></div>
-                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:84%;"></div><span class="chart-bar-label">Fri</span></div>
-                    <div class="chart-bar-col"><div class="chart-bar is-peak" data-perf-bar style="height:98%;"></div><span class="chart-bar-label">Sat</span></div>
-                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:90%;"></div><span class="chart-bar-label">Sun</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:58%;"></div><span class="chart-bar-label" data-i18n="dayMon">Mon</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:66%;"></div><span class="chart-bar-label" data-i18n="dayTue">Tue</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:72%;"></div><span class="chart-bar-label" data-i18n="dayWed">Wed</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:78%;"></div><span class="chart-bar-label" data-i18n="dayThu">Thu</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:84%;"></div><span class="chart-bar-label" data-i18n="dayFri">Fri</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar is-peak" data-perf-bar style="height:98%;"></div><span class="chart-bar-label" data-i18n="daySat">Sat</span></div>
+                    <div class="chart-bar-col"><div class="chart-bar" data-perf-bar style="height:90%;"></div><span class="chart-bar-label" data-i18n="daySun">Sun</span></div>
                   </div>
                 </div>
               </div>
@@ -352,37 +352,37 @@
         </div>
 
         <div class="fork-prompt-card">
-          <span class="mono" style="font-size:11.5px;color:var(--accent);font-weight:700;">SHARED GOAL</span>
-          <p style="margin:6px 0 0;font-size:15.5px;color:var(--ink);">Build a fast, high-converting SaaS or studio website that looks unmistakable on desktop and 390px mobile, supports flawless dark mode, and ranks in both Google and AI search.</p>
+          <span class="mono" style="font-size:11.5px;color:var(--accent);font-weight:700;" data-i18n="forkSharedLabel">SHARED GOAL</span>
+          <p style="margin:6px 0 0;font-size:15.5px;color:var(--ink);" data-i18n="forkSharedGoal">Build a fast, high-converting SaaS or studio website that looks unmistakable on desktop and 390px mobile, supports flawless dark mode, and ranks in both Google and AI search.</p>
         </div>
 
         <div class="fork-tree" aria-hidden="true"></div>
 
         <div class="fork-compare-grid">
           <div class="fork-col">
-            <span class="fork-pill fork-pill-muted">Vague 1-Line Prompt</span>
+            <span class="fork-pill fork-pill-muted" data-i18n="forkBadPill">Vague 1-Line Prompt</span>
             <div class="fork-panel">
-              <p class="mono" style="margin:0;font-size:12.5px;color:var(--signal-bad);">"Make me a cool modern website with animations, dark mode, and SEO."</p>
+              <p class="mono" style="margin:0;font-size:12.5px;color:var(--signal-bad);" data-i18n="forkBadQuote">&quot;Make me a cool modern website with animations, dark mode, and SEO.&quot;</p>
               <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:6px;">
-                <li>Default purple-indigo gradient over centered generic text</li>
-                <li>3 equal icon boxes with hollow buzzword copy</li>
-                <li>White screen flash when navigating in dark mode</li>
-                <li>390px mobile overflow + unoptimized 4MB images</li>
-                <li>Missing JSON-LD Schema, OG cards, and CSP headers</li>
+                <li data-i18n="forkBad1">Default purple-indigo gradient over centered generic text</li>
+                <li data-i18n="forkBad2">3 equal icon boxes with hollow buzzword copy</li>
+                <li data-i18n="forkBad3">White screen flash when navigating in dark mode</li>
+                <li data-i18n="forkBad4">390px mobile overflow + unoptimized 4MB images</li>
+                <li data-i18n="forkBad5">Missing JSON-LD Schema, OG cards, and CSP headers</li>
               </ul>
             </div>
           </div>
 
           <div class="fork-col">
-            <span class="fork-pill fork-pill-win">Step-by-Step Production Prompt</span>
+            <span class="fork-pill fork-pill-win" data-i18n="forkWinPill">Step-by-Step Production Prompt</span>
             <div class="fork-panel is-win">
-              <p class="mono" style="margin:0;font-size:12.5px;color:var(--signal-ok);">"Step 1: 60-30-10 tokens + zero-FOUC head boot. Step 2: Atmospheric hero + clamp() type. Step 3: 390px &amp; 44px touch targets. Step 4: LCP &lt; 1.8s, WCAG AA, JSON-LD @graph &amp; CSP headers."</p>
+              <p class="mono" style="margin:0;font-size:12.5px;color:var(--signal-ok);" data-i18n="forkWinQuote">&quot;Step 1: 60-30-10 tokens + zero-FOUC head boot. Step 2: Atmospheric hero + clamp() type. Step 3: 390px &amp; 44px touch targets. Step 4: LCP &lt; 1.8s, WCAG AA, JSON-LD @graph &amp; CSP headers.&quot;</p>
               <ul style="margin:4px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink);display:grid;gap:6px;">
-                <li>Gallery-grade warm or obsidian surface hierarchy</li>
-                <li>Concentric framing, subtle film grain, tactile 60fps feedback</li>
-                <li>Zero-FOUC theme + Back/Forward cache persistence</li>
-                <li>1.1s LCP, 0.00 CLS, WCAG 2.2 AA contrast verified</li>
-                <li>Complete SEO/AIO/GEO + Vercel/Cloudflare security headers</li>
+                <li data-i18n="forkWin1">Gallery-grade mineral or obsidian surface hierarchy</li>
+                <li data-i18n="forkWin2">Concentric framing, subtle film grain, tactile 60fps feedback</li>
+                <li data-i18n="forkWin3">Zero-FOUC theme + Back/Forward cache persistence</li>
+                <li data-i18n="forkWin4">1.1s LCP, 0.00 CLS, WCAG 2.2 AA contrast verified</li>
+                <li data-i18n="forkWin5">Complete SEO/AIO/GEO + Vercel/Cloudflare security headers</li>
               </ul>
             </div>
           </div>
@@ -512,26 +512,26 @@
                 </div>
 
                 <div class="typo-live-sample">
-                  <p id="typo-sample-heading" class="typo-sample-heading">Type Craft &amp; Rhythm</p>
-                  <p id="typo-sample-body" class="typo-sample-body">Optimal body line length (Measure) stays between 55 and 75 characters (ch) with 1.55 to 1.65 line-height. Large display headlines tighten cleanly with -0.02em to -0.04em letter-spacing.</p>
+                  <p id="typo-sample-heading" class="typo-sample-heading" data-i18n="lab1SampleHead">Type Craft &amp; Rhythm</p>
+                  <p id="typo-sample-body" class="typo-sample-body" data-i18n="lab1SampleBody">Optimal body line length (Measure) stays between 55 and 75 characters (ch) with 1.55 to 1.65 line-height. Large display headlines tighten cleanly with -0.02em to -0.04em letter-spacing.</p>
                 </div>
               </div>
 
               <div class="lab-controls">
                 <div class="control-group">
-                  <div class="control-header"><label for="typo-size">Display Size</label><span id="typo-size-val" class="control-value">32 px</span></div>
+                  <div class="control-header"><label for="typo-size" data-i18n="lab1Size">Display Size</label><span id="typo-size-val" class="control-value">32 px</span></div>
                   <input type="range" id="typo-size" min="20" max="52" value="32">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="typo-tracking">Tracking (letter-spacing)</label><span id="typo-tracking-val" class="control-value">-0.020 em</span></div>
+                  <div class="control-header"><label for="typo-tracking" data-i18n="lab1Tracking">Tracking (letter-spacing)</label><span id="typo-tracking-val" class="control-value">-0.020 em</span></div>
                   <input type="range" id="typo-tracking" min="-60" max="120" value="-20">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="typo-leading">Leading (line-height)</label><span id="typo-leading-val" class="control-value">1.60</span></div>
+                  <div class="control-header"><label for="typo-leading" data-i18n="lab1Leading">Leading (line-height)</label><span id="typo-leading-val" class="control-value">1.60</span></div>
                   <input type="range" id="typo-leading" min="110" max="220" value="160">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="typo-measure">Measure (Line Width)</label><span id="typo-measure-val" class="control-value">65 ch (optimal)</span></div>
+                  <div class="control-header"><label for="typo-measure" data-i18n="lab1Measure">Measure (Line Width)</label><span id="typo-measure-val" class="control-value">65 ch (optimal)</span></div>
                   <input type="range" id="typo-measure" min="32" max="90" value="65">
                 </div>
 
@@ -587,26 +587,26 @@
 
               <div class="lab-controls">
                 <div class="control-group">
-                  <span class="control-header">box-sizing (compare exact geometry)</span>
+                  <span class="control-header" data-i18n="lab2Sizing">box-sizing (compare exact geometry)</span>
                   <div class="segmented-row">
                     <button type="button" class="seg-btn is-active" data-box-sizing="border-box" aria-pressed="true">border-box (Standard)</button>
                     <button type="button" class="seg-btn" data-box-sizing="content-box" aria-pressed="false">content-box (Expands)</button>
                   </div>
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="bm-width-in">Declared width</label><span id="bm-width-val" class="control-value">240 px</span></div>
+                  <div class="control-header"><label for="bm-width-in" data-i18n="lab2Width">Declared width</label><span id="bm-width-val" class="control-value">240 px</span></div>
                   <input type="range" id="bm-width-in" min="180" max="320" value="240">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="bm-padding-in">Padding</label><span id="bm-padding-val" class="control-value">24 px</span></div>
+                  <div class="control-header"><label for="bm-padding-in" data-i18n="lab2Padding">Padding</label><span id="bm-padding-val" class="control-value">24 px</span></div>
                   <input type="range" id="bm-padding-in" min="8" max="44" value="24">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="bm-border-in">Border</label><span id="bm-border-val" class="control-value">4 px</span></div>
+                  <div class="control-header"><label for="bm-border-in" data-i18n="lab2Border">Border</label><span id="bm-border-val" class="control-value">4 px</span></div>
                   <input type="range" id="bm-border-in" min="1" max="14" value="4">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="bm-margin-in">Margin</label><span id="bm-margin-val" class="control-value">20 px</span></div>
+                  <div class="control-header"><label for="bm-margin-in" data-i18n="lab2Margin">Margin</label><span id="bm-margin-val" class="control-value">20 px</span></div>
                   <input type="range" id="bm-margin-in" min="8" max="44" value="20">
                 </div>
               </div>
@@ -626,15 +626,15 @@
                 <div id="contrast-preview" class="mini-ui-preview" style="background:#F4F7FB;color:#0A1220;">
                   <div id="mini-ui-surface" class="mini-ui-surface" style="background:#FFFFFF;">
                     <div>
-                      <strong style="display:block;font-size:1rem;margin-bottom:4px;">60-30-10 Balance &amp; Live WCAG Contrast</strong>
-                      <span style="font-size:13.5px;opacity:0.86;">Body text (16px) requires &gt;= 4.5:1 contrast (WCAG AA). Reserve accent strictly for primary CTAs.</span>
+                      <strong style="display:block;font-size:1rem;margin-bottom:4px;" data-i18n="lab3PreviewTitle">60-30-10 Balance &amp; Live WCAG Contrast</strong>
+                      <span style="font-size:13.5px;opacity:0.86;" data-i18n="lab3PreviewDesc">Body text (16px) requires &gt;= 4.5:1 contrast (WCAG AA). Reserve accent strictly for primary CTAs.</span>
                     </div>
-                    <span id="mini-ui-cta" class="mini-ui-cta" style="background:#1454E6;color:#FFFFFF;">10% Accent CTA</span>
+                    <span id="mini-ui-cta" class="mini-ui-cta" style="background:#1454E6;color:#FFFFFF;" data-i18n="lab3Cta">10% Accent CTA</span>
                   </div>
                 </div>
 
                 <div class="contrast-metrics">
-                  <div class="metric-box"><span class="metric-label">CONTRAST RATIO</span><span id="wcag-ratio" class="metric-val">17.45:1</span></div>
+                  <div class="metric-box"><span class="metric-label" data-i18n="lab3Ratio">CONTRAST RATIO</span><span id="wcag-ratio" class="metric-val">17.45:1</span></div>
                   <div class="metric-box"><span class="metric-label">AA NORMAL (4.5)</span><span id="wcag-aa-normal" class="metric-val badge-pass">PASS</span></div>
                   <div class="metric-box"><span class="metric-label">AA LARGE (3.0)</span><span id="wcag-aa-large" class="metric-val badge-pass">PASS</span></div>
                   <div class="metric-box"><span class="metric-label">AAA (7.0)</span><span id="wcag-aaa" class="metric-val badge-pass">PASS</span></div>
@@ -643,25 +643,25 @@
 
               <div class="lab-controls">
                 <div class="control-group">
-                  <span class="control-header">60-30-10 Palette Presets</span>
+                  <span class="control-header" data-i18n="lab3Presets">60-30-10 Palette Presets</span>
                   <div class="segmented-row">
-                    <button type="button" class="seg-btn is-active" data-palette="cobalt" aria-pressed="true">Mineral Cobalt</button>
-                    <button type="button" class="seg-btn" data-palette="carbon" aria-pressed="false">Obsidian Dark</button>
-                    <button type="button" class="seg-btn" data-palette="emerald" aria-pressed="false">Botanical</button>
-                    <button type="button" class="seg-btn" data-palette="signal" aria-pressed="false">Signal Coral</button>
+                    <button type="button" class="seg-btn is-active" data-palette="cobalt" aria-pressed="true" data-i18n="lab3Preset1">Mineral Cobalt</button>
+                    <button type="button" class="seg-btn" data-palette="carbon" aria-pressed="false" data-i18n="lab3Preset2">Obsidian Dark</button>
+                    <button type="button" class="seg-btn" data-palette="emerald" aria-pressed="false" data-i18n="lab3Preset3">Botanical</button>
+                    <button type="button" class="seg-btn" data-palette="signal" aria-pressed="false" data-i18n="lab3Preset4">Signal Coral</button>
                   </div>
                 </div>
 
                 <div class="color-input-row">
                   <div class="control-group">
-                    <label for="fg-hex-input" class="control-header">Text / Ink HEX</label>
+                    <label for="fg-hex-input" class="control-header" data-i18n="lab3Ink">Text / Ink HEX</label>
                     <div class="color-picker-wrap">
                       <input type="color" id="fg-color-picker" value="#0A1220" aria-label="Pick text color">
                       <input type="text" id="fg-hex-input" class="color-hex-input" value="#0A1220" maxlength="7">
                     </div>
                   </div>
                   <div class="control-group">
-                    <label for="bg-hex-input" class="control-header">Background HEX</label>
+                    <label for="bg-hex-input" class="control-header" data-i18n="lab3Bg">Background HEX</label>
                     <div class="color-picker-wrap">
                       <input type="color" id="bg-color-picker" value="#F4F7FB" aria-label="Pick background color">
                       <input type="text" id="bg-hex-input" class="color-hex-input" value="#F4F7FB" maxlength="7">
@@ -683,8 +683,8 @@
                     <circle cx="116" cy="24" r="6" fill="var(--ink)"/><circle cx="132" cy="24" r="6" fill="var(--ink)"/>
                     <circle cx="116" cy="40" r="6" fill="var(--ink)"/><circle cx="132" cy="40" r="6" fill="var(--ink)"/>
                   </svg>
-                  <h4>Proximity</h4>
-                  <p>Spacing alone groups items cleanly without wrapping everything in heavy boxes.</p>
+                  <h4 data-i18n="lab4Prox">Proximity</h4>
+                  <p data-i18n="lab4ProxD">Spacing alone groups items cleanly without wrapping everything in heavy boxes.</p>
                 </div>
 
                 <div class="gestalt-tile">
@@ -694,8 +694,8 @@
                     <circle cx="29" cy="52" r="7" fill="var(--ink)"/><circle cx="61" cy="52" r="7" fill="var(--ink)"/>
                     <circle cx="93" cy="52" r="7" fill="var(--ink)"/><circle cx="125" cy="52" r="7" fill="var(--ink)"/>
                   </svg>
-                  <h4>Similarity</h4>
-                  <p>Matching color and shape instantly signal shared function or status.</p>
+                  <h4 data-i18n="lab4Sim">Similarity</h4>
+                  <p data-i18n="lab4SimD">Matching color and shape instantly signal shared function or status.</p>
                 </div>
 
                 <div class="gestalt-tile">
@@ -706,8 +706,8 @@
                     <circle cx="106" cy="56" r="10" fill="var(--ink)"/>
                     <rect x="54" y="20" width="52" height="36" fill="var(--ground)"/>
                   </svg>
-                  <h4>Closure (Kanizsa)</h4>
-                  <p>The brain perceives a complete shape even when no border outline is drawn.</p>
+                  <h4 data-i18n="lab4Clos">Closure (Kanizsa)</h4>
+                  <p data-i18n="lab4ClosD">The brain perceives a complete shape even when no border outline is drawn.</p>
                 </div>
 
                 <div class="gestalt-tile">
@@ -715,8 +715,8 @@
                     <path d="M14 58 C 52 58, 56 18, 92 18 C 122 18, 128 46, 146 46" stroke="var(--ember)" stroke-width="3" fill="none"/>
                     <line x1="14" y1="38" x2="146" y2="38" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/>
                   </svg>
-                  <h4>Continuity</h4>
-                  <p>Eyes naturally follow smooth visual flow lines across layouts and charts.</p>
+                  <h4 data-i18n="lab4Cont">Continuity</h4>
+                  <p data-i18n="lab4ContD">Eyes naturally follow smooth visual flow lines across layouts and charts.</p>
                 </div>
 
                 <div class="gestalt-tile">
@@ -725,8 +725,8 @@
                     <rect x="48" y="20" width="64" height="36" rx="4" fill="var(--surface)"/>
                     <rect x="58" y="34" width="44" height="8" rx="3" fill="var(--ember)"/>
                   </svg>
-                  <h4>Figure / Ground</h4>
-                  <p>Strong tonal separation pulls dialogs and primary cards forward cleanly.</p>
+                  <h4 data-i18n="lab4Fig">Figure / Ground</h4>
+                  <p data-i18n="lab4FigD">Strong tonal separation pulls dialogs and primary cards forward cleanly.</p>
                 </div>
 
                 <div class="gestalt-tile">
@@ -735,19 +735,19 @@
                     <circle cx="34" cy="38" r="6" fill="var(--ember)"/><circle cx="64" cy="38" r="6" fill="var(--ember)"/>
                     <circle cx="94" cy="38" r="6" fill="var(--ink)"/><circle cx="124" cy="38" r="6" fill="var(--ink)"/>
                   </svg>
-                  <h4>Common Region</h4>
-                  <p>A subtle background tint groups elements faster than heavy borders.</p>
+                  <h4 data-i18n="lab4Com">Common Region</h4>
+                  <p data-i18n="lab4ComD">A subtle background tint groups elements faster than heavy borders.</p>
                 </div>
               </div>
 
               <div class="lab-controls">
-                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">3-Tier Design Token Cascade</h3>
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;" data-i18n="lab4Tokens">3-Tier Design Token Cascade</h3>
                 <div class="token-cascade">
                   <div class="token-tier"><strong>1. Primitive</strong> <code>--cobalt-500: #1d63ff</code></div>
                   <div class="token-tier"><strong>2. Semantic</strong> <code>--accent: var(--cobalt-500)</code></div>
                   <div class="token-tier"><strong>3. Component</strong> <code>--cta-bg: var(--accent)</code></div>
                 </div>
-                <h3 style="margin:6px 0 0;font-family:var(--font-display);font-size:1rem;">Fitts's Law (Touch Target)</h3>
+                <h3 style="margin:6px 0 0;font-family:var(--font-display);font-size:1rem;" data-i18n="lab4Fitts">Fitts's Law (Touch Target)</h3>
                 <div class="fitts-compare">
                   <button type="button" class="fitts-bad">20px FAIL</button>
                   <button type="button" class="fitts-good">44x44px PASS</button>
@@ -761,36 +761,36 @@
             <div class="lab-split">
               <div>
                 <div class="segmented-row" style="margin-bottom:12px;">
-                  <button type="button" class="seg-btn is-active" data-intent="informational" aria-pressed="true">Informational Query</button>
-                  <button type="button" class="seg-btn" data-intent="commercial" aria-pressed="false">Commercial Compare</button>
-                  <button type="button" class="seg-btn" data-intent="transactional" aria-pressed="false">Local / Buy Now</button>
+                  <button type="button" class="seg-btn is-active" data-intent="informational" aria-pressed="true" data-i18n="lab5Info">Informational Query</button>
+                  <button type="button" class="seg-btn" data-intent="commercial" aria-pressed="false" data-i18n="lab5Comm">Commercial Compare</button>
+                  <button type="button" class="seg-btn" data-intent="transactional" aria-pressed="false" data-i18n="lab5Trans">Local / Buy Now</button>
                 </div>
                 <div id="pipeline-query-display" class="mono" style="padding:11px 14px;background:var(--ground);border-radius:10px;box-shadow:var(--ring);font-size:12.5px;"></div>
                 <div class="pipeline-steps">
-                  <div class="pipeline-node"><span class="pipeline-code">1. SEO</span><h4>Rank Organically</h4><p id="pipe-seo-desc"></p></div>
-                  <div class="pipeline-node"><span class="pipeline-code">2. AIO</span><h4>AI Overviews</h4><p id="pipe-aio-desc"></p></div>
-                  <div class="pipeline-node"><span class="pipeline-code">3. GEO</span><h4>LLM Citations</h4><p id="pipe-geo-desc"></p></div>
-                  <div class="pipeline-node"><span class="pipeline-code">4. CEO / SXO</span><h4>UX &amp; Convert</h4><p id="pipe-ceo-desc"></p></div>
+                  <div class="pipeline-node"><span class="pipeline-code">1. SEO</span><h4 data-i18n="lab5SeoH">Rank Organically</h4><p id="pipe-seo-desc"></p></div>
+                  <div class="pipeline-node"><span class="pipeline-code">2. AIO</span><h4 data-i18n="lab5AioH">AI Overviews</h4><p id="pipe-aio-desc"></p></div>
+                  <div class="pipeline-node"><span class="pipeline-code">3. GEO</span><h4 data-i18n="lab5GeoH">LLM Citations</h4><p id="pipe-geo-desc"></p></div>
+                  <div class="pipeline-node"><span class="pipeline-code">4. CEO / SXO</span><h4 data-i18n="lab5CeoH">UX &amp; Convert</h4><p id="pipe-ceo-desc"></p></div>
                 </div>
               </div>
 
               <div class="lab-controls">
-                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">Core Web Vitals (Exact Thresholds)</h3>
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;" data-i18n="lab5CwvTitle">Core Web Vitals (Exact Thresholds)</h3>
                 <div class="cwv-grid">
                   <div>
-                    <div class="control-header"><label for="cwv-lcp">LCP (Loading)</label><span><strong id="lcp-val" class="mono">1.8 s</strong> <span id="lcp-status" class="cwv-status ok">GOOD &lt;= 2.5s</span></span></div>
+                    <div class="control-header"><label for="cwv-lcp" data-i18n="lab5Lcp">LCP (Loading)</label><span><strong id="lcp-val" class="mono">1.8 s</strong> <span id="lcp-status" class="cwv-status ok">GOOD &lt;= 2.5s</span></span></div>
                     <div class="cwv-bar-track cwv-bar-lcp"><div id="lcp-marker" class="cwv-marker" style="left:32.7%;"></div></div>
                     <div class="cwv-ticks"><span>0s</span><span>2.5s</span><span>4.0s</span><span>5.5s</span></div>
                     <input type="range" id="cwv-lcp" min="0" max="55" value="18">
                   </div>
                   <div>
-                    <div class="control-header"><label for="cwv-inp">INP (Responsiveness)</label><span><strong id="inp-val" class="mono">140 ms</strong> <span id="inp-status" class="cwv-status ok">GOOD &lt;= 200ms</span></span></div>
+                    <div class="control-header"><label for="cwv-inp" data-i18n="lab5Inp">INP (Responsiveness)</label><span><strong id="inp-val" class="mono">140 ms</strong> <span id="inp-status" class="cwv-status ok">GOOD &lt;= 200ms</span></span></div>
                     <div class="cwv-bar-track cwv-bar-inp"><div id="inp-marker" class="cwv-marker" style="left:20%;"></div></div>
                     <div class="cwv-ticks"><span>0ms</span><span>200ms</span><span>500ms</span><span>700ms</span></div>
                     <input type="range" id="cwv-inp" min="0" max="700" value="140">
                   </div>
                   <div>
-                    <div class="control-header"><label for="cwv-cls">CLS (Visual Stability)</label><span><strong id="cls-val" class="mono">0.04</strong> <span id="cls-status" class="cwv-status ok">GOOD &lt;= 0.10</span></span></div>
+                    <div class="control-header"><label for="cwv-cls" data-i18n="lab5Cls">CLS (Visual Stability)</label><span><strong id="cls-val" class="mono">0.04</strong> <span id="cls-status" class="cwv-status ok">GOOD &lt;= 0.10</span></span></div>
                     <div class="cwv-bar-track cwv-bar-cls"><div id="cls-marker" class="cwv-marker" style="left:10%;"></div></div>
                     <div class="cwv-ticks"><span>0.00</span><span>0.10</span><span>0.25</span><span>0.40</span></div>
                     <input type="range" id="cwv-cls" min="0" max="40" value="4">
@@ -812,16 +812,16 @@
                 <pre id="fg-css-out" class="fg-code-out">display: flex; justify-content: space-between; align-items: center; gap: 16px;</pre>
               </div>
               <div class="lab-controls">
-                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">1D Flexbox vs. 2D CSS Grid</h3>
-                <p style="margin:0;font-size:13.5px;color:var(--muted);">Use <strong>Flexbox</strong> for 1-axis bars and button rows; use <strong>CSS Grid</strong> for 2D Bento layouts and page architecture.</p>
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;" data-i18n="lab6Title">1D Flexbox vs. 2D CSS Grid</h3>
+                <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i18n="lab6Desc">Use Flexbox for 1-axis bars and button rows; use CSS Grid for 2D Bento layouts and page architecture.</p>
                 <div class="segmented-row">
-                  <button type="button" class="seg-btn is-active" data-fg-mode="flex-between" aria-pressed="true">Flex: Between</button>
-                  <button type="button" class="seg-btn" data-fg-mode="flex-center" aria-pressed="false">Flex: Wrap</button>
-                  <button type="button" class="seg-btn" data-fg-mode="grid-bento" aria-pressed="false">Grid: 7/5 Bento</button>
-                  <button type="button" class="seg-btn" data-fg-mode="grid-3" aria-pressed="false">Grid: 3 Cols</button>
+                  <button type="button" class="seg-btn is-active" data-fg-mode="flex-between" aria-pressed="true" data-i18n="lab6Between">Flex: Between</button>
+                  <button type="button" class="seg-btn" data-fg-mode="flex-center" aria-pressed="false" data-i18n="lab6Wrap">Flex: Wrap</button>
+                  <button type="button" class="seg-btn" data-fg-mode="grid-bento" aria-pressed="false" data-i18n="lab6Bento">Grid: 7/5 Bento</button>
+                  <button type="button" class="seg-btn" data-fg-mode="grid-3" aria-pressed="false" data-i18n="lab6Col3">Grid: 3 Cols</button>
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="fg-gap">Container Gap</label><span id="fg-gap-val" class="control-value">16 px</span></div>
+                  <div class="control-header"><label for="fg-gap" data-i18n="lab6Gap">Container Gap</label><span id="fg-gap-val" class="control-value">16 px</span></div>
                   <input type="range" id="fg-gap" min="4" max="36" value="16">
                 </div>
               </div>
@@ -832,19 +832,19 @@
           <div id="panel-motion" class="lab-panel" role="tabpanel" aria-labelledby="tab-motion">
             <div class="lab-split">
               <div class="motion-lanes">
-                <div class="motion-lane"><div class="motion-lane-head"><strong>Linear (Robotic: avoid for UI)</strong><code>linear</code></div><div class="motion-rail"><div class="motion-puck puck-linear"></div></div></div>
-                <div class="motion-lane"><div class="motion-lane-head"><strong>Ease-In (Feels sluggish on click)</strong><code>cubic-bezier(0.7, 0, 0.84, 0)</code></div><div class="motion-rail"><div class="motion-puck puck-ease-in"></div></div></div>
-                <div class="motion-lane"><div class="motion-lane-head"><strong>Ease-Out (Crisp UI standard)</strong><code>cubic-bezier(0.23, 1, 0.32, 1)</code></div><div class="motion-rail"><div class="motion-puck puck-ease-out"></div></div></div>
-                <div class="motion-lane"><div class="motion-lane-head"><strong>Tactile Spring Overshoot</strong><code>cubic-bezier(0.34, 1.45, 0.64, 1)</code></div><div class="motion-rail"><div class="motion-puck puck-spring"></div></div></div>
+                <div class="motion-lane"><div class="motion-lane-head"><strong data-i18n="lab7Linear">Linear (Robotic: avoid for UI)</strong><code>linear</code></div><div class="motion-rail"><div class="motion-puck puck-linear"></div></div></div>
+                <div class="motion-lane"><div class="motion-lane-head"><strong data-i18n="lab7EaseIn">Ease-In (Feels sluggish on click)</strong><code>cubic-bezier(0.7, 0, 0.84, 0)</code></div><div class="motion-rail"><div class="motion-puck puck-ease-in"></div></div></div>
+                <div class="motion-lane"><div class="motion-lane-head"><strong data-i18n="lab7EaseOut">Ease-Out (Crisp UI standard)</strong><code>cubic-bezier(0.23, 1, 0.32, 1)</code></div><div class="motion-rail"><div class="motion-puck puck-ease-out"></div></div></div>
+                <div class="motion-lane"><div class="motion-lane-head"><strong data-i18n="lab7Spring">Tactile Spring Overshoot</strong><code>cubic-bezier(0.34, 1.45, 0.64, 1)</code></div><div class="motion-rail"><div class="motion-puck puck-spring"></div></div></div>
               </div>
               <div class="lab-controls">
-                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">Feel Why Ease-Out Wins Every UI</h3>
-                <p style="margin:0;font-size:13.5px;color:var(--muted);">All 4 pucks finish at the exact same millisecond, yet <strong>Ease-Out</strong> feels instantaneous because it reacts immediately on frame 1.</p>
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;" data-i18n="lab7Title">Feel Why Ease-Out Wins Every UI</h3>
+                <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i18n="lab7Desc">All 4 pucks finish at the exact same millisecond, yet Ease-Out feels instantaneous because it reacts immediately on frame 1.</p>
                 <div class="control-group">
-                  <div class="control-header"><label for="motion-dur">Transition Duration</label><span id="motion-dur-val" class="control-value">240 ms</span></div>
+                  <div class="control-header"><label for="motion-dur" data-i18n="lab7Dur">Transition Duration</label><span id="motion-dur-val" class="control-value">240 ms</span></div>
                   <input type="range" id="motion-dur" min="120" max="900" step="20" value="240">
                 </div>
-                <button type="button" id="motion-replay-btn" class="btn btn-ember" style="width:100%;">Trigger Race (Compare Curves)</button>
+                <button type="button" id="motion-replay-btn" class="btn btn-ember" style="width:100%;" data-i18n="lab7Btn">Trigger Race (Compare Curves)</button>
               </div>
             </div>
           </div>
@@ -853,17 +853,17 @@
           <div id="panel-hierarchy" class="lab-panel" role="tabpanel" aria-labelledby="tab-hierarchy">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
               <div class="segmented-row">
-                <button type="button" class="seg-btn is-active" data-hier-mode="before" aria-pressed="true">Before: Equal Weight Clutter</button>
-                <button type="button" class="seg-btn" data-hier-mode="after" aria-pressed="false">After: Von Restorff Hierarchy</button>
+                <button type="button" class="seg-btn is-active" data-hier-mode="before" aria-pressed="true" data-i18n="lab8BeforeBtn">Before: Equal Weight Clutter</button>
+                <button type="button" class="seg-btn" data-hier-mode="after" aria-pressed="false" data-i18n="lab8AfterBtn">After: Von Restorff Hierarchy</button>
               </div>
-              <span style="font-size:13px;color:var(--muted);">Identical text &amp; pricing: only visual hierarchy changes.</span>
+              <span style="font-size:13px;color:var(--muted);" data-i18n="lab8Sub">Identical text &amp; pricing: only visual hierarchy changes.</span>
             </div>
             <div id="hier-stage" class="hier-stage">
               <div class="hier-tier"><span class="hier-tier-name">Starter</span><span class="hier-tier-price">$29 / mo</span><ul class="hier-tier-list"><li>1 live website</li><li>Basic analytics</li><li>Email support</li></ul><span class="hier-tier-btn">Choose Starter</span></div>
-              <div class="hier-tier is-featured"><span class="hier-badge">Recommended</span><span class="hier-tier-name">Studio Pro</span><span class="hier-tier-price">$79 / mo</span><ul class="hier-tier-list"><li>Unlimited client sites</li><li>Custom domains + SSL</li><li>Priority workflows</li></ul><span class="hier-tier-btn">Start Studio Pro</span></div>
+              <div class="hier-tier is-featured"><span class="hier-badge" data-i18n="lab8Rec">Recommended</span><span class="hier-tier-name">Studio Pro</span><span class="hier-tier-price">$79 / mo</span><ul class="hier-tier-list"><li>Unlimited client sites</li><li>Custom domains + SSL</li><li>Priority workflows</li></ul><span class="hier-tier-btn">Start Studio Pro</span></div>
               <div class="hier-tier"><span class="hier-tier-name">Agency</span><span class="hier-tier-price">$199 / mo</span><ul class="hier-tier-list"><li>10 team seats</li><li>White-label handover</li><li>Dedicated SLA</li></ul><span class="hier-tier-btn">Contact Sales</span></div>
             </div>
-            <p id="hier-note" class="hier-note">BEFORE: Equal weights, competing borders, zero focal point: visitors freeze (Hick's Law) and leave.</p>
+            <p id="hier-note" class="hier-note" data-i18n="lab8NoteBefore">BEFORE: Equal weights, competing borders, zero focal point: visitors freeze (Hick's Law) and leave.</p>
           </div>
 
           <!-- LAB 9: LIVE OKLCH PALETTE & LIGHT/DARK TOKEN GENERATOR -->
@@ -874,17 +874,17 @@
                 <pre id="oklch-css-out" class="fg-code-out"></pre>
               </div>
               <div class="lab-controls">
-                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;">OKLCH Light &amp; Dark Token Generator</h3>
-                <p style="margin:0;font-size:13.5px;color:var(--muted);">Slide one Hue angle to generate perceptually balanced Light paper, Dark obsidian, and vibrant accent CSS tokens instantly.</p>
+                <h3 style="margin:0;font-family:var(--font-display);font-size:1rem;" data-i18n="lab9Title">OKLCH Light &amp; Dark Token Generator</h3>
+                <p style="margin:0;font-size:13.5px;color:var(--muted);" data-i18n="lab9Desc">Slide one Hue angle to generate perceptually balanced Light paper, Dark obsidian, and vibrant accent CSS tokens instantly.</p>
                 <div class="control-group">
-                  <div class="control-header"><label for="oklch-hue">Brand Hue Angle (0-360&deg;)</label><span id="oklch-hue-val" class="control-value">248 deg</span></div>
+                  <div class="control-header"><label for="oklch-hue" data-i18n="lab9Hue">Brand Hue Angle (0-360&deg;)</label><span id="oklch-hue-val" class="control-value">248 deg</span></div>
                   <input type="range" id="oklch-hue" min="0" max="360" value="248">
                 </div>
                 <div class="control-group">
-                  <div class="control-header"><label for="oklch-chroma">Accent Chroma (Vividness)</label><span id="oklch-chroma-val" class="control-value">0.20</span></div>
+                  <div class="control-header"><label for="oklch-chroma" data-i18n="lab9Chroma">Accent Chroma (Vividness)</label><span id="oklch-chroma-val" class="control-value">0.20</span></div>
                   <input type="range" id="oklch-chroma" min="6" max="26" value="20">
                 </div>
-                <button type="button" id="oklch-copy-btn" class="btn btn-primary" style="width:100%;">Copy Light &amp; Dark CSS Tokens</button>
+                <button type="button" id="oklch-copy-btn" class="btn btn-primary" style="width:100%;" data-i18n="lab9Copy">Copy Light &amp; Dark CSS Tokens</button>
               </div>
             </div>
           </div>
@@ -903,7 +903,7 @@
             </div>
             <div class="gate-score-box">
               <div>
-                <span class="mono" style="display:block;font-size:11px;color:var(--dark-muted);">LAUNCH SCORE</span>
+                <span class="mono" style="display:block;font-size:11px;color:var(--dark-muted);" data-i18n="gateScoreLabel">LAUNCH SCORE</span>
                 <span id="gate-score-num" class="gate-score-num">0%</span>
               </div>
               <span id="gate-status-text" style="font-size:13px;color:#f3f7fd;max-width:19ch;">0/16 Passed</span>
@@ -913,8 +913,8 @@
           <div id="launch-gate-grid" class="gate-grid"></div>
 
           <div class="gate-foot">
-            <button type="button" id="gate-copy-fix-btn" class="btn btn-ember">Copy AI Fix Prompt for Unchecked Gates</button>
-            <button type="button" id="gate-reset-btn" class="btn btn-ghost-dark">Reset Checklist</button>
+            <button type="button" id="gate-copy-fix-btn" class="btn btn-ember" data-i18n="gateCopyFix">Copy AI Fix Prompt for Unchecked Gates</button>
+            <button type="button" id="gate-reset-btn" class="btn btn-ghost-dark" data-i18n="gateReset">Reset Checklist</button>
           </div>
         </div>
       </div>
@@ -979,11 +979,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><span class="acronym-tag">SEO</span></td><td><strong>Search Engine Optimization</strong></td><td>Google, Bing, Maps</td><td>Crawl/Index hygiene, Core Web Vitals, On-Page hierarchy, Schema JSON-LD, Topic Clusters, and backlinks.</td><td class="mono">Rankings, Clicks, CTR</td></tr>
-              <tr><td><span class="acronym-tag is-accent">AIO</span></td><td><strong>AI Optimization / AI Overviews</strong></td><td>Google AI Overviews, Copilot</td><td>Answer-First 40 to 60 word summaries directly under H2 headings, clean HTML lists, and E-E-A-T proof.</td><td class="mono">AI Overview Citations</td></tr>
-              <tr><td><span class="acronym-tag is-accent">GEO</span></td><td><strong>Generative Engine Optimization</strong></td><td>ChatGPT, Perplexity, Claude, Gemini</td><td>Verifiable metrics, HTML comparison tables, Entity Schema (sameAs), AI retrieval bots, and /llms.txt.</td><td class="mono">LLM Share of Voice</td></tr>
-              <tr><td><span class="acronym-tag">CEO</span></td><td><strong>Content Engine Optimization</strong></td><td>Full Content Ecosystem</td><td>Systematic expert publishing (Pillar + Cluster + interactive tools) feeding both SEO and GEO.</td><td class="mono">Topical Authority</td></tr>
-              <tr><td><span class="acronym-tag">SXO / CRO</span></td><td><strong>Search Experience &amp; Conversion</strong></td><td>On-Site UX &amp; Funnel</td><td>Sub-1.8s load speed, crisp mobile UI, frictionless forms, and clear visual hierarchy.</td><td class="mono">Conversion Rate (%)</td></tr>
+              <tr><td><span class="acronym-tag">SEO</span></td><td><strong>Search Engine Optimization</strong></td><td>Google, Bing, Maps</td><td data-i18n="mxSeoOpt">Crawl/Index hygiene, Core Web Vitals, On-Page hierarchy, Schema JSON-LD, Topic Clusters, and backlinks.</td><td class="mono" data-i18n="mxSeoKpi">Rankings, Clicks, CTR</td></tr>
+              <tr><td><span class="acronym-tag is-accent">AIO</span></td><td><strong>AI Optimization / AI Overviews</strong></td><td>Google AI Overviews, Copilot</td><td data-i18n="mxAioOpt">Answer-First 40 to 60 word summaries directly under H2 headings, clean HTML lists, and E-E-A-T proof.</td><td class="mono" data-i18n="mxAioKpi">AI Overview Citations</td></tr>
+              <tr><td><span class="acronym-tag is-accent">GEO</span></td><td><strong>Generative Engine Optimization</strong></td><td>ChatGPT, Perplexity, Claude, Gemini</td><td data-i18n="mxGeoOpt">Verifiable metrics, HTML comparison tables, Entity Schema (sameAs), AI retrieval bots, and /llms.txt.</td><td class="mono" data-i18n="mxGeoKpi">LLM Share of Voice</td></tr>
+              <tr><td><span class="acronym-tag">CEO</span></td><td><strong>Content Engine Optimization</strong></td><td>Full Content Ecosystem</td><td data-i18n="mxCeoOpt">Systematic expert publishing (Pillar + Cluster + interactive tools) feeding both SEO and GEO.</td><td class="mono" data-i18n="mxCeoKpi">Topical Authority</td></tr>
+              <tr><td><span class="acronym-tag">SXO / CRO</span></td><td><strong>Search Experience &amp; Conversion</strong></td><td>On-Site UX &amp; Funnel</td><td data-i18n="mxSxoOpt">Sub-1.8s load speed, crisp mobile UI, frictionless forms, and clear visual hierarchy.</td><td class="mono" data-i18n="mxSxoKpi">Conversion Rate (%)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1044,28 +1044,28 @@
         </div>
         <div class="cells-grid cells-2">
           <div class="faq-cell">
-            <h3>Do I need to write code to use Craft Atlas?</h3>
-            <p>No. Every term, visual lab, and 5-step prompt is written for modern designers directing AI tools (Antigravity, Claude, Cursor, Lovable, Bolt) to ship production websites without hand-coding.</p>
+            <h3 data-i18n="faq1Q">Do I need to write code to use Craft Atlas?</h3>
+            <p data-i18n="faq1A">No. Every term, visual lab, and 5-step prompt is written for modern designers directing AI tools (Antigravity, Claude, Cursor, Lovable, Bolt) to ship production websites without hand-coding.</p>
           </div>
           <div class="faq-cell">
-            <h3>Is Craft Atlas 100% free and open source?</h3>
-            <p>Yes. Released under the MIT License with zero paywalls, zero logins, and zero API keys required. Everything taught in expensive design courses is openly documented here.</p>
+            <h3 data-i18n="faq2Q">Is Craft Atlas 100% free and open source?</h3>
+            <p data-i18n="faq2A">Yes. Released under the MIT License with zero paywalls, zero logins, and zero API keys required. Everything taught in expensive design courses is openly documented here.</p>
           </div>
           <div class="faq-cell">
-            <h3>Why do the AI prompts stay in English?</h3>
-            <p>Even when browsing the interface in any of the 14 languages, keeping prompt templates in precise English ensures AI coding models follow CSS, WCAG, SEO, and security specs with peak accuracy.</p>
+            <h3 data-i18n="faq3Q">Why do the AI prompts stay in English?</h3>
+            <p data-i18n="faq3A">Even when browsing the interface in any of the 14 languages, keeping prompt templates in precise English ensures AI coding models follow CSS, WCAG, SEO, and security specs with peak accuracy.</p>
           </div>
           <div class="faq-cell">
-            <h3>How do I use the Prompt Studio customizer?</h3>
-            <p>Open the AI Prompts page, type your Project Name, Niche, Target Audience, and Visual Mood once, and all 24 production blueprints update live for 1-click copy and paste.</p>
+            <h3 data-i18n="faq4Q">How do I use the Prompt Studio customizer?</h3>
+            <p data-i18n="faq4A">Open the AI Prompts page, type your Project Name, Niche, Target Audience, and Visual Mood once, and all 30 production blueprints update live for 1-click copy and paste.</p>
           </div>
           <div class="faq-cell">
-            <h3>Does the Launch Gate save my progress?</h3>
-            <p>Yes. Your checklist, mastered terms, roadmap tasks, theme choice, and language stay saved locally in your browser via localStorage with zero account tracking.</p>
+            <h3 data-i18n="faq5Q">Does the Launch Gate save my progress?</h3>
+            <p data-i18n="faq5A">Yes. Your checklist, mastered terms, roadmap tasks, theme choice, and language stay saved locally in your browser via localStorage with zero account tracking.</p>
           </div>
           <div class="faq-cell">
-            <h3>Can I use these prompts with React, Next.js, or plain HTML?</h3>
-            <p>Yes. Every step focuses on universal web engineering craft: tokens, concentric layout, Core Web Vitals, accessibility, connected Schema, and HTTP security headers across any stack.</p>
+            <h3 data-i18n="faq6Q">Can I use these prompts with React, Next.js, or plain HTML?</h3>
+            <p data-i18n="faq6A">Yes. Every step focuses on universal web engineering craft: tokens, concentric layout, Core Web Vitals, accessibility, connected Schema, and HTTP security headers across any stack.</p>
           </div>
         </div>
       </div>
@@ -1094,7 +1094,7 @@
         </div>
 
         <div>
-          <h3 class="footer-col-title">Resources</h3>
+          <h3 class="footer-col-title" data-i18n="footerResources">Resources</h3>
           <ul class="footer-col-links">
             <li><a href="#labs" data-i18n="navLabs">Visual Labs</a></li>
             <li><a href="prompts.html" data-i18n="navAiPrompts">AI Prompts</a></li>
@@ -1104,11 +1104,11 @@
         </div>
 
         <div>
-          <h3 class="footer-col-title">Project</h3>
+          <h3 class="footer-col-title" data-i18n="footerProject">Project</h3>
           <ul class="footer-col-links">
             <li><a href="roadmap.html" data-i18n="navRoadmap">7-Phase Roadmap</a></li>
             <li><a href="#search-matrix" data-i18n="navSearch">SEO / AIO / GEO</a></li>
-            <li><a href="#questions">Common Questions</a></li>
+            <li><a href="#questions" data-i18n="footerFaq">Common Questions</a></li>
             <li><a href="https://github.com/tanev-design/craft-atlas" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a></li>
           </ul>
         </div>
@@ -1116,7 +1116,7 @@
 
       <div class="footer-meta-bar">
         <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
-        <span>MIT License &middot; Zero Tracking &middot; Zero Paywalls</span>
+        <span data-i18n="footerLegal">MIT License &middot; Zero Tracking &middot; Zero Paywalls</span>
       </div>
     </div>
 
@@ -1129,6 +1129,9 @@
   <script src="js/config.js" defer></script>
   <script src="js/flags-and-icons.js" defer></script>
   <script src="js/i18n-ui.js" defer></script>
+  <script src="js/i18n-locales-a.js" defer></script>
+  <script src="js/i18n-locales-b.js" defer></script>
+  <script src="js/i18n-locales-c.js" defer></script>
   <script src="js/data-terms.js" defer></script>
   <script src="js/data-ai-terms.js" defer></script>
   <script src="js/data-expanded-terms.js" defer></script>
