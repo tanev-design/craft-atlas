@@ -1,43 +1,41 @@
 ﻿# Craft Atlas
 
-**Free, open-source visual guide, 264-term encyclopedia, 8 precision visual laboratories, 24 copy-ready AI prompt blueprints (including 8 Full-Send Awwwards-grade prompts), and 7-phase self-study roadmap for modern AI-native web, graphic, UI/UX, and SEO/AIO/GEO designers.**
+**Free, open-source visual guide, 300-term encyclopedia, 9 precision interactive visual laboratories, Interactive Production Launch Gate, 24 live-customizable step-by-step production website AI prompts, and 7-phase self-study roadmap for modern AI-native web designers.**
 
-Built so anyone can learn real design craft, exact technical vocabulary, and senior AI direction for free without paying thousands of dollars for gated courses.
+Styled in a **Warm Paper + Atmospheric Ember Sunrise** design language with a **Zero-FOUC Obsidian Espresso Dark Theme** across every page. Built so anyone can master real design craft, modern web standards, performance optimization, security headers, and senior AI direction for free.
 
 ---
 
 ## What Is Inside
 
-- **8 Precision Visual Laboratories (`index.html#labs`)**
-  1. **Typography Anatomy & Print Prepress:** Live Canvas-measured `Ascender`, `Cap Height`, `x-Height`, `Baseline`, and `Descender` guides, fluid Tracking/Leading/Measure controls, and `Bleed / Trim / Safe Area` CMYK diagram.
-  2. **CSS Box Model & Responsive Grid:** Real geometric `border-box` vs. `content-box` simulation + 12 / 8 / 4 column responsive grid visualizer.
-  3. **60-30-10 Color Balance & WCAG 2.2 Contrast:** Live mini UI surface preview + exact W3C luminance AA/AAA contrast calculator.
-  4. **Gestalt Psychology, Fitts's Law & Design Tokens:** 6 textbook Gestalt SVG diagrams, 3-tier token cascade (`Primitive -> Semantic -> Component`), and `20px FAIL` vs `44px PASS` touch target comparison.
-  5. **SEO -> AIO -> GEO -> CEO/SXO & Core Web Vitals:** Query intent pipeline simulator + mathematically exact Google `LCP`, `INP`, and `CLS` threshold gauges.
-  6. **Flexbox vs. CSS Grid Sandbox:** Live toggle between 1D Flex rows and 2D Bento/3-column CSS Grid with live gap slider and copy-ready CSS output.
-  7. **Easing Curves & Motion Race Track:** Side-by-side interactive race comparing `linear`, `ease-in`, `ease-out`, and tactile overshoot curves with adjustable duration.
-  8. **Visual Hierarchy & CRO Before/After:** Instant toggle comparing a cluttered equal-weight pricing block against a polished Von Restorff focal hierarchy.
-- **264-Term Interactive Encyclopedia (`index.html#encyclopedia`)**
-  - Covers **7 disciplines**: Graphic Design, Web & Motion Craft, UI/UX, SEO, AIO/GEO/CEO, Zero-Code AI Web Design, and One Folder / ICM & Agentic OS.
-  - Instant search, category filtering, practical AI prompt rules on every entry, and persisted local mastery tracking (`localStorage`).
-- **24 Copy-Ready AI Prompt Blueprints (`prompts.html`)**
-  - Original engineering-grade English prompts ready to copy into Antigravity, Claude, Cursor, Lovable, or Bolt — including **8 Full-Send / Awwwards Mode** prompts.
-- **7-Phase Step-by-Step Curriculum (`roadmap.html`)**
-  - 28 actionable deliverables from graphic foundations to zero-code Vercel/Cloudflare launch, DNS, GDPR, and client handover.
-- **14 Languages + Dark/Light Mode Switch**
+- **Zero-FOUC Light & Obsidian Dark Theme Engine**
+  - Synchronous `<head>` boot script + `pageshow` (`bfcache`) + multi-tab `storage` sync + theme-native SVGs across every page (`index.html`, `prompts.html`, `roadmap.html`, `404.html`).
+- **Atmospheric Hero Showcase, Interactive Craft Stories & Prompt Fork**
+  - 4-tab frosted interactive hero preview, concentric card-in-card stories with live **Round 1 FAIL -> Round 2 PASS** self-check toggle, live **Speed & Conversion Telemetry** chart, and **Vague vs. Production Prompt** comparison fork.
+- **9 Interactive Visual Laboratories (`index.html#labs`)**
+  1. **Typography Anatomy & Print Prepress** (live Canvas-measured glyph guides + 3mm Bleed / Safe Area)
+  2. **CSS Box Model & Responsive Grid** (`border-box` vs `content-box` + 12 / 8 / 4 column simulator)
+  3. **60-30-10 Color Balance & WCAG 2.2 Contrast** (live UI preview + exact W3C luminance calculator)
+  4. **Gestalt Psychology, Fitts's Law & Design Tokens** (6 dark/light-safe Gestalt diagrams + 20px vs 44px targets)
+  5. **SEO -> AIO -> GEO -> CEO/SXO & Core Web Vitals** (intent pipeline + exact `LCP`, `INP`, `CLS` gauges)
+  6. **Flexbox vs. CSS Grid Sandbox** (live 1D Flex / 2D Bento toggle + CSS output)
+  7. **Easing Curves & Motion Race Track** (`linear`, `ease-in`, `ease-out`, tactile spring overshoot)
+  8. **Visual Hierarchy & CRO Before/After** (equal-weight clutter vs. Von Restorff focal tier)
+  9. **Live OKLCH Palette & Light/Dark Token Generator** (hue & chroma sliders + 1-click Copy CSS)
+- **Interactive Production Launch Gate (`index.html#launch-gate`)**
+  - 16 real pre-launch checks (Visual/Theme, Core Web Vitals, SEO/AIO/GEO, Security Headers CSP/HSTS/X-Frame) with live Readiness Score (`0-100%`) and 1-click **"Copy AI Fix Prompt for Unchecked Gates"**.
+- **24 Step-by-Step Production Website Prompts (`prompts.html`)**
+  - Organized across 6 workflow stages (`01. Mesmerizing Build` -> `06. Production & Launch`) with a **Live Project Variable Customizer** (`[PROJECT]`, `[NICHE]`, `[AUDIENCE]`, `[MOOD]`) updating all 24 prompts in real time.
+- **300-Term Interactive Encyclopedia (`index.html#encyclopedia`)**
+  - Includes 36 deep 2026 terms: OKLCH, Container Queries, Scroll-Driven Animations, View Transitions, Subgrid, Native Popover, Anti-FOUC, `bfcache`, CSP, HSTS, `OAI-SearchBot`/`PerplexityBot`, Optimistic UI, and Skeleton Loaders.
+- **14 Languages + 7-Phase Curriculum (`roadmap.html`)**
   - Default `EN`, plus `BG`, `DE`, `ES`, `FR`, `IT`, `PT`, `NL`, `PL`, `TR`, `EL`, `RO`, `UK`, `JA` with crisp inline SVG flags.
 
 ---
 
 ## Run Locally (Zero Build Step)
 
-Craft Atlas is 100% static HTML, CSS, and vanilla JavaScript with self-hosted subsetted `.woff2` fonts.
-
 ```bash
-# Option 1: Open directly in any browser
-# Double-click index.html
-
-# Option 2: Run any static local server
 npx serve . -p 4400
 # or
 python -m http.server 4400
@@ -49,39 +47,21 @@ Then open `http://127.0.0.1:4400/`.
 
 ## Enabling Optional Donation Links
 
-Open `js/config.js` and paste your own links into `window.CRAFT_CONFIG.donations`:
-
-```js
-window.CRAFT_CONFIG = {
-  repoUrl: "https://github.com/tanev-design/craft-atlas",
-  donations: {
-    enabled: true,
-    buyMeACoffee: "https://buymeacoffee.com/yourhandle",
-    githubSponsors: "https://github.com/sponsors/tanev-design",
-    kofi: ""
-  }
-};
-```
-
-Empty strings stay hidden automatically so no broken or placeholder links ever appear.
+Edit `js/config.js` (`window.CRAFT_CONFIG.donations`). Empty strings stay hidden automatically so no broken links ever appear.
 
 ---
 
 ## Official Standards & Open References
 
-Craft Atlas synthesizes real industry craft grounded in official free documentation:
-- MDN Web Docs (HTML, CSS, Layout, Accessibility)
+- MDN Web Docs (HTML, Modern CSS, Layout, Accessibility)
 - Google web.dev & Google Search Central (Core Web Vitals, SEO, Structured Data)
 - W3C WCAG 2.2 (Contrast, Keyboard Focus, Target Size)
 - Laws of UX (Fitts, Hick, Jakob, Gestalt, Von Restorff)
-- Schema.org (JSON-LD Entity Graphs)
+- Schema.org (JSON-LD `@graph` Entity Markup)
 - Practical Typography & Figma Learn
 
 ---
 
 ## Contributing & License
 
-Pull requests for new terms, accuracy fixes, translations, and original prompt blueprints are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Released under the [MIT License](LICENSE).
-
+Pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT License](LICENSE).
