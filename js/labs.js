@@ -129,7 +129,7 @@
     }
     alignTypographyGuides();
 
-    const chips = document.querySelectorAll(".anatomy-chip");
+    const chips = document.querySelectorAll("#panel-typo .anatomy-chip[data-part]");
     const readoutBg = document.getElementById("anatomy-bg");
     const readoutEn = document.getElementById("anatomy-en");
     const guides = document.querySelectorAll("[data-guide]");
@@ -164,13 +164,13 @@
         chips.forEach((c) => c.classList.toggle("is-active", c === chip));
         guides.forEach((g) => {
           const isMatch = g.dataset.guide === key;
-          g.setAttribute("stroke", isMatch ? "#1443D8" : "#9BA4B5");
+          g.setAttribute("stroke", isMatch ? "var(--ember)" : "var(--line-strong)");
           g.setAttribute("stroke-width", isMatch ? "2.2" : "1");
-          g.setAttribute("opacity", isMatch ? "1" : "0.65");
+          g.setAttribute("opacity", isMatch ? "1" : "0.75");
         });
         labels.forEach((l) => {
           const isMatch = l.dataset.guideLabel === key;
-          l.setAttribute("fill", isMatch ? "#1443D8" : "#475060");
+          l.setAttribute("fill", isMatch ? "var(--ember)" : "var(--muted)");
           l.setAttribute("font-weight", isMatch ? "700" : "500");
         });
         if (infoMap[key]) {
@@ -338,7 +338,7 @@
     const bar10 = document.getElementById("ratio-10");
 
     const presets = {
-      cobalt: { ground: "#F4F5F7", surface: "#FFFFFF", accent: "#1443D8", fg: "#0E1116", bg: "#F4F5F7" },
+      cobalt: { ground: "#F8F4EE", surface: "#FFFFFF", accent: "#E04808", fg: "#1A0E08", bg: "#F8F4EE" },
       carbon: { ground: "#0E1116", surface: "#1B222D", accent: "#4C82FF", fg: "#F4F5F7", bg: "#0E1116" },
       emerald: { ground: "#F2F7F4", surface: "#FFFFFF", accent: "#0F7A47", fg: "#0E1C14", bg: "#F2F7F4" },
       signal: { ground: "#F7F5F2", surface: "#FFFFFF", accent: "#C42527", fg: "#161412", bg: "#F7F5F2" }
@@ -629,6 +629,58 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     9. LAB 9: LIVE OKLCH PALETTE & LIGHT/DARK TOKEN GENERATOR
+     ------------------------------------------------------------------------ */
+  function initLabOklch() {
+    const hueIn = document.getElementById("oklch-hue");
+    const chromaIn = document.getElementById("oklch-chroma");
+    const hueVal = document.getElementById("oklch-hue-val");
+    const chromaVal = document.getElementById("oklch-chroma-val");
+    const swatches = document.getElementById("oklch-swatches");
+    const cssOut = document.getElementById("oklch-css-out");
+    const copyBtn = document.getElementById("oklch-copy-btn");
+    if (!hueIn || !swatches) return;
+
+    function renderOklch() {
+      const h = Number(hueIn.value);
+      const c = (Number(chromaIn.value) / 100).toFixed(2);
+      if (hueVal) hueVal.textContent = `${h} deg`;
+      if (chromaVal) chromaVal.textContent = c;
+
+      const palette = [
+        { name: "Paper", val: `oklch(0.97 0.01 ${h})`, fg: "#1a0e08" },
+        { name: "Surface", val: `oklch(0.99 0.004 ${h})`, fg: "#1a0e08" },
+        { name: "Accent", val: `oklch(0.62 ${c} ${h})`, fg: "#ffffff" },
+        { name: "Accent Hover", val: `oklch(0.54 ${c} ${h})`, fg: "#ffffff" },
+        { name: "Dark Canvas", val: `oklch(0.16 0.015 ${h})`, fg: "#fbf6f0" }
+      ];
+
+      swatches.innerHTML = palette.map((s) => `
+        <div class="oklch-swatch" style="background:${s.val};color:${s.fg};">
+          <span>${s.name}</span>
+          <span style="opacity:0.8;">${s.val}</span>
+        </div>
+      `).join("");
+
+      const snippet = `:root {\n  --ground: ${palette[0].val};\n  --surface: ${palette[1].val};\n  --accent: ${palette[2].val};\n  --accent-hover: ${palette[3].val};\n}\nhtml[data-theme="dark"] {\n  --ground: ${palette[4].val};\n  --surface: oklch(0.21 0.016 ${h});\n  --accent: oklch(0.68 ${c} ${h});\n}`;
+      if (cssOut) cssOut.textContent = snippet;
+    }
+
+    hueIn.addEventListener("input", renderOklch);
+    chromaIn.addEventListener("input", renderOklch);
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const text = cssOut ? cssOut.textContent : "";
+        try { await navigator.clipboard.writeText(text); } catch (_) {}
+        const prev = copyBtn.textContent;
+        copyBtn.textContent = "Copied CSS Tokens!";
+        setTimeout(() => { copyBtn.textContent = prev; }, 1600);
+      });
+    }
+    renderOklch();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLabTabs();
     initLabTypography();
@@ -638,5 +690,6 @@
     initLabFlexGrid();
     initLabMotion();
     initLabHierarchy();
+    initLabOklch();
   });
 })();

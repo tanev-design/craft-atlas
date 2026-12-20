@@ -3,32 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>24 Copy-Ready AI Prompt Blueprints | Craft Atlas</title>
-  <meta name="description" content="Copy with one click 24 engineering-grade AI prompt blueprints including 8 Full-Send Awwwards prompts, responsive 390px layouts, ICM workspaces, and SEO/AIO/GEO audits.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+      } catch(e) {}
+    })();
+  </script>
+  <title>24 Production Website AI Prompts | Craft Atlas</title>
+  <meta name="description" content="Live-customizable step-by-step AI prompts engineered for building mesmerizing websites, optimizing Core Web Vitals, WCAG AA, SEO/AIO/GEO, and production security.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Към съдържанието / Skip to content</a>
+<body id="top">
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
       <a href="/" class="brand-mark">
         <span class="brand-glyph" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.5"/>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
             <line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.5"/>
             <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5"/>
           </svg>
         </span>
-        <span>CRAFT ATLAS</span>
+        <span>Craft Atlas</span>
       </a>
 
       <nav aria-label="Primary Navigation">
@@ -36,13 +54,14 @@
           <li><a href="/" class="nav-link" data-i18n="navAtlas">Atlas</a></li>
           <li><a href="/#labs" class="nav-link" data-i18n="navLabs">Visual Labs</a></li>
           <li><a href="prompts.html" class="nav-link" aria-current="page" data-i18n="navAiPrompts">AI Prompts</a></li>
-          <li><a href="/#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (264)</a></li>
+          <li><a href="/#launch-gate" class="nav-link" data-i18n="navLaunchGate">Launch Gate</a></li>
+          <li><a href="/#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (300)</a></li>
           <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
         </ul>
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" title="Toggle Dark / Light Theme">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -56,19 +75,13 @@
           <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
             <span id="lang-trigger-flag" class="flag-wrap"></span>
             <span id="lang-trigger-name">English</span>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
           </button>
           <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
         </div>
 
         <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/>
-            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/>
-            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/>
-          </svg>
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/></svg>
         </button>
       </div>
     </div>
@@ -76,40 +89,55 @@
   </header>
 
   <main id="main-content">
-    <section class="hero-section">
-      <div class="container">
-        <h1 class="hero-title" style="max-width:24ch;" data-i18n="promptsPageTitle">24 Copy-Ready AI Prompt Blueprints</h1>
-        <p class="hero-lead" style="max-width:66ch;" data-i18n="promptsPageLead">
-          Copy with one click, replace [BRACKETS], and paste into Antigravity, Claude, Cursor, Lovable, or Bolt. Prompts stay in English so AI models execute every technical term with precision.
-        </p>
+    <section class="hero-atmosphere hero-compact">
+      <div class="container hero-inner">
+        <h1 class="hero-title" style="max-width:20ch;" data-i18n="promptsPageTitle">24 Production Website AI Prompts</h1>
+        <p class="hero-lead" data-i18n="promptsPageLead">Fill your project details once below and every step-by-step blueprint updates live. Built for creating mesmerizing websites, optimizing every layer, and shipping production products.</p>
         <div class="hero-actions">
-          <a href="/#encyclopedia" class="btn btn-secondary" data-i18n="ctaGlossary">Back to Glossary (264)</a>
-          <a href="roadmap.html" class="btn btn-secondary" data-i18n="ctaRoadmap">Step-by-Step Plan</a>
+          <a href="/#launch-gate" class="btn btn-hero-light" data-i18n="navLaunchGate">Open Launch Gate</a>
+          <a href="/#encyclopedia" class="btn btn-ghost-dark" data-i18n="ctaGlossary">Back to Glossary (300)</a>
         </div>
       </div>
     </section>
 
     <section class="section-block" style="padding-top:32px;">
       <div class="container">
+        <!-- LIVE VARIABLE CUSTOMIZER BAR -->
+        <div class="var-studio-bar" aria-label="Live Prompt Customizer">
+          <div class="var-field">
+            <label for="var-project">[PROJECT] Name</label>
+            <input type="text" id="var-project" placeholder="e.g. Atelier Solis">
+          </div>
+          <div class="var-field">
+            <label for="var-niche">[NICHE] Industry</label>
+            <input type="text" id="var-niche" placeholder="e.g. boutique architecture studio">
+          </div>
+          <div class="var-field">
+            <label for="var-audience">[AUDIENCE] Buyers</label>
+            <input type="text" id="var-audience" placeholder="e.g. homeowners &amp; founders">
+          </div>
+          <div class="var-field">
+            <label for="var-mood">[MOOD] Visual Tone</label>
+            <input type="text" id="var-mood" placeholder="e.g. warm editorial paper + ember">
+          </div>
+        </div>
+
         <div class="glossary-toolbar">
           <div class="search-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/>
-              <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6"/>
-            </svg>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6"/></svg>
             <label for="prompts-search" class="sr-only">Search prompt blueprints</label>
-            <input type="search" id="prompts-search" class="search-input" data-i18n-placeholder="promptsSearchPh" placeholder="Search prompts: Hero, Bento, DESIGN.md, ICM, WCAG, GEO, DNS...">
+            <input type="search" id="prompts-search" class="search-input" data-i18n-placeholder="promptsSearchPh" placeholder="Search steps: Hero, Dark Mode, LCP, 390px, WCAG, JSON-LD, GEO, CSP...">
           </div>
           <span id="prompts-count" class="terms-count-note">24 / 24</span>
 
-          <div class="filter-row" role="group" aria-label="Filter prompt blueprints">
+          <div class="filter-row" role="group" aria-label="Filter prompt workflow stages">
             <button type="button" class="filter-btn" data-prompt-cat="all" aria-pressed="true" data-i18n="pCatAll">All (24)</button>
-            <button type="button" class="filter-btn" data-prompt-cat="fullsend" aria-pressed="false" data-i18n="pCatFullsend">Full-Send / Awwwards (8)</button>
-            <button type="button" class="filter-btn" data-prompt-cat="visual" aria-pressed="false" data-i18n="pCatVisual">Visual &amp; Motion</button>
-            <button type="button" class="filter-btn" data-prompt-cat="layout" aria-pressed="false" data-i18n="pCatLayout">Layout &amp; Mobile</button>
-            <button type="button" class="filter-btn" data-prompt-cat="icm" aria-pressed="false" data-i18n="pCatIcm">One Folder / ICM</button>
-            <button type="button" class="filter-btn" data-prompt-cat="seo" aria-pressed="false" data-i18n="pCatSeo">SEO / AIO / GEO</button>
-            <button type="button" class="filter-btn" data-prompt-cat="launch" aria-pressed="false" data-i18n="pCatLaunch">Launch &amp; Clients</button>
+            <button type="button" class="filter-btn" data-prompt-cat="build" aria-pressed="false" data-i18n="pCatBuild">01. Mesmerizing Build</button>
+            <button type="button" class="filter-btn" data-prompt-cat="craft" aria-pressed="false" data-i18n="pCatCraft">02. Interactive &amp; Motion</button>
+            <button type="button" class="filter-btn" data-prompt-cat="speed" aria-pressed="false" data-i18n="pCatSpeed">03. Speed &amp; Vitals</button>
+            <button type="button" class="filter-btn" data-prompt-cat="ux" aria-pressed="false" data-i18n="pCatUx">04. Mobile &amp; WCAG AA</button>
+            <button type="button" class="filter-btn" data-prompt-cat="seo" aria-pressed="false" data-i18n="pCatSeo">05. SEO / AIO / GEO</button>
+            <button type="button" class="filter-btn" data-prompt-cat="launch" aria-pressed="false" data-i18n="pCatLaunch">06. Production &amp; Launch</button>
           </div>
         </div>
 
@@ -119,14 +147,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong style="color:var(--dark-ink);font-family:var(--font-display);">CRAFT ATLAS</strong></div>
-      <div class="footer-links">
-        <a href="/" data-i18n="navAtlas">Атлас</a>
-        <a href="/#labs" data-i18n="navLabs">Лаборатории</a>
-        <a href="/#encyclopedia" data-i18n="navGlossary">Glossary (264)</a>
-        <a href="roadmap.html" data-i18n="navRoadmap">Учебен план</a>
+    <div class="container">
+      <div class="footer-meta-bar" style="padding-top:0;">
+        <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
+        <div style="display:flex;gap:18px;">
+          <a href="/" data-i18n="navAtlas">Atlas</a>
+          <a href="/#labs" data-i18n="navLabs">Visual Labs</a>
+          <a href="roadmap.html" data-i18n="navRoadmap">Roadmap</a>
+        </div>
       </div>
+    </div>
+    <div class="footer-wordmark-stage">
+      <div class="footer-ember-glow" aria-hidden="true"></div>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top">Craft Atlas</a>
     </div>
   </footer>
 

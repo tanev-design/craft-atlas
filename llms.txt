@@ -1,16 +1,15 @@
 # Craft Atlas
-> Free, open-source 14-language visual guide, 264-term encyclopedia, 8 precision visual laboratories, 24 copy-ready AI prompt blueprints (including 8 Full-Send Awwwards prompts), and 7-phase curriculum for modern AI-native web, graphic, UI/UX, and SEO/AIO/GEO designers.
+> Free, open-source 14-language visual guide, 300-term encyclopedia, 9 precision interactive visual laboratories, Interactive Production Launch Gate, 24 live-customizable step-by-step production website AI prompts, and 7-phase curriculum.
 
 ## Core Pages
-- [Home: 8 Visual Labs, 5-Number Visual Cheat Sheet, Prompt Preview, Search Matrix, 264-Term Glossary](/index.html)
-- [24 Copy-Ready AI Prompt Blueprints](/prompts.html)
-- [7-Phase Zero-to-Senior Self-Study Roadmap](/roadmap.html)
+- [Home: Atmospheric Showcase, Interactive Craft Stories, 9 Visual Labs, Launch Gate & 300-Term Encyclopedia](/index.html)
+- [Prompt Studio: 24 Live-Customizable Step-by-Step Production Prompts](/prompts.html)
+- [7-Phase Zero-to-Production Self-Study Roadmap](/roadmap.html)
 
-## Disciplines Covered (264 Terms)
-- Graphic Design & Print Craft (48 terms)
-- Web Design, Layout & Motion Engineering (54 terms)
-- UI / UX Systems, Psychology, CRO & Accessibility (38 terms)
-- Technical, On-Page & Off-Page SEO (40 terms)
-- AIO, GEO, AEO & CEO / SXO (22 terms)
-- Zero-Code AI Web Design & Full-Stack Delivery (44 terms)
-- One Folder / ICM & Agentic OS Architecture (18 terms)
+## Disciplines Covered (300 Terms)
+- Graphic Design, Typography, Film Grain & Optical Framing
+- Modern CSS (OKLCH, Subgrid, Container Queries, Scroll-Driven Animations, View Transitions, Zero-FOUC)
+- UI / UX Psychology, WCAG 2.2 AA, Optimistic UI & CRO
+- Technical SEO, Core Web Vitals (LCP/INP/CLS) & Connected JSON-LD @graph
+- AIO, GEO, AI Retrieval Bots (OAI-SearchBot / PerplexityBot) & /llms.txt
+- Production Security Headers (CSP, HSTS, X-Frame-Options, nosniff), Edge Caching & Launch Readiness

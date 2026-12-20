@@ -1,5 +1,6 @@
 /* ==========================================================================
-   CRAFT ATLAS — CORE APP (14-FLAG MENU, 204 TERMS, 16 BLUEPRINTS, CREATORS)
+   CRAFT ATLAS — CORE ENGINE (ZERO-FOUC THEME, 14 LANGUAGES, 300 TERMS,
+   24 LIVE-CUSTOMIZABLE PRODUCTION PROMPTS, HERO SHOWCASE & LAUNCH GATE)
    ========================================================================== */
 
 (function () {
@@ -9,13 +10,16 @@
   const STORAGE_THEME = "craftAtlasTheme";
   const STORAGE_MASTERED = "craftAtlasMasteredTerms";
   const STORAGE_ROADMAP = "craftAtlasRoadmapTasks";
+  const STORAGE_GATE = "craftAtlasLaunchGateV1";
+  const STORAGE_VARS = "craftAtlasPromptVarsV1";
 
   function getAllTerms() {
-    const base = Array.isArray(window.CRAFT_TERMS) ? window.CRAFT_TERMS : [];
-    const ai = Array.isArray(window.CRAFT_AI_TERMS) ? window.CRAFT_AI_TERMS : [];
-    const exp = Array.isArray(window.CRAFT_EXPANDED_TERMS) ? window.CRAFT_EXPANDED_TERMS : [];
-    const deep = Array.isArray(window.CRAFT_DEEP_TERMS) ? window.CRAFT_DEEP_TERMS : [];
-    return base.concat(ai, exp, deep);
+    const a = Array.isArray(window.CRAFT_TERMS) ? window.CRAFT_TERMS : [];
+    const b = Array.isArray(window.CRAFT_AI_TERMS) ? window.CRAFT_AI_TERMS : [];
+    const c = Array.isArray(window.CRAFT_EXPANDED_TERMS) ? window.CRAFT_EXPANDED_TERMS : [];
+    const d = Array.isArray(window.CRAFT_DEEP_TERMS) ? window.CRAFT_DEEP_TERMS : [];
+    const e = Array.isArray(window.CRAFT_2026_TERMS) ? window.CRAFT_2026_TERMS : [];
+    return a.concat(b, c, d, e);
   }
 
   function escapeHtml(str) {
@@ -26,58 +30,127 @@
       .replace(/"/g, "&quot;");
   }
 
+  async function copyTextSafe(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {
+      // Fallback below
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    return true;
+  }
+
   let currentLang = localStorage.getItem(STORAGE_LANG) || "en";
   const rerenderCallbacks = [];
 
   /* ------------------------------------------------------------------------
-     0. DARK / LIGHT THEME SWITCH CONTROLLER
+     0. ZERO-BUG, ZERO-FOUC THEME ENGINE (+ BFCACHE & MULTI-TAB SYNC)
      ------------------------------------------------------------------------ */
-  function initTheme() {
-    const btn = document.getElementById("theme-toggle");
+  function readSavedTheme() {
     const saved = localStorage.getItem(STORAGE_THEME);
-    const initial = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
 
-    function applyTheme(mode) {
-      document.documentElement.setAttribute("data-theme", mode);
-      localStorage.setItem(STORAGE_THEME, mode);
-      if (btn) btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+  function applyThemeState(mode, persist) {
+    const clean = mode === "dark" ? "dark" : "light";
+    const root = document.documentElement;
+    root.setAttribute("data-theme", clean);
+    root.style.colorScheme = clean;
+    if (persist) {
+      try { localStorage.setItem(STORAGE_THEME, clean); } catch (_) {}
     }
+    const btn = document.getElementById("theme-toggle");
+    if (btn) btn.setAttribute("aria-pressed", clean === "dark" ? "true" : "false");
+  }
 
+  function initTheme() {
+    applyThemeState(readSavedTheme(), false);
+
+    // Release transition lock strictly after initial paint settles (zero switch flicker)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove("no-theme-anim");
+      });
+    });
+
+    const btn = document.getElementById("theme-toggle");
     if (btn) {
       btn.addEventListener("click", () => {
-        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(next);
+        const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        applyThemeState(current === "dark" ? "light" : "dark", true);
       });
     }
-    applyTheme(initial);
+
+    // Sync immediately on browser Back/Forward cache restore (bfcache)
+    window.addEventListener("pageshow", () => {
+      document.documentElement.classList.add("no-theme-anim");
+      applyThemeState(readSavedTheme(), false);
+      const savedLang = localStorage.getItem(STORAGE_LANG) || "en";
+      if (savedLang !== currentLang) applyLanguage(savedLang);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.documentElement.classList.remove("no-theme-anim");
+        });
+      });
+    });
+
+    // Sync across open tabs in real time
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_THEME && (e.newValue === "dark" || e.newValue === "light")) {
+        applyThemeState(e.newValue, false);
+      }
+      if (e.key === STORAGE_LANG && e.newValue && e.newValue !== currentLang) {
+        applyLanguage(e.newValue);
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
-     1. 2px GPU SCROLL PROGRESS BAR & TASTEFUL REVEALS
+     1. ADAPTIVE FLOATING CAPSULE HEADER, SCROLL PROGRESS & REVEALS
      ------------------------------------------------------------------------ */
   function initScrollChrome() {
+    const header = document.querySelector(".site-header");
+    const hasHeroAtmo = !!document.querySelector(".hero-atmosphere");
     const bar = document.getElementById("scroll-progress-bar");
-    if (bar) {
-      let ticking = false;
-      function updateBar() {
+
+    let ticking = false;
+    function updateScroll() {
+      const y = window.scrollY || 0;
+      if (header) {
+        header.classList.toggle("is-scrolled", !hasHeroAtmo || y > 220);
+      }
+      if (bar) {
         const doc = document.documentElement;
         const max = doc.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
         bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-        ticking = false;
       }
-      window.addEventListener(
-        "scroll",
-        () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateBar);
-          }
-        },
-        { passive: true }
-      );
-      updateBar();
+      ticking = false;
     }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScroll);
+        }
+      },
+      { passive: true }
+    );
+    updateScroll();
 
     const reveals = document.querySelectorAll(".reveal");
     if (!reveals.length) return;
@@ -94,23 +167,226 @@
           }
         });
       },
-      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
     );
     reveals.forEach((el) => obs.observe(el));
   }
 
   /* ------------------------------------------------------------------------
-     2. 14-LANGUAGE CUSTOM SVG FLAG POPOVER
+     2. HERO SHOWCASE TABS, COPYABLE STARTER PILLS & STORY INTERACTIVES
+     ------------------------------------------------------------------------ */
+  function initInteractiveShowcases() {
+    // Copyable hero & footer starter prompt pills
+    document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await copyTextSafe(btn.getAttribute("data-copy-text") || "");
+        btn.classList.add("is-copied");
+        const label = btn.querySelector("[data-copy-status]");
+        const prev = label ? label.textContent : "";
+        if (label) label.textContent = "Copied!";
+        setTimeout(() => {
+          btn.classList.remove("is-copied");
+          if (label) label.textContent = prev;
+        }, 1800);
+      });
+    });
+
+    // Hero 4-Tab Interactive Preview Switcher
+    const sTabs = document.querySelectorAll("[data-showcase-tab]");
+    const sPanels = document.querySelectorAll("[data-showcase-panel]");
+    if (sTabs.length && sPanels.length) {
+      sTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.showcaseTab;
+          sTabs.forEach((t) => {
+            const on = t === tab;
+            t.classList.toggle("is-active", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          sPanels.forEach((p) => {
+            p.classList.toggle("is-active", p.dataset.showcasePanel === target);
+          });
+        });
+      });
+    }
+
+    // Story 1: Interactive Visual Self-Check Audit Toggle (Round 1 FAIL vs Round 2 PASS)
+    const auditBtn = document.getElementById("story-audit-toggle");
+    const auditRows = document.getElementById("story-audit-rows");
+    const auditRound = document.getElementById("story-audit-round");
+    const auditSummary = document.getElementById("story-audit-summary");
+    if (auditBtn && auditRows) {
+      let fixed = false;
+      const beforeRows = [
+        { k: "theme-fouc", d: "White flash when switching pages in dark mode", s: "FAIL", c: "chip-fail" },
+        { k: "mobile-390-overflow", d: "Horizontal scrollbar (+28px) at 390px width", s: "FAIL", c: "chip-fail" },
+        { k: "lcp-hero-lazy", d: "Hero image uses loading='lazy' (LCP 4.1s)", s: "FAIL", c: "chip-fail" },
+        { k: "contrast-muted", d: "Muted caption contrast is 3.2:1 (needs 4.5:1)", s: "WARN", c: "chip-warn" },
+        { k: "missing-headers", d: "No CSP or HSTS security header config", s: "WARN", c: "chip-warn" }
+      ];
+      const afterRows = [
+        { k: "theme-fouc", d: "Head boot script + bfcache sync active", s: "PASS", c: "chip-pass" },
+        { k: "mobile-390-overflow", d: "Zero overflow across 1440 / 768 / 390 / 320", s: "PASS", c: "chip-pass" },
+        { k: "lcp-hero-lazy", d: "fetchpriority='high' + WOFF2 preload (LCP 1.2s)", s: "PASS", c: "chip-pass" },
+        { k: "contrast-muted", d: "All text & dark surfaces >= 6.4:1 AA/AAA", s: "PASS", c: "chip-pass" },
+        { k: "security-headers", d: "CSP, HSTS, X-Frame-Options, nosniff ready", s: "PASS", c: "chip-pass" }
+      ];
+
+      function renderAudit() {
+        const list = fixed ? afterRows : beforeRows;
+        auditRows.innerHTML = list.map((r) => `
+          <div class="audit-row">
+            <div>
+              <span class="audit-row-title">${r.k}</span>
+              <span class="audit-row-desc">${r.d}</span>
+            </div>
+            <span class="status-chip ${r.c}">${r.s}</span>
+          </div>
+        `).join("");
+        if (auditRound) auditRound.textContent = fixed ? "Round 2 (Fixed)" : "Round 1 (Raw AI Output)";
+        if (auditSummary) {
+          auditSummary.textContent = fixed ? "0 FAIL, 0 WARN" : "3 FAIL, 2 WARN";
+          auditSummary.style.color = fixed ? "var(--signal-ok)" : "var(--signal-bad)";
+        }
+        auditBtn.textContent = fixed ? "Show Round 1 Issues" : "Run Production Fix Pass ->";
+      }
+
+      auditBtn.addEventListener("click", () => {
+        fixed = !fixed;
+        renderAudit();
+      });
+      renderAudit();
+    }
+
+    // Story 2: Live Speed & Conversion Telemetry Toggle
+    const perfBtn = document.getElementById("story-perf-toggle");
+    if (perfBtn) {
+      let optimized = true;
+      const kLcp = document.getElementById("story-kpi-lcp");
+      const kCls = document.getElementById("story-kpi-cls");
+      const kCr = document.getElementById("story-kpi-cr");
+      const bars = document.querySelectorAll("[data-perf-bar]");
+
+      function renderPerf() {
+        if (kLcp) kLcp.textContent = optimized ? "1.1 s" : "4.8 s";
+        if (kCls) kCls.textContent = optimized ? "0.00" : "0.28";
+        if (kCr) kCr.textContent = optimized ? "4.6%" : "1.2%";
+        const heights = optimized ? [58, 66, 72, 78, 84, 98, 90] : [26, 30, 22, 28, 34, 42, 31];
+        bars.forEach((bar, i) => {
+          bar.style.height = `${heights[i] || 50}%`;
+          bar.classList.toggle("is-peak", optimized && i === 5);
+        });
+        perfBtn.textContent = optimized ? "Compare Unoptimized Template" : "Apply Production Optimization ->";
+      }
+
+      perfBtn.addEventListener("click", () => {
+        optimized = !optimized;
+        renderPerf();
+      });
+      renderPerf();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3. INTERACTIVE PRODUCTION LAUNCH GATE (16 CHECKS + AUTO FIX PROMPT)
+     ------------------------------------------------------------------------ */
+  function initProductionGate() {
+    const grid = document.getElementById("launch-gate-grid");
+    if (!grid) return;
+
+    const scoreEl = document.getElementById("gate-score-num");
+    const statusEl = document.getElementById("gate-status-text");
+    const copyFixBtn = document.getElementById("gate-copy-fix-btn");
+    const resetBtn = document.getElementById("gate-reset-btn");
+
+    const gates = [
+      { id: "g1", track: "Visual & Theme", title: "Zero-FOUC Dark/Light boot script in <head> + bfcache pageshow sync", fix: "Add a synchronous anti-FOUC theme boot script inside <head> on every page and sync theme on pageshow and storage events." },
+      { id: "g2", track: "Visual & Theme", title: "Disciplined 60-30-10 color tokens & concentric border radii", fix: "Refactor styling onto :root 60-30-10 color tokens with concentric card radii (inner = outer - padding) and dark-safe SVGs." },
+      { id: "g3", track: "Visual & Theme", title: "Zero horizontal overflow at 390px and 320px + 44px tap targets", fix: "Fix any horizontal overflow at 390px/320px using overflow-x: clip and enforce >= 44x44px touch targets on all mobile controls." },
+      { id: "g4", track: "Visual & Theme", title: "WCAG 2.2 AA contrast (>= 4.5:1) & visible :focus-visible rings", fix: "Verify >= 4.5:1 text contrast in both Light and Dark mode, add Skip-to-Content link, and style 2px :focus-visible rings." },
+      { id: "g5", track: "Speed & Vitals", title: "Hero LCP image has fetchpriority='high' (never lazy-loaded)", fix: "Remove loading='lazy' from the above-the-fold LCP hero image, add fetchpriority='high', and compress to WebP/AVIF under 140KB." },
+      { id: "g6", track: "Speed & Vitals", title: "Explicit width/height on all images & metric-matched font fallbacks (CLS 0)", fix: "Add explicit width and height attributes to every image/media element and metric-matched font fallback overrides for CLS = 0.00." },
+      { id: "g7", track: "Speed & Vitals", title: "GPU-only transitions (transform/opacity) + prefers-reduced-motion", fix: "Remove transition: all and layout animations; animate only transform/opacity under 240ms ease-out with prefers-reduced-motion fallback." },
+      { id: "g8", track: "Speed & Vitals", title: "Self-hosted subsetted WOFF2 fonts + deferred JS scripts", fix: "Self-host subsetted WOFF2 fonts with font-display: swap, preload only the 2 critical subsets, and defer non-critical JS." },
+      { id: "g9", track: "SEO / AIO / GEO", title: "Unique <title>, <meta description>, canonical & 1200x630 Open Graph", fix: "Add unique 55-char <title>, 150-char meta description, canonical URL, and 1200x630 Open Graph + Twitter Card tags on every page." },
+      { id: "g10", track: "SEO / AIO / GEO", title: "Connected JSON-LD @graph Schema (Organization + WebSite + FAQ)", fix: "Add one valid connected Schema.org JSON-LD @graph linking Organization, WebSite, Service/Product, and visible FAQPage." },
+      { id: "g11", track: "SEO / AIO / GEO", title: "Answer-First 40-60w H2 summaries + semantic HTML comparison tables", fix: "Structure key H2 headings with direct 40-60 word Answer-First summaries and at least one semantic HTML comparison table for GEO." },
+      { id: "g12", track: "SEO / AIO / GEO", title: "robots.txt (AI search bots configured), sitemap.xml & /llms.txt", fix: "Generate clean robots.txt allowing search/AI retrieval bots (Googlebot, OAI-SearchBot, PerplexityBot), valid sitemap.xml, and /llms.txt." },
+      { id: "g13", track: "Security & Launch", title: "HTTP Security Headers (CSP, HSTS, X-Frame-Options, nosniff)", fix: "Create vercel.json / Cloudflare _headers with strict Content-Security-Policy, HSTS, X-Frame-Options: DENY, and X-Content-Type-Options: nosniff." },
+      { id: "g14", track: "Security & Launch", title: "Branded 404 page + tested contact form with honeypot anti-spam", fix: "Add a theme-synced 404.html route and wire contact form validation, honeypot spam field, and working email delivery." },
+      { id: "g15", track: "Security & Launch", title: "Zero exposed API keys/.env files & clean .gitignore", fix: "Audit the repository to ensure zero API keys or .env secrets exist in client files or git history." },
+      { id: "g16", track: "Security & Launch", title: "HTTPS SSL verified, privacy-first analytics & Search Console submitted", fix: "Verify HTTPS redirects across apex/www, connect cookieless GDPR-friendly analytics, and submit sitemap.xml to Google Search Console." }
+    ];
+
+    let checked = new Set(JSON.parse(localStorage.getItem(STORAGE_GATE) || "[]"));
+
+    function saveAndRender() {
+      localStorage.setItem(STORAGE_GATE, JSON.stringify(Array.from(checked)));
+      const pct = Math.round((checked.size / gates.length) * 100);
+      if (scoreEl) scoreEl.textContent = `${pct}%`;
+      if (statusEl) {
+        statusEl.textContent = pct === 100
+          ? "16/16 Ready to Ship!"
+          : `${checked.size}/${gates.length} Passed — ${gates.length - checked.size} left before launch`;
+      }
+      grid.innerHTML = gates.map((g) => {
+        const isOn = checked.has(g.id);
+        return `
+          <label class="gate-item${isOn ? " is-checked" : ""}">
+            <input type="checkbox" data-gate-id="${g.id}" ${isOn ? "checked" : ""}>
+            <span>
+              <span class="gate-item-title">${escapeHtml(g.title)}</span>
+              <span class="gate-item-tag">${escapeHtml(g.track)}</span>
+            </span>
+          </label>`;
+      }).join("");
+    }
+
+    grid.addEventListener("change", (e) => {
+      const box = e.target.closest("input[data-gate-id]");
+      if (!box) return;
+      if (box.checked) checked.add(box.dataset.gateId);
+      else checked.delete(box.dataset.gateId);
+      saveAndRender();
+    });
+
+    if (copyFixBtn) {
+      copyFixBtn.addEventListener("click", async () => {
+        const missing = gates.filter((g) => !checked.has(g.id));
+        const text = missing.length
+          ? "Fix the following unchecked Production Launch Gate items on my website in exact numbered steps without breaking existing visual design:\n\n" +
+            missing.map((m, idx) => `Step ${idx + 1} (${m.track}): ${m.fix}`).join("\n") +
+            "\n\nAfter applying all fixes, verify clean JS/HTML syntax and summarize every changed file."
+          : "All 16 Production Launch Gate items are checked! Run a final 390px mobile and Lighthouse Mobile verification pass before live deployment.";
+        await copyTextSafe(text);
+        const orig = copyFixBtn.textContent;
+        copyFixBtn.textContent = missing.length ? `Copied ${missing.length}-Step Fix Prompt!` : "All 16 Passed — Smoke Prompt Copied!";
+        setTimeout(() => { copyFixBtn.textContent = orig; }, 2200);
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        checked = new Set();
+        saveAndRender();
+      });
+    }
+
+    saveAndRender();
+  }
+
+  /* ------------------------------------------------------------------------
+     4. 14-LANGUAGE CUSTOM SVG FLAG POPOVER
      ------------------------------------------------------------------------ */
   function applyLanguage(langCode) {
-    const dict = (window.CRAFT_I18N && window.CRAFT_I18N[langCode]) || window.CRAFT_I18N.en;
-    const langObj = (window.CRAFT_LANGUAGES || []).find((l) => l.code === langCode) || { code: "bg", name: "Български", short: "BG" };
+    const dict = (window.CRAFT_I18N && window.CRAFT_I18N[langCode]) || (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
+    const langObj = (window.CRAFT_LANGUAGES || []).find((l) => l.code === langCode) || { code: "en", name: "English", short: "EN" };
     currentLang = langCode;
 
     document.documentElement.setAttribute("lang", langCode);
     document.documentElement.setAttribute("data-lang", langCode);
     document.documentElement.setAttribute("data-dual", langCode === "bg" ? "true" : "false");
-    localStorage.setItem(STORAGE_LANG, currentLang);
+    try { localStorage.setItem(STORAGE_LANG, currentLang); } catch (_) {}
 
     const triggerFlag = document.getElementById("lang-trigger-flag");
     const triggerName = document.getElementById("lang-trigger-name");
@@ -197,7 +473,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. MOBILE NAVIGATION DRAWER
+     5. MOBILE NAVIGATION DRAWER
      ------------------------------------------------------------------------ */
   function initMobileNav() {
     const btn = document.getElementById("mobile-menu-btn");
@@ -226,7 +502,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. 204-TERM ENCYCLOPEDIA (7 DISCIPLINES + INSTANT SEARCH + MASTERY)
+     6. 300-TERM ENCYCLOPEDIA (7 DISCIPLINES + INSTANT SEARCH + MASTERY)
      ------------------------------------------------------------------------ */
   function initGlossary() {
     const ledger = document.getElementById("terms-ledger");
@@ -261,7 +537,7 @@
     }
 
     function render() {
-      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || window.CRAFT_I18N.en;
+      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
       const showBg = currentLang === "bg";
       const q = query.trim().toLowerCase();
 
@@ -311,7 +587,7 @@
               <p class="term-def-en">${escapeHtml(t.defEn)}</p>
             </div>
             <div class="term-tip">
-              ${showBg ? `<div><strong>${escapeHtml(dict.practiceTag)}</strong> ${escapeHtml(t.tipBg)}</div>` : ""}
+              ${showBg ? `<div><strong>${escapeHtml(dict.practiceTag || "IN PRACTICE:")}</strong> ${escapeHtml(t.tipBg)}</div>` : ""}
               <div style="${showBg ? "margin-top:4px;" : ""}"><strong>IN PRACTICE / AI:</strong> ${escapeHtml(t.tipEn)}</div>
             </div>
           </article>`;
@@ -359,7 +635,7 @@
 
     if (moreBtn) {
       moreBtn.addEventListener("click", () => {
-        visibleLimit += 32;
+        visibleLimit += 36;
         render();
       });
     }
@@ -376,7 +652,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. COPY-READY AI PROMPT BLUEPRINTS (Preview on Home + Full on prompts.html)
+     7. 24 PRODUCTION AI PROMPTS + LIVE VARIABLE CUSTOMIZER
      ------------------------------------------------------------------------ */
   function initPromptBlueprints() {
     const grid = document.getElementById("prompts-grid");
@@ -387,11 +663,35 @@
     const catBtns = document.querySelectorAll(".filter-btn[data-prompt-cat]");
     const countEl = document.getElementById("prompts-count");
 
+    const varProject = document.getElementById("var-project");
+    const varNiche = document.getElementById("var-niche");
+    const varAudience = document.getElementById("var-audience");
+    const varMood = document.getElementById("var-mood");
+
+    let savedVars = {};
+    try { savedVars = JSON.parse(localStorage.getItem(STORAGE_VARS) || "{}"); } catch (_) {}
+    if (varProject && savedVars.project) varProject.value = savedVars.project;
+    if (varNiche && savedVars.niche) varNiche.value = savedVars.niche;
+    if (varAudience && savedVars.audience) varAudience.value = savedVars.audience;
+    if (varMood && savedVars.mood) varMood.value = savedVars.mood;
+
+    function interpolatePrompt(raw) {
+      const p = (varProject && varProject.value.trim()) || "[PROJECT]";
+      const n = (varNiche && varNiche.value.trim()) || "[NICHE]";
+      const a = (varAudience && varAudience.value.trim()) || "[AUDIENCE]";
+      const m = (varMood && varMood.value.trim()) || "[MOOD]";
+      return raw
+        .replace(/\[PROJECT\]/g, p)
+        .replace(/\[NICHE\]/g, n)
+        .replace(/\[AUDIENCE\]/g, a)
+        .replace(/\[MOOD\]/g, m);
+    }
+
     let activeCat = "all";
     let query = "";
 
     function renderPrompts() {
-      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || window.CRAFT_I18N.en;
+      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
       const showBg = currentLang === "bg";
       const q = query.trim().toLowerCase();
 
@@ -413,47 +713,54 @@
       }
 
       grid.innerHTML = list
-        .map(
-          (p) => `
-        <article class="prompt-card">
-          <div class="prompt-card-head">
-            <h3>${escapeHtml(showBg ? p.titleBg : p.titleEn)}</h3>
-            <span class="term-cat">${escapeHtml(showBg ? p.catLabelBg : p.catLabelEn)}</span>
-          </div>
-          <p class="prompt-why">${escapeHtml(showBg ? p.whyBg : p.whyEn)}</p>
-          <pre class="prompt-code-box">${escapeHtml(p.prompt)}</pre>
-          <div class="prompt-card-foot">
-            <span class="mono" style="font-size:11.5px;color:var(--muted);">English Prompt (AI-Optimized)</span>
-            <button type="button" class="copy-prompt-btn" data-copy-id="${escapeHtml(p.id)}">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-              <span>${escapeHtml(dict.copyBtn || "Copy Prompt")}</span>
-            </button>
-          </div>
-        </article>`
-        )
+        .map((p) => {
+          const finalPrompt = interpolatePrompt(p.prompt);
+          return `
+          <article class="prompt-card">
+            <div class="prompt-card-head">
+              <h3>${escapeHtml(showBg ? p.titleBg : p.titleEn)}</h3>
+              <span class="term-cat">${escapeHtml(showBg ? p.catLabelBg : p.catLabelEn)}</span>
+            </div>
+            <p class="prompt-why">${escapeHtml(showBg ? p.whyBg : p.whyEn)}</p>
+            <pre class="prompt-code-box">${escapeHtml(finalPrompt)}</pre>
+            <div class="prompt-card-foot">
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">Step-by-Step English Prompt</span>
+              <button type="button" class="copy-prompt-btn" data-copy-id="${escapeHtml(p.id)}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>${escapeHtml(dict.copyBtn || "Copy Prompt")}</span>
+              </button>
+            </div>
+          </article>`;
+        })
         .join("");
     }
 
     rerenderCallbacks.push(renderPrompts);
+
+    [varProject, varNiche, varAudience, varMood].forEach((inp) => {
+      if (!inp) return;
+      inp.addEventListener("input", () => {
+        try {
+          localStorage.setItem(STORAGE_VARS, JSON.stringify({
+            project: varProject ? varProject.value : "",
+            niche: varNiche ? varNiche.value : "",
+            audience: varAudience ? varAudience.value : "",
+            mood: varMood ? varMood.value : ""
+          }));
+        } catch (_) {}
+        renderPrompts();
+      });
+    });
 
     grid.addEventListener("click", async (e) => {
       const btn = e.target.closest(".copy-prompt-btn");
       if (!btn) return;
       const item = window.CRAFT_PROMPTS.find((p) => p.id === btn.dataset.copyId);
       if (!item) return;
-      try {
-        await navigator.clipboard.writeText(item.prompt);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = item.prompt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || window.CRAFT_I18N.en;
+      await copyTextSafe(interpolatePrompt(item.prompt));
+      const dict = (window.CRAFT_I18N && window.CRAFT_I18N[currentLang]) || (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
       const label = btn.querySelector("span");
       const orig = label.textContent;
       btn.classList.add("is-copied");
@@ -483,35 +790,19 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. FREE CREATORS HUB & CONFIG-DRIVEN SUPPORT / DONATIONS PANEL
+     8. OFFICIAL STANDARDS & CONFIG-DRIVEN SUPPORT / DONATIONS
      ------------------------------------------------------------------------ */
   function initCreatorsAndSupport() {
-    const creatorsGrid = document.getElementById("creators-grid");
     const docsStrip = document.getElementById("free-docs-strip");
     const supportActions = document.getElementById("support-actions");
 
-    function renderCreators() {
-      const showBg = currentLang === "bg";
-      if (creatorsGrid && Array.isArray(window.CRAFT_CREATORS)) {
-        creatorsGrid.innerHTML = window.CRAFT_CREATORS.map(
-          (c) => `
-          <a class="creator-card" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
-            <div class="creator-head">
-              <h3 class="creator-name">${escapeHtml(c.name)}</h3>
-              <span class="creator-tag">${escapeHtml(c.tag)}</span>
-            </div>
-            <span class="mono" style="font-size:12px;color:var(--muted);">${escapeHtml(c.handle)}</span>
-            <p class="creator-desc">${escapeHtml(showBg ? c.focusBg : c.focusEn)}</p>
-          </a>`
-        ).join("");
-      }
-
+    function renderDocs() {
       if (docsStrip && Array.isArray(window.CRAFT_FREE_DOCS)) {
         docsStrip.innerHTML = window.CRAFT_FREE_DOCS.map(
           (d) => `
           <a class="resource-link" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer">
             <strong>${escapeHtml(d.name)}</strong>
-            <span style="color:var(--muted);font-size:12px;">${escapeHtml(d.topic)}</span>
+            <span style="color:var(--muted);font-size:12.5px;">${escapeHtml(d.topic)}</span>
           </a>`
         ).join("");
       }
@@ -521,26 +812,26 @@
       const cfg = window.CRAFT_CONFIG;
       const buttons = [];
       if (cfg.repoUrl) {
-        buttons.push(`<a href="${escapeHtml(cfg.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-inverted">GitHub Repository</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-light">GitHub Repository</a>`);
       }
       if (cfg.donations && cfg.donations.buyMeACoffee) {
-        buttons.push(`<a href="${escapeHtml(cfg.donations.buyMeACoffee)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Buy Me a Coffee</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.donations.buyMeACoffee)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">Buy Me a Coffee</a>`);
       }
       if (cfg.donations && cfg.donations.githubSponsors) {
-        buttons.push(`<a href="${escapeHtml(cfg.donations.githubSponsors)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Sponsors</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.donations.githubSponsors)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">GitHub Sponsors</a>`);
       }
       if (cfg.donations && cfg.donations.kofi) {
-        buttons.push(`<a href="${escapeHtml(cfg.donations.kofi)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ko-fi</a>`);
+        buttons.push(`<a href="${escapeHtml(cfg.donations.kofi)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-dark">Ko-fi</a>`);
       }
       supportActions.innerHTML = buttons.join("");
     }
 
-    rerenderCallbacks.push(renderCreators);
-    renderCreators();
+    rerenderCallbacks.push(renderDocs);
+    renderDocs();
   }
 
   /* ------------------------------------------------------------------------
-     7. 7-PHASE ROADMAP RENDERER
+     9. 7-PHASE ROADMAP RENDERER
      ------------------------------------------------------------------------ */
   function initRoadmap() {
     const root = document.getElementById("roadmap-list");
@@ -631,6 +922,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initScrollChrome();
+    initInteractiveShowcases();
+    initProductionGate();
     initGlossary();
     initPromptBlueprints();
     initCreatorsAndSupport();
