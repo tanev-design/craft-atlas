@@ -14,7 +14,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   ARCHITECTURAL STICKY TOP BAR (Always Theme-Native, Zero Scroll/Reload Flash)
+   ARCHITECTURAL STICKY TOP BAR (Solid Surface, Zero Backdrop-Filter Flash)
    -------------------------------------------------------------------------- */
 .site-header {
   position: fixed;
@@ -24,16 +24,14 @@
   width: 100%;
   z-index: 1200;
   border-radius: 0;
-  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  background: var(--ground);
   color: var(--ink);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hair);
   box-shadow: none;
 }
 
 .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--ground) 96%, transparent);
+  background: var(--ground);
   color: var(--ink);
   box-shadow: none;
 }

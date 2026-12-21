@@ -273,7 +273,19 @@
   }
 
   function initPwaOffline() {
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+    if (!("serviceWorker" in navigator)) return;
+    const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+    if (isLocal) {
+      // Drop async SW interception on localhost so F5 reloads hit Chromium's synchronous RAM cache with ZERO flash
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => Promise.all(regs.map((r) => r.unregister())))
+        .catch(() => {});
+      if (window.caches && caches.keys) {
+        caches.keys().then((keys) => keys.filter((k) => k.startsWith("plinta-os-")).forEach((k) => caches.delete(k))).catch(() => {});
+      }
+      return;
+    }
+    if (location.protocol === "https:") {
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
     let deferredPrompt = null;

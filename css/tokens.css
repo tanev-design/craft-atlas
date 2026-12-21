@@ -153,9 +153,8 @@ html.no-theme-anim *::after {
   transition: none !important;
 }
 
-/* Holds first paint briefly (<20ms from cache) while fonts & locale hydrate so ZERO swap/flash occurs on reload */
-html.plinta-i18n-hold body,
-html.plinta-font-wait body {
+/* Holds non-EN first paint only while locale text hydrates so EN never flashes on non-EN reload */
+html.plinta-i18n-hold body {
   opacity: 0;
 }
 
