@@ -1,6 +1,6 @@
 /* ==========================================================================
-   CRAFT ATLAS — MINERAL PAPER + GLACIAL COBALT HORIZON DESIGN SYSTEM
-   Zero-FOUC Light & Abyssal Blueprint Dark Tokens (WCAG 2.2 AA/AAA Verified)
+   PLINTA — ARCHITECTURAL SWISS LIGHT + OBSIDIAN DUAL-PRISM DARK SYSTEM
+   Zero-FOUC Tokens (WCAG 2.2 AA/AAA Verified)
    ========================================================================== */
 
 :root {
@@ -8,6 +8,7 @@
 
   /* Light Mode: Calm Swiss Architectural Paper (Less Design = Better Design) */
   --ground: #f8f9fb;
+  --canvas: #f2f4f8;
   --surface: #ffffff;
   --surface-alt: #eef2f7;
   --surface-hover: #f3f6fa;
@@ -18,15 +19,18 @@
   --line-strong: rgba(11, 14, 20, 0.16);
   --hair: rgba(11, 14, 20, 0.08);
 
-  /* Single Restrained Cobalt Signal Accent (<= 10% Surface Area) */
-  --ember: #1454e6;
-  --ember-hot: #2b74ff;
+  /* Dual-Prism Signals: Primary Electric Cobalt + Restrained Warm Amber */
+  --ember: #1d5ef0;
+  --ember-hot: #29abe2;
   --peach: #dce9ff;
-  --rust: #0e3d9e;
-  --accent: #1454e6;
-  --accent-hover: #0d42bd;
-  --accent-soft: rgba(20, 84, 230, 0.09);
+  --rust: #1545b5;
+  --accent: #1d5ef0;
+  --accent-hover: #1449c7;
+  --accent-soft: rgba(29, 94, 240, 0.09);
   --accent-ink: #ffffff;
+  --amber: #d97706;
+  --amber-ember: #ea580c;
+  --amber-soft: rgba(217, 119, 6, 0.10);
 
   /* Semantic Signals (WCAG AA on Light) */
   --signal-ok: #0e7a4b;
@@ -36,15 +40,16 @@
   --signal-bad: #c92a2a;
   --signal-bad-soft: #ffe3e3;
 
-  /* Abyssal Blueprint Dark Surfaces (Hero Top, Launch Gate, Footer) */
-  --obsidian: #060b14;
-  --obsidian-2: #0d182b;
-  --curtain: #060b14;
-  --dark-bg: #0a1220;
-  --dark-surface: #0f192b;
-  --dark-ink: #f3f7fd;
-  --dark-muted: rgba(226, 238, 255, 0.74);
-  --dark-line: rgba(196, 220, 255, 0.13);
+  /* Deep Obsidian Surfaces (Launch Gate, Interactive Workbench, Terminals) */
+  --obsidian: #08090b;
+  --obsidian-2: #0d0e11;
+  --curtain: #08090b;
+  --dark-bg: #08090b;
+  --dark-surface: #111214;
+  --dark-pane: #14161a;
+  --dark-ink: #fafafa;
+  --dark-muted: #a1a1aa;
+  --dark-line: rgba(255, 255, 255, 0.08);
 
   /* Floating Nav Adaptive Surfaces */
   --nav-hero-bg: rgba(6, 11, 20, 0.50);
@@ -97,53 +102,59 @@
 }
 
 /* ==========================================================================
-   DARK THEME: ABYSSAL BLUEPRINT SLATE (WCAG 2.2 AA/AAA Verified)
+   DARK THEME: TRUE OBSIDIAN VOID + DUAL-PRISM ACCENTS (WCAG 2.2 AA Verified)
+   Luminance Ladder: #08090b -> #0d0e11 -> #111214 -> #14161a -> #1a1c21
    ========================================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --ground: #0a0c10;
-  --surface: #11151d;
-  --surface-alt: #181e29;
-  --surface-hover: #1e2533;
-  --ink: #f0f3f7;
-  --muted: #93a1b5;
-  --subtle: #738298;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --ground: #08090b;
+  --canvas: #0d0e11;
+  --surface: #111214;
+  --surface-alt: #14161a;
+  --surface-hover: #1a1c21;
+  --ink: #fafafa;
+  --muted: #a1a1aa;
+  --subtle: #828386;
+  --line: #2a2d34;
+  --line-strong: #43464f;
   --hair: rgba(255, 255, 255, 0.08);
 
-  --ember: #4d8dff;
-  --ember-hot: #6da3ff;
-  --accent: #5594ff;
-  --accent-hover: #7aaeff;
-  --accent-soft: rgba(77, 141, 255, 0.14);
-  --accent-ink: #0a0c10;
+  --ember: #2f7bf6;
+  --ember-hot: #29abe2;
+  --accent: #5c8fff;
+  --accent-hover: #7aa8ff;
+  --accent-soft: rgba(47, 123, 246, 0.14);
+  --accent-ink: #050506;
+  --amber: #ffb800;
+  --amber-ember: #ff9a3c;
+  --amber-soft: rgba(255, 184, 0, 0.13);
 
-  --signal-ok: #34d399;
-  --signal-ok-soft: rgba(52, 211, 153, 0.14);
+  --signal-ok: #4ade80;
+  --signal-ok-soft: rgba(74, 222, 128, 0.13);
   --signal-warn: #fbbf24;
   --signal-warn-soft: rgba(251, 191, 36, 0.14);
-  --signal-bad: #f87171;
-  --signal-bad-soft: rgba(248, 113, 113, 0.15);
+  --signal-bad: #ff6568;
+  --signal-bad-soft: rgba(255, 101, 104, 0.15);
 
-  --curtain: #04070d;
-  --dark-bg: #070b12;
-  --dark-surface: #0d1421;
-  --dark-ink: #f2f6fc;
-  --dark-muted: #98abc4;
-  --dark-line: rgba(196, 220, 255, 0.11);
+  --curtain: #08090b;
+  --dark-bg: #08090b;
+  --dark-surface: #111214;
+  --dark-pane: #14161a;
+  --dark-ink: #fafafa;
+  --dark-muted: #a1a1aa;
+  --dark-line: rgba(255, 255, 255, 0.08);
 
-  --nav-hero-bg: rgba(7, 11, 18, 0.62);
-  --nav-hero-border: rgba(196, 220, 255, 0.14);
-  --nav-scrolled-bg: rgba(15, 22, 35, 0.88);
-  --nav-scrolled-shadow: 0 0 0 1px rgba(196, 220, 255, 0.11), 0 14px 36px -14px rgba(0, 0, 0, 0.72);
+  --nav-hero-bg: rgba(8, 9, 11, 0.85);
+  --nav-hero-border: rgba(255, 255, 255, 0.08);
+  --nav-scrolled-bg: rgba(13, 14, 17, 0.94);
+  --nav-scrolled-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 14px 36px -14px rgba(0, 0, 0, 0.78);
 
-  --ring: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-md: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 12px 28px -18px rgba(0, 0, 0, 0.65);
-  --shadow-lift: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 20px 42px -22px rgba(0, 0, 0, 0.78);
+  --ring: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-sm: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-md: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 28px -18px rgba(0, 0, 0, 0.72);
+  --shadow-lift: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 22px 48px -20px rgba(0, 0, 0, 0.85);
 }
 
 /* ZERO-FOUC TRANSITION LOCK (Removed 2 frames after boot — never blocks/replays keyframe animations) */

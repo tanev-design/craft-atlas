@@ -1,0 +1,58 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Plinta Static Discovery & Knowledge Catalog",
+    "version": "1.1.0",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    },
+    "description": "Read-only machine discovery specification for Plinta: 44 browser-local tools, 13-era Design & Art History Museum, 660-term encyclopedia, and the Plinta auto-routing AI Agent Skill."
+  },
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "summary": "Concise AI directory index of Plinta surfaces and skill endpoints",
+        "responses": {
+          "200": {
+            "description": "Plain text Markdown index",
+            "content": { "text/plain": {} }
+          }
+        }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "summary": "Complete canonical Markdown reference of Plinta architecture, tools, and 12 skill playbooks",
+        "responses": {
+          "200": {
+            "description": "Full Markdown documentation",
+            "content": { "text/plain": {} }
+          }
+        }
+      }
+    },
+    "/SKILL.md": {
+      "get": {
+        "summary": "Plinta universal auto-routing agent skill entrypoint",
+        "responses": {
+          "200": {
+            "description": "YAML frontmatter + progressive-disclosure skill spec",
+            "content": { "text/markdown": {} }
+          }
+        }
+      }
+    },
+    "/manifest.webmanifest": {
+      "get": {
+        "summary": "Installable offline PWA manifest for Plinta Local OS",
+        "responses": {
+          "200": {
+            "description": "Web App Manifest JSON",
+            "content": { "application/manifest+json": {} }
+          }
+        }
+      }
+    }
+  }
+}

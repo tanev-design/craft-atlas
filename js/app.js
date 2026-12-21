@@ -212,7 +212,7 @@
       });
     });
 
-    // Hero 4-Tab Interactive Preview Switcher
+    // Hero 4-Tab Interactive Preview Switcher (Legacy + Plinta Live OS Workbench)
     const sTabs = document.querySelectorAll("[data-showcase-tab]");
     const sPanels = document.querySelectorAll("[data-showcase-panel]");
     if (sTabs.length && sPanels.length) {
@@ -231,6 +231,333 @@
           });
         });
       });
+    }
+
+    // Plinta Live Interactive OS Workbench (Hero 4-Mode Stateful App)
+    const wbTabs = document.querySelectorAll("[data-wb-tab]");
+    const wbPanels = document.querySelectorAll("[data-wb-panel]");
+    if (wbTabs.length && wbPanels.length) {
+      const AGENTS = {
+        auditor: {
+          title: "UI Craft Auditor \u00b7 Pre-Ship Pass",
+          pill: "Agent Mode \u00b7 Durable Memory",
+          thoughtSum: "Thought for 4s \u00b7 Loaded 2 playbooks (82% context saved)",
+          thoughtBody: "Checked 1440px, 768px, and 390px viewports against the project Brief. Zero horizontal overflow, 4.5:1 AA contrast verified, and no raw API keys entered the prompt context.",
+          tools: ["node scripts/gate.mjs", "Contrast 14.8:1", "CLS 0.00"],
+          appTitle: "Write Approval Gate \u00b7 Held Before Dispatch",
+          action: "Merge PR on branch agent/ui-pass",
+          vault: "App-managed GitHub OAuth",
+          reviewer: "Fresh blind session PASS",
+          risk: "$0.00 \u00b7 Reversible commit"
+        },
+        seo: {
+          title: "SEO & GEO Scout \u00b7 Weekly Routine",
+          pill: "Scheduled Routine \u00b7 Fresh Thread",
+          thoughtSum: "Thought for 6s \u00b7 Audited JSON-LD @graph & /llms.txt",
+          thoughtBody: "Verified Answer-First H2 summaries (40-60 words), canonical URLs, valid Organization + DefinedTermSet schema, and clean root /llms-full.txt discovery index.",
+          tools: ["Check /llms.txt", "Validate JSON-LD", "Audit Core Web Vitals"],
+          appTitle: "Publish Approval Gate \u00b7 Sitemap & IndexNow",
+          action: "Submit updated sitemap.xml to search index",
+          vault: "Scoped Search Console token",
+          reviewer: "0 broken links, 0 duplicate titles",
+          risk: "$0.00 \u00b7 Read/index ping only"
+        },
+        security: {
+          title: "Security Gatekeeper \u00b7 Vault & RLS Guard",
+          pill: "Hardening Mode \u00b7 Zero Secrets in Prompt",
+          thoughtSum: "Thought for 5s \u00b7 Scanned headers, auth & env hygiene",
+          thoughtBody: "Confirmed CSP, HSTS, and X-Content-Type-Options headers, validated Zod input boundaries on mutations, and verified Row Level Security policies cover every user table.",
+          tools: ["Scan secret patterns", "Verify Supabase RLS", "Check CSP / HSTS"],
+          appTitle: "Deploy Approval Gate \u00b7 Production Headers",
+          action: "Apply strict CSP + HSTS edge rules",
+          vault: "Pinned Cloudflare edge token",
+          reviewer: "OWASP Top 10 checklist PASS",
+          risk: "$0.00 \u00b7 Instant rollback enabled"
+        }
+      };
+
+      const ORBIT_VIEWS = {
+        overview: `<div class="plinta-wb-kpi-grid"><div class="plinta-wb-kpi"><span>GATE CHECKS</span><strong style="color:#4ade80;">16 / 16</strong></div><div class="plinta-wb-kpi"><span>RELOAD CLS</span><strong>0.000</strong></div><div class="plinta-wb-kpi"><span>LOCAL TOOLS</span><strong>44</strong></div><div class="plinta-wb-kpi"><span>TERMS</span><strong>660</strong></div></div><div class="plinta-wb-audit-list" style="margin-top:8px;"><div class="plinta-wb-audit-row"><span>/llms.txt</span><span class="plinta-wb-pill is-ok">Ready</span></div><div class="plinta-wb-audit-row"><span>/openapi.json</span><span class="plinta-wb-pill is-ok">Valid</span></div><div class="plinta-wb-audit-row"><span>Branch Dispatch</span><span class="plinta-wb-pill is-blue">Isolated</span></div></div>`,
+        security: `<div class="plinta-wb-audit-list"><div class="plinta-wb-audit-row"><span>Prompt Secret Scan</span><span class="plinta-wb-pill is-ok">0 leaks</span></div><div class="plinta-wb-audit-row"><span>OAuth Vault Layer</span><span class="plinta-wb-pill is-blue">Pinned</span></div><div class="plinta-wb-audit-row"><span>Write Actions</span><span class="plinta-wb-pill is-amber">Gated</span></div><div class="plinta-wb-audit-row"><span>Client Uploads</span><span class="plinta-wb-pill is-ok">0 bytes</span></div></div>`,
+        routines: `<div class="plinta-wb-audit-list"><div class="plinta-wb-audit-row"><span>Mon 08:00 Link Check</span><span class="plinta-wb-pill is-ok">Fresh chat</span></div><div class="plinta-wb-audit-row"><span>Fri 17:00 CWV Audit</span><span class="plinta-wb-pill is-blue">Scheduled</span></div><div class="plinta-wb-audit-row"><span>Pre-Ship Gate</span><span class="plinta-wb-pill is-amber">Auto</span></div></div>`
+      };
+
+      const PLATES = {
+        plinth: { title: "Architectural Plinth \u00b7 Proportion & Subtraction", ratio: "16:9 Uncropped Plate", img: "assets/plinta/hero-plinth.jpg", desc: "Every movement in the Plinta Museum pairs an uncropped 16:9 bespoke study with its real historical origin, HEX palette, and copyable AI art-direction prompt." },
+        bauhaus: { title: "Bauhaus (1919-1933) \u00b7 Form Follows Function", ratio: "Weimar / Dessau", img: "assets/plinta/era-bauhaus-swiss.jpg", desc: "Stripped ornament down to primary geometry, honest materials, and industrial clarity. Direct ancestor of modern design tokens and modular component systems." },
+        swiss: { title: "Swiss International Style (1957) \u00b7 Mathematical Grid", ratio: "Zurich / Basel", img: "assets/plinta/era-09-swiss-grid.jpg", desc: "Asymmetric column grids, flush-left sans-serif hierarchy, objective photography, and generous negative space that powers clean modern dashboards." },
+        spatial: { title: "Spatial & Tactile UI (2024-2026) \u00b7 Optical Depth", ratio: "Modern Digital", img: "assets/plinta/era-13-spatial-ui.jpg", desc: "Translucent 1px hairline strokes, physically grounded spring physics, dual-temperature ambient lighting, and calm dark luminance ladders." }
+      };
+
+      const state = { tab: "agents", agent: "auditor", approved: {}, orbit: "overview", tool: "oklch", hue: 252, plate: "plinth" };
+
+      function switchWbTab(target, animate) {
+        state.tab = target;
+        wbTabs.forEach((t) => {
+          const on = t.dataset.wbTab === target;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+        });
+        wbPanels.forEach((p) => {
+          const on = p.dataset.wbPanel === target;
+          p.classList.toggle("is-active", on);
+          p.classList.toggle("is-switched", Boolean(on && animate));
+        });
+      }
+
+      wbTabs.forEach((tab) => {
+        tab.addEventListener("click", () => switchWbTab(tab.dataset.wbTab, true));
+        tab.addEventListener("keydown", (e) => {
+          const arr = Array.from(wbTabs);
+          const idx = arr.indexOf(tab);
+          if (e.key === "ArrowRight") {
+            const next = arr[(idx + 1) % arr.length];
+            next.focus();
+            switchWbTab(next.dataset.wbTab, true);
+          } else if (e.key === "ArrowLeft") {
+            const prev = arr[(idx - 1 + arr.length) % arr.length];
+            prev.focus();
+            switchWbTab(prev.dataset.wbTab, true);
+          }
+        });
+      });
+
+      function renderAgent() {
+        const a = AGENTS[state.agent] || AGENTS.auditor;
+        const ok = !!state.approved[state.agent];
+        const titleEl = document.getElementById("wb-agent-title");
+        const pillEl = document.getElementById("wb-agent-mode-pill");
+        const sumEl = document.getElementById("wb-agent-thought-sum");
+        const bodyEl = document.getElementById("wb-agent-thought-body");
+        const toolsEl = document.getElementById("wb-agent-tools");
+        const cardEl = document.getElementById("wb-approval-card");
+        const appTitle = document.getElementById("wb-approval-title");
+        const appBadge = document.getElementById("wb-approval-badge");
+        const appGrid = document.getElementById("wb-approval-grid");
+        if (titleEl) titleEl.textContent = a.title;
+        if (pillEl) pillEl.textContent = a.pill;
+        if (sumEl) sumEl.textContent = a.thoughtSum;
+        if (bodyEl) bodyEl.textContent = a.thoughtBody;
+        if (toolsEl) toolsEl.innerHTML = a.tools.map((x) => `<span class="plinta-wb-tool-pill"><b>OK</b> ${escapeHtml(x)}</span>`).join("");
+        if (appTitle) appTitle.textContent = a.appTitle;
+        if (cardEl) cardEl.classList.toggle("is-approved", ok);
+        if (appBadge) {
+          appBadge.textContent = ok ? "Approved & Dispatched" : "Pending Approval";
+          appBadge.className = "plinta-wb-pill " + (ok ? "is-ok" : "is-amber");
+        }
+        if (appGrid) {
+          appGrid.innerHTML = `<span><strong>Action:</strong> ${escapeHtml(a.action)}</span><span><strong>Vault:</strong> ${escapeHtml(a.vault)}</span><span><strong>Reviewer:</strong> ${escapeHtml(a.reviewer)}</span><span><strong>Cost / Risk:</strong> ${escapeHtml(a.risk)}</span>`;
+        }
+        document.querySelectorAll("[data-wb-agent]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.wbAgent === state.agent);
+          const sp = b.querySelector(".plinta-wb-pill");
+          if (sp && b.dataset.wbAgent === state.agent) {
+            sp.textContent = ok ? "Approved" : (state.agent === "auditor" ? "Needs you" : state.agent === "seo" ? "Ready" : "2 rules");
+            sp.className = "plinta-wb-pill " + (ok ? "is-ok" : (state.agent === "auditor" ? "is-amber" : state.agent === "seo" ? "is-ok" : "is-blue"));
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-wb-agent]").forEach((b) => {
+        b.addEventListener("click", () => { state.agent = b.dataset.wbAgent; renderAgent(); });
+      });
+      const approveBtn = document.getElementById("wb-approve-btn");
+      const holdBtn = document.getElementById("wb-hold-btn");
+      if (approveBtn) approveBtn.addEventListener("click", () => { state.approved[state.agent] = true; renderAgent(); });
+      if (holdBtn) holdBtn.addEventListener("click", () => { state.approved[state.agent] = false; renderAgent(); });
+
+      document.querySelectorAll("[data-wb-orbit]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.orbit = b.dataset.wbOrbit;
+          document.querySelectorAll("[data-wb-orbit]").forEach((x) => x.classList.toggle("is-active", x === b));
+          const ob = document.getElementById("wb-orbit-body");
+          if (ob) ob.innerHTML = ORBIT_VIEWS[state.orbit] || ORBIT_VIEWS.overview;
+        });
+      });
+
+      function renderMiniTool() {
+        const titleEl = document.getElementById("wb-tool-title");
+        const linkEl = document.getElementById("wb-tool-link");
+        const ctrlEl = document.getElementById("wb-tool-controls");
+        const outEl = document.getElementById("wb-tool-out");
+        document.querySelectorAll("[data-wb-tool]").forEach((b) => b.classList.toggle("is-active", b.dataset.wbTool === state.tool));
+        if (!ctrlEl || !outEl) return;
+
+        if (state.tool === "oklch") {
+          const h = Number(state.hue) || 252;
+          const warm = (h + 180) % 360;
+          if (titleEl) titleEl.textContent = "OKLCH Dual-Theme Token Builder";
+          if (linkEl) linkEl.href = "tools.html#css-color";
+          ctrlEl.innerHTML = `
+            <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:#d4d4d8;">
+              <span>Brand Hue Angle</span><span id="wb-oklch-val" style="color:#5c8fff;">${h} deg</span>
+            </label>
+            <input type="range" id="wb-oklch-hue" min="0" max="360" value="${h}" aria-label="Brand Hue Angle">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:40px;">
+              <div style="border-radius:8px;background:#08090b;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Void</div>
+              <div style="border-radius:8px;background:#111214;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Card</div>
+              <div id="wb-sw-accent" style="border-radius:8px;background:oklch(0.60 0.21 ${h});display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#fff;">Primary</div>
+              <div id="wb-sw-comp" style="border-radius:8px;background:oklch(0.76 0.17 ${warm});display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#08090b;">Warm</div>
+            </div>`;
+          outEl.textContent = `:root {\n  --ground: #08090b;\n  --surface: #111214;\n  --accent: oklch(0.60 0.21 ${h});\n  --warm:   oklch(0.76 0.17 ${warm});\n}`;
+          const slider = document.getElementById("wb-oklch-hue");
+          if (slider) {
+            slider.addEventListener("input", () => {
+              state.hue = Number(slider.value);
+              const w = (state.hue + 180) % 360;
+              const v = document.getElementById("wb-oklch-val");
+              const s1 = document.getElementById("wb-sw-accent");
+              const s2 = document.getElementById("wb-sw-comp");
+              if (v) v.textContent = `${state.hue} deg`;
+              if (s1) s1.style.background = `oklch(0.60 0.21 ${state.hue})`;
+              if (s2) s2.style.background = `oklch(0.76 0.17 ${w})`;
+              outEl.textContent = `:root {\n  --ground: #08090b;\n  --surface: #111214;\n  --accent: oklch(0.60 0.21 ${state.hue});\n  --warm:   oklch(0.76 0.17 ${w});\n}`;
+            });
+          }
+        } else if (state.tool === "redact") {
+          if (titleEl) titleEl.textContent = "Local PII & Secret Redactor (Pre-AI Prompt Safe)";
+          if (linkEl) linkEl.href = "tools.html#sec-redact";
+          const sample = "Contact: ops@acme.studio | Phone: +1-415-555-0192 | Token: tok_demo_9918273645";
+          ctrlEl.innerHTML = `<input type="text" id="wb-redact-in" class="plinta-wb-prompt-input" value="${escapeHtml(sample)}" aria-label="Text to redact locally">`;
+          const runRedact = (val) => val
+            .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[EMAIL_REDACTED]")
+            .replace(/\+?\d[\d\s-]{8,}\d/g, "[PHONE_REDACTED]")
+            .replace(/\b(?:sk|pk|api|tok)_[a-z0-9_]{8,}\b/gi, "[SECRET_REDACTED]");
+          outEl.textContent = runRedact(sample);
+          const inp = document.getElementById("wb-redact-in");
+          if (inp) inp.addEventListener("input", () => { outEl.textContent = runRedact(inp.value); });
+        } else {
+          if (titleEl) titleEl.textContent = "Fluid clamp() Typography Calculator";
+          if (linkEl) linkEl.href = "tools.html#css-clamp";
+          ctrlEl.innerHTML = `
+            <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:#d4d4d8;">
+              <span>Max Heading Size (at 1280px)</span><span id="wb-clamp-val" style="color:#ffb800;">64 px</span>
+            </label>
+            <input type="range" id="wb-clamp-max" min="36" max="96" value="64" aria-label="Max Heading Size">`;
+          const calcClamp = (maxPx) => {
+            const minPx = Math.round(maxPx * 0.52);
+            const slope = ((maxPx - minPx) / (1280 - 390)) * 100;
+            const intercept = minPx - (slope / 100) * 390;
+            return `font-size: clamp(${(minPx / 16).toFixed(2)}rem, ${(intercept / 16).toFixed(3)}rem + ${slope.toFixed(2)}vw, ${(maxPx / 16).toFixed(2)}rem);\n/* Scales smoothly from ${minPx}px (390px) to ${maxPx}px (1280px) */`;
+          };
+          outEl.textContent = calcClamp(64);
+          const sl = document.getElementById("wb-clamp-max");
+          if (sl) {
+            sl.addEventListener("input", () => {
+              const v = document.getElementById("wb-clamp-val");
+              if (v) v.textContent = `${sl.value} px`;
+              outEl.textContent = calcClamp(Number(sl.value));
+            });
+          }
+        }
+      }
+
+      document.querySelectorAll("[data-wb-tool]").forEach((b) => {
+        b.addEventListener("click", () => { state.tool = b.dataset.wbTool; renderMiniTool(); });
+      });
+      const toolCopyBtn = document.getElementById("wb-tool-copy");
+      if (toolCopyBtn) {
+        toolCopyBtn.addEventListener("click", async () => {
+          const outEl = document.getElementById("wb-tool-out");
+          await copyTextSafe(outEl ? outEl.textContent : "");
+          const prev = toolCopyBtn.textContent;
+          toolCopyBtn.textContent = "Copied!";
+          setTimeout(() => { toolCopyBtn.textContent = prev; }, 1400);
+        });
+      }
+
+      const routeInput = document.getElementById("wb-route-input");
+      const routeOut = document.getElementById("wb-route-out");
+      const routeSaved = document.getElementById("wb-route-saved");
+      function runLiveRoute(text) {
+        const q = String(text || "").toLowerCase();
+        let mode = "build";
+        if (/\b(audit|review|check|inspect)\b/.test(q)) mode = "audit";
+        else if (/\b(optimize|speed|lcp|cls|perf|cwv)\b/.test(q)) mode = "optimize";
+        else if (/\b(harden|secure|rls|csp|xss|sql)\b/.test(q)) mode = "harden";
+        else if (/\b(teach|explain|learn)\b/.test(q)) mode = "teach";
+
+        const rules = [
+          [/bauhaus|swiss|brutal|history|art|color|palette|aesthetic|minimalist|landing/, "01-art-direction-and-history.md"],
+          [/oklch|token|layout|grid|ui|wcag|contrast|dark|theme|tab|mobile/, "02-design-systems-and-ui.md"],
+          [/gsap|motion|animat|3d|three|webgl|lenis|shader/, "03-motion-and-3d.md"],
+          [/next|react|astro|tailwind|shadcn|component/, "04-frontend-frameworks.md"],
+          [/postgres|sql|api|backend|stripe|redis|database|prisma/, "05-backend-and-databases.md"],
+          [/auth|rls|security|csp|hsts|owasp|secret|vault/, "06-security-and-auth.md"],
+          [/seo|aio|geo|schema|json-ld|llms\.txt|sitemap|meta/, "07-seo-aio-geo.md"],
+          [/lcp|cls|inp|bug|flash|perf|speed|debug|overflow/, "08-debugging-and-perf.md"],
+          [/test|playwright|ci|docker|deploy|ship/, "09-testing-and-launch.md"],
+          [/local|offline|canvas|crypto|pwa|tool/, "10-local-first-web-tools.md"]
+        ];
+        const hits = [];
+        rules.forEach(([re, file]) => { if (re.test(q) && hits.length < 3) hits.push(file); });
+        if (!hits.length) hits.push("02-design-systems-and-ui.md", "12-routing-and-modes.md");
+        const saved = Math.round(((12 - hits.length) / 12) * 100);
+        if (routeSaved) routeSaved.textContent = `${saved}% context saved`;
+        if (routeOut) {
+          routeOut.textContent = `$ node skills/plinta/scripts/route.mjs "${text || "..."}"\n\nmode      : ${mode}\nplaybooks : ${hits.join("\n            ")}\ncap       : ${hits.length} / 12 loaded (zero context rot)`;
+        }
+      }
+      if (routeInput) routeInput.addEventListener("input", () => runLiveRoute(routeInput.value));
+      document.querySelectorAll("[data-wb-route]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-wb-route]").forEach((x) => x.classList.toggle("is-active", x === b));
+          if (routeInput) routeInput.value = b.dataset.wbRoute;
+          runLiveRoute(b.dataset.wbRoute);
+        });
+      });
+
+      document.querySelectorAll("[data-wb-plate]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.plate = b.dataset.wbPlate;
+          const p = PLATES[state.plate] || PLATES.plinth;
+          document.querySelectorAll("[data-wb-plate]").forEach((x) => x.classList.toggle("is-active", x === b));
+          const pt = document.getElementById("wb-plate-title");
+          const pr = document.getElementById("wb-plate-ratio");
+          const pi = document.getElementById("wb-plate-img");
+          const pd = document.getElementById("wb-plate-desc");
+          if (pt) pt.textContent = p.title;
+          if (pr) pr.textContent = p.ratio;
+          if (pi) { pi.src = p.img; pi.alt = p.title; }
+          if (pd) pd.textContent = p.desc;
+        });
+      });
+
+      const resetBtn = document.getElementById("wb-reset-btn");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          state.agent = "auditor";
+          state.approved = {};
+          state.orbit = "overview";
+          state.tool = "oklch";
+          state.hue = 252;
+          state.plate = "plinth";
+          switchWbTab("agents", true);
+          renderAgent();
+          renderMiniTool();
+          const ob = document.getElementById("wb-orbit-body");
+          if (ob) ob.innerHTML = ORBIT_VIEWS.overview;
+          document.querySelectorAll("[data-wb-orbit]").forEach((x) => x.classList.toggle("is-active", x.dataset.wbOrbit === "overview"));
+        });
+      }
+
+      // Bind initial OKLCH slider live without rewriting initial DOM
+      const initSlider = document.getElementById("wb-oklch-hue");
+      if (initSlider) {
+        initSlider.addEventListener("input", () => {
+          state.hue = Number(initSlider.value);
+          const w = (state.hue + 180) % 360;
+          const v = document.getElementById("wb-oklch-val");
+          const s1 = document.getElementById("wb-sw-accent");
+          const s2 = document.getElementById("wb-sw-comp");
+          const outEl = document.getElementById("wb-tool-out");
+          if (v) v.textContent = `${state.hue} deg`;
+          if (s1) s1.style.background = `oklch(0.60 0.21 ${state.hue})`;
+          if (s2) s2.style.background = `oklch(0.76 0.17 ${w})`;
+          if (outEl) outEl.textContent = `:root {\n  --ground: #08090b;\n  --surface: #111214;\n  --accent: oklch(0.60 0.21 ${state.hue});\n  --warm:   oklch(0.76 0.17 ${w});\n}`;
+        });
+      }
     }
 
     // Story 1: Interactive Visual Self-Check Audit Toggle (Round 1 FAIL vs Round 2 PASS)

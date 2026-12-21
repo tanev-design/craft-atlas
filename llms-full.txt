@@ -1,0 +1,36 @@
+# Plinta — Complete Machine-Readable Reference (`llms-full.txt`)
+
+> Plinta is a free, MIT-licensed, 14-language installable browser OS and open-source universal AI Agent Skill covering fine art, design history, UI/UX, modern CSS, motion, full-stack engineering, agentic orchestration, security, and SEO/AIO/GEO.
+
+## 1. Architecture & Privacy Contract
+- **100% Local Processing:** All 44 studios in `tools.html` run strictly inside the user's browser via Canvas 2D, Web Crypto (`AES-256-GCM`, `SHA-256/512`, `CSPRNG`), Web Audio, and IndexedDB/localStorage. Zero user files or inputs are uploaded to any remote server.
+- **Zero-FOUC & Zero-Flash Rendering:** Synchronous `<head>` theme + locale boot, `font-display: block` immutable local `.woff2` fonts (`Golos Text` + `JetBrains Mono`), solid header without `backdrop-filter` compositor flashing, and clean WCAG 2.2 AA contrast in both Light (`#f8f9fb`) and Obsidian Dark (`#08090b`) themes.
+- **14 Languages:** `en` (default), `bg`, `de`, `es`, `fr`, `it`, `pt`, `nl`, `pl`, `tr`, `el`, `ro`, `uk`, `ja` compiled into `js/plinta-i18n.js` with 100% key parity.
+
+## 2. Six Primary Web Surfaces
+1. **`index.html`**: Live 4-mode interactive workbench (`Agent Modes`, `Local Tools`, `Skill Router`, `Art & History`), 5 Memorized Craft Numbers, 9 Interactive Visual Laboratories, 16-Check Production Launch Gate, SEO/AIO/GEO/CEO/SXO Matrix, 660-Term Encyclopedia (`newbie`/`junior`/`senior` + 13 disciplines + ELI5 analogies), and 36 Official Documentation Links.
+2. **`tools.html`**: 44 browser-local tools across 6 suites (`Image` 10, `Design & CSS` 10, `Developer` 9, `Privacy & Security` 5, `Text & QR` 5, `Business & Media` 5) featuring Universal Drop-Anything + `Ctrl+V` auto-routing, Cross-Tool Output Piping, and Shareable URL-Hash Presets.
+3. **`history.html`**: 13 chronological design & architecture movements (Antiquity through Spatial UI 2026) with 13 unique uncropped 16:9 visual studies, Vitruvian Triad, Dieter Rams' 10 Principles, plus 3 live interactive canvases (3D 1pt/2pt Perspective, Chiaroscuro Sphere + Plinth Light Studio, 16:9 Framing Grid Lab).
+4. **`godmode.html`**: 10 interactive animated engineering lessons + live interactive 12-playbook Plinta skill auto-router.
+5. **`prompts.html`**: 30 production-grade customizable English AI engineering specifications.
+6. **`roadmap.html`**: 7-phase tracked mastery curriculum with local persistence.
+
+## 3. Plinta Universal Auto-Routing Agent Skill (`skills/plinta/`)
+- **Install:** `npx skills add tanev-design/plinta` (or `install.ps1` / `install.sh`).
+- **Hard Token Cap:** Never dumps all playbooks at once; routes user intent via `node skills/plinta/scripts/route.mjs "<prompt>"` and loads at most **3** of the 12 playbooks per turn:
+  - `01-art-direction-and-history.md` (Less Design = Better Design subtraction protocol, art history DNA)
+  - `02-design-systems-and-ui.md` (OKLCH, 60-30-10, fluid type, zero-FOUC dark/light, WCAG 2.2 AA)
+  - `03-motion-and-3d.md` (GPU-only motion, GSAP, Lenis, Three.js / WebGL)
+  - `04-frontend-frameworks.md` (Next.js App Router, React, Astro, Tailwind v4, shadcn/Radix)
+  - `05-backend-and-databases.md` (REST/GraphQL, Zod, Postgres indexing, Redis, Stripe webhooks)
+  - `06-security-and-auth.md` (AuthN/AuthZ, PKCE/OIDC, Supabase RLS, OWASP Top 10, Agent Credential Vaults & Write Approval Gateways)
+  - `07-seo-aio-geo.md` (Schema `@graph`, Answer-First AIO/GEO, `/llms.txt`, `/llms-full.txt`, `/openapi.json`)
+  - `08-debugging-and-perf.md` (LCP/INP/CLS optimization, zero reload flash, systematic root-cause debugging)
+  - `09-testing-and-launch.md` (Playwright E2E, CI/CD, Docker, zero-downtime deployment)
+  - `10-local-first-web-tools.md` (Canvas, Web Crypto, Web Audio, PWA offline architecture)
+  - `11-copywriting-and-i18n.md` (Direct human copy, zero AI writing tells, multi-locale parity)
+  - `12-routing-and-modes.md` (9 steering modes + Three-Mode Agent/Code/Chat isolation, Branch-Isolated Dispatch & Dual-Session Review, Solo/Pair/Swarm presets)
+- **Deterministic CLI Scripts (Zero Dependencies):**
+  - `node skills/plinta/scripts/route.mjs "<prompt>"`
+  - `node skills/plinta/scripts/gate.mjs <target-dir>`
+  - `node skills/plinta/scripts/doctor.mjs`

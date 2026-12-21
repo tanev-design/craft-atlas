@@ -43,5 +43,5 @@ Disallow: /admin/
 Sitemap: https://example.com/sitemap.xml
 ```
 2. **`/sitemap.xml` Hygiene:** Include ONLY canonical `200 OK` indexable URLs with accurate `<lastmod>` (`YYYY-MM-DD`); exclude `noindex`, `3xx`, `4xx`, and query-param duplicates (`<= 50,000` URLs / `<= 50MB` per file).
-3. **`/llms.txt` Discovery File:** Serve `/llms.txt` (`text/plain; charset=utf-8`) at root with `# Site Name`, a concise `> factual summary`, and grouped Markdown links `- [Title](https://example.com/path): 1-line scope`.
+3. **Machine-Readable Discovery (`/llms.txt`, `/llms-full.txt`, `/openapi.json`):** Serve `/llms.txt` (`text/plain; charset=utf-8`) as a concise directory map (`# Site Name`, `> factual summary`, grouped links), optionally pair with `/llms-full.txt` for full canonical Markdown reference, and publish read-only `/openapi.json` when exposing public JSON endpoints.
 4. **Raw HTML Check:** Confirm `<title>`, canonical, H1/H2 summaries, and JSON-LD exist in `curl -s https://example.com/path` without client hydration.

@@ -1,20 +1,16 @@
 # Plinta
-> Universal local-first browser OS, 44 zero-upload tools with cross-tool piping, 13-era Design & Art History Museum, interactive fine-art sketching & chiaroscuro studios, 650-term craft/art/architecture/dev encyclopedia with ELI5 analogies, 10-step animated Zero-to-God-Mode tutorial, 9 visual labs, 30 live-customizable AI prompts, offline PWA, and the open-source `plinta` progressive-disclosure Agent Skill.
 
-## Core Pages & Skill Entry Points
-- [Home: Atmospheric Showcase, 9 Visual Labs, Launch Gate & 650-Term Encyclopedia](/index.html)
-- [Plinta Local OS: 44 Zero-Upload Browser Tools + Universal Drop Router + Cross-Tool Piping](/tools.html)
-- [Design & Art History Museum: 13 Movements, Perspective & Chiaroscuro Studios, Vitruvius & Dieter Rams](/history.html)
-- [Zero-to-God-Mode Guide: 10 Animated Tutorials & Live 12-Playbook Plinta Auto-Router](/godmode.html)
-- [Prompt Studio: 30 Live-Customizable Step-by-Step Production Prompts](/prompts.html)
-- [7-Phase Zero-to-Production Self-Study Roadmap](/roadmap.html)
-- [Viral Auto-Routing Agent Skill: Plinta SKILL.md](/SKILL.md)
+> Free 14-language installable browser OS, Design & Art History Museum, 660-term visual craft and full-stack engineering encyclopedia, and open-source auto-routing AI Agent Skill.
 
-## Disciplines Covered (650 Terms Across 13 Categories)
-- Fine Art, Sketching, Perspective, Chiaroscuro, Composition & Color History
-- Architecture, Industrial Design, Vitruvian Foundations, Dieter Rams & 13 Historical Styles (Antiquity -> Bauhaus -> Swiss -> Brutalism -> Wabi-Sabi -> Spatial UI)
-- Backend, APIs, Databases, Caching & Distributed Systems
-- Security, Git, DevOps, Testing, CI/CD & Observability
-- AI Engineering, Agentic Systems, Progressive Disclosure & Senior Craft
-- Next.js 15/16 App Router, GSAP, Lenis, Three.js/R3F, Tailwind CSS v4, Astro, shadcn/Radix
-- Graphic Craft, UI/UX Psychology, WCAG 2.2 AA, Core Web Vitals, SEO, AIO & GEO
+## Core Surfaces
+- [Plinta Home & 9 Interactive Visual Labs](index.html): Live 4-mode interactive workbench, 9 mathematically accurate visual laboratories, 16-check Production Launch Gate, SEO/AIO/GEO Matrix, and 660-term searchable encyclopedia.
+- [Plinta Local Tools OS (44 Browser-Local Studios)](tools.html): Zero-upload client-side suites for Image, Design/CSS, Developer, Privacy/Web Crypto, Text/QR, and Business/Media with Cross-Tool Piping and shareable URL-Hash Presets.
+- [Design & Art History Museum + Sketching Studio](history.html): 13 chronological design and architecture movements with unique uncropped 16:9 plates, live 3D 1pt/2pt Perspective Engine, Chiaroscuro Light Physics canvas, and Composition Grid Lab.
+- [Zero-to-God-Mode Animated Tutorial & Skill Router](godmode.html): 10 interactive full-stack engineering steps plus live 12-playbook Plinta skill auto-router.
+- [30 Production AI Prompts](prompts.html): Customizable step-by-step engineering and design specifications for Next.js, GSAP, Three.js, Auth, Security, and SEO/GEO.
+- [7-Phase Mastery Roadmap](roadmap.html): Self-tracked curriculum from beginner to production engineering.
+
+## Agent Skill & Machine Discovery
+- [Complete Reference Dump](llms-full.txt): Canonical plain-Markdown summary of Plinta's architecture, 44 tools, 12 skill playbooks, and zero-dependency CLI scripts.
+- [Read-Only Catalog Spec](openapi.json): OpenAPI 3.1 manifest describing Plinta's static discovery assets and CLI contracts.
+- [Plinta Skill Entrypoint](SKILL.md): Universal progressive-disclosure agent skill (`npx skills add tanev-design/plinta`).

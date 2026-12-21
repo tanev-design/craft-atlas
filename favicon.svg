@@ -1,6 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#060b14"/>
-  <rect x="12" y="42" width="40" height="10" rx="3" fill="#1d63ff"/>
-  <rect x="18" y="28" width="28" height="10" rx="2.5" fill="#f3f7fd"/>
-  <rect x="24" y="14" width="16" height="10" rx="2" fill="#38bdf8"/>
+  <defs>
+    <linearGradient id="plintaWarm" x1="10" y1="12" x2="36" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffb800"/>
+      <stop offset="55%" stop-color="#ff9a3c"/>
+      <stop offset="100%" stop-color="#e87918"/>
+    </linearGradient>
+    <linearGradient id="plintaWarmFold" x1="12" y1="38" x2="30" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c9640c"/>
+      <stop offset="100%" stop-color="#ffb800"/>
+    </linearGradient>
+    <linearGradient id="plintaCool" x1="54" y1="10" x2="28" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#29abe2"/>
+      <stop offset="52%" stop-color="#2f7bf6"/>
+      <stop offset="100%" stop-color="#1a5fdf"/>
+    </linearGradient>
+    <linearGradient id="plintaCoolFold" x1="34" y1="10" x2="52" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1649b8"/>
+      <stop offset="100%" stop-color="#29abe2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#08090b"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+  <!-- Left stepped architectural plinth facet (warm gold-amber ribbon) -->
+  <path d="M13 33.5L23.5 14.5C24.4 12.9 26.1 12 27.9 12H34.5L24.2 31H30.8L25.5 41.2H16.2C12.8 41.2 11.1 37 13 33.5Z" fill="url(#plintaWarm)"/>
+  <path d="M15.5 41.2H31.2L26.8 52H18.4C14.8 52 12.6 48.2 14.1 44.8L15.5 41.2Z" fill="url(#plintaWarmFold)"/>
+  <!-- Right cantilevered architectural capital facet (electric cyan-cobalt ribbon) -->
+  <path d="M51 30.5L40.5 49.5C39.6 51.1 37.9 52 36.1 52H29.5L39.8 33H33.2L38.5 22.8H47.8C51.2 22.8 52.9 27 51 30.5Z" fill="url(#plintaCool)"/>
+  <path d="M48.5 22.8H32.8L37.2 12H45.6C49.2 12 51.4 15.8 49.9 19.2L48.5 22.8Z" fill="url(#plintaCoolFold)"/>
 </svg>

@@ -36,3 +36,9 @@ Users can invoke Plinta with a plain request (auto-routed) or name an explicit s
 9. **`ship` (Final Production Release Gate):**
    - **Behavior:** Execute `node scripts/gate.mjs`, `tsc --noEmit` / syntax check, unit + Playwright E2E (`1440px` & `390px`) + axe a11y, SEO/meta/robots/sitemap check, `/api/health` verification, and rollback check.
    - **Output Contract:** Pass/Fail release readiness table + explicit `GO` or `NO-GO` verdict listing any blockers.
+
+## 3. Agentic Workspace & Orchestration Discipline
+1. **Three-Mode Boundary (Agent vs. Code vs. Chat):** Use persistent Agent teammates only for recurring roles with explicit Briefs and bounded memory; use repo-bound Code workspaces for terminals, diffs, and browser verification; use stateless Chat for throwaway brainstorming so project context stays clean.
+2. **Session Concurrency Presets:** Default to **Solo** (1 focused agent) or **Pair** (1 builder + 1 blind reviewer). Escalate to **Swarm** (parallel workers) ONLY when tasks own non-overlapping files or isolated git branches/worktrees.
+3. **Branch-Isolated Task Dispatch + Dual-Session Review:** For non-trivial refactors, dispatch edits onto an isolated git branch/worktree, then inspect the diff and visual verification from a separate fresh reviewer session before merging.
+4. **Scheduled Routines Hygiene:** Run recurring automated workflows inside a fresh thread with explicit source-of-truth inputs, output format, and least-privilege approval boundaries.

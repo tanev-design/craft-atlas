@@ -7,8 +7,8 @@
   "use strict";
 
   const STATIC_ITEMS = [
-    { title: "Plinta Home & 9 Visual Labs", sub: "Atmospheric showcase, Launch Gate & 650-term encyclopedia", cat: "Page", url: "index.html" },
-    { title: "Plinta Local Tools OS (42 Tools)", sub: "100% browser-local Image, CSS, Dev, Crypto, Text, Audio & Invoice studios", cat: "OS", url: "tools.html" },
+    { title: "Plinta Home & 9 Visual Labs", sub: "Atmospheric showcase, Launch Gate & 660-term encyclopedia", cat: "Page", url: "index.html" },
+    { title: "Plinta Local Tools OS (44 Tools)", sub: "100% browser-local Image, CSS, Dev, Crypto, Text, Audio & Invoice studios", cat: "OS", url: "tools.html" },
     { title: "Design & Art History Museum + Sketching Lab", sub: "13 historical movements, Perspective & Chiaroscuro simulators, Rams & Vitruvius", cat: "History", url: "history.html" },
     { title: "Zero-to-God-Mode Animated Tutorial", sub: "10 interactive animated engineering steps + live Plinta skill router", cat: "Guide", url: "godmode.html" },
     { title: "30 Step-by-Step Production AI Prompts", sub: "Live-customizable blueprints for websites, Next.js, GSAP, 3D, Auth & SEO", cat: "Prompts", url: "prompts.html" },
@@ -99,7 +99,7 @@
       <div class="cmdk-dialog">
         <div class="cmdk-input-row">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="plinta-cmdk-input" class="cmdk-input" type="search" placeholder="Search 44 local tools, 13 design eras, 650 terms, prompts, or commands..." autocomplete="off">
+          <input id="plinta-cmdk-input" class="cmdk-input" type="search" placeholder="Search 44 local tools, 13 design eras, 660 terms, prompts, or commands..." autocomplete="off">
           <span class="cmdk-kbd">ESC</span>
         </div>
         <div id="plinta-cmdk-list" class="cmdk-list"></div>

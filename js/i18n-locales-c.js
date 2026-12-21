@@ -28,7 +28,7 @@
       navAiPrompts: "AI Prompts",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Γλωσσάρι (650)",
+      navGlossary: "Γλωσσάρι (660)",
       navRoadmap: "Οδικός Χάρτης",
       themeTitle: "Εναλλαγή Σκοτεινού / Φωτεινού Θέματος",
       chooseLangLabel: "Επιλογή Γλώσσας",
@@ -38,12 +38,12 @@
       heroBadgeNew: "ΝΕΟ",
       heroPill: "30 Βήμα-προς-Βήμα Prompts Παραγωγής για Ιστοσελίδες ->",
       heroTitle: "Ο οπτικός άτλας δεξιοτεχνίας για AI web designers",
-      heroLead: "Κατακτήστε 650 πραγματικούς όρους σε γραφιστική, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, ασφάλεια Supabase/Stripe και SEO/AIO/GEO χωρίς να γράφετε κώδικα χειροκίνητα.",
+      heroLead: "Κατακτήστε 660 πραγματικούς όρους σε γραφιστική, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, ασφάλεια Supabase/Stripe και SEO/AIO/GEO χωρίς να γράφετε κώδικα χειροκίνητα.",
       heroCopyPill: "$ Αντιγραφή Προδιαγραφής Παραγωγής 1 Γραμμής",
       ctaLabs: "Άνοιγμα 9 Εργαστηρίων",
       ctaPrompts: "30 Prompts Παραγωγής",
       ctaRoadmap: "Πλάνο Βήμα-προς-Βήμα",
-      ctaGlossary: "Επιστροφή στο Γλωσσάρι (650)",
+      ctaGlossary: "Επιστροφή στο Γλωσσάρι (660)",
       copiedShort: "Αντιγράφηκε!",
 
       /* Hero Showcase */
@@ -135,7 +135,7 @@
       forkWin5: "Πλήρες SEO/AIO/GEO + κεφαλίδες ασφαλείας Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Όλα (650)",
+      catAll: "Όλα (660)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Γραφιστική",
       catWeb: "Web & Κίνηση",
@@ -310,12 +310,12 @@
       mxSxoKpi: "Ποσοστό Μετατροπής (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Πλήρης Εγκυκλοπαίδεια: 650 Όροι Δεξιοτεχνίας & Τεχνολογίας",
-      glossarySub: "Αναζητήστε 650 πραγματικές έννοιες σε γραφιστική, Next.js App Router, GSAP, Tailwind v4, Three.js, συστήματα Big-Tech, Supabase RLS, Stripe και SEO/AIO/GEO.",
-      searchPlaceholder: "Αναζήτηση 650 όρων: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Πλήρης Εγκυκλοπαίδεια: 660 Όροι Δεξιοτεχνίας & Τεχνολογίας",
+      glossarySub: "Αναζητήστε 660 πραγματικές έννοιες σε γραφιστική, Next.js App Router, GSAP, Tailwind v4, Three.js, συστήματα Big-Tech, Supabase RLS, Stripe και SEO/AIO/GEO.",
+      searchPlaceholder: "Αναζήτηση 660 όρων: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "ΚΑΤΑΚΤΗΜΕΝΟΙ",
       loadMore: "Φόρτωση Περισσότερων Όρων",
-      showAll: "Εμφάνιση Όλων (650)",
+      showAll: "Εμφάνιση Όλων (660)",
       practiceTag: "ΣΤΗΝ ΠΡΑΞΗ / AI:",
       emptyTerms: "Δεν βρέθηκαν όροι για",
 
@@ -354,7 +354,7 @@
       errDesc: "Αυτή η διεύθυνση URL δεν υπάρχει. Η καθαρή αρχιτεκτονική παραγωγής επιστρέφει αληθή κατάσταση 404 με άμεση ισοτιμία θέματος και καθαρές διαδρομές επιστροφής.",
       errBack: "Επιστροφή στο Plinta",
 
-      nonBgNotice: "Το περιβάλλον, τα 9 εργαστήρια, το Launch Gate, οι συχνές ερωτήσεις, οι τίτλοι/εξηγήσεις των prompts και η επισκόπηση του οδικού χάρτη έχουν μεταφραστεί στα Ελληνικά, ενώ τα τεχνικά πρότυπα AI prompts και οι αναλυτικοί ορισμοί των 650 όρων παραμένουν στα διεθνή Αγγλικά για μέγιστη ακρίβεια.",
+      nonBgNotice: "Το περιβάλλον, τα 9 εργαστήρια, το Launch Gate, οι συχνές ερωτήσεις, οι τίτλοι/εξηγήσεις των prompts και η επισκόπηση του οδικού χάρτη έχουν μεταφραστεί στα Ελληνικά, ενώ τα τεχνικά πρότυπα AI prompts και οι αναλυτικοί ορισμοί των 660 όρων παραμένουν στα διεθνή Αγγλικά για μέγιστη ακρίβεια.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Λευκό φλας κατά την αλλαγή σελίδας σε dark mode", s: "FAIL", c: "chip-fail" },
@@ -574,7 +574,7 @@
       navAiPrompts: "Prompturi AI",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glosar (650)",
+      navGlossary: "Glosar (660)",
       navRoadmap: "Plan de studiu",
       themeTitle: "Comută tema Întunecată / Luminoasă",
       chooseLangLabel: "Alege limba",
@@ -584,12 +584,12 @@
       heroBadgeNew: "NOU",
       heroPill: "30 de Prompturi Pas-cu-Pas pentru Site-uri de Producție ->",
       heroTitle: "Atlasul vizual de măiestrie pentru web designeri AI",
-      heroLead: "Stăpânește 650 de termeni reali din design grafic, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, securitate Supabase/Stripe și SEO/AIO/GEO fără să scrii cod manual.",
+      heroLead: "Stăpânește 660 de termeni reali din design grafic, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, securitate Supabase/Stripe și SEO/AIO/GEO fără să scrii cod manual.",
       heroCopyPill: "$ Copiază Specificația de Producție pe 1 Linie",
       ctaLabs: "Deschide 9 Laboratoare",
       ctaPrompts: "30 Prompturi Producție",
       ctaRoadmap: "Plan Pas-cu-Pas",
-      ctaGlossary: "Înapoi la Glosar (650)",
+      ctaGlossary: "Înapoi la Glosar (660)",
       copiedShort: "Copiat!",
 
       /* Hero Showcase */
@@ -681,7 +681,7 @@
       forkWin5: "SEO/AIO/GEO complet + anteturi de securitate Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Toate (650)",
+      catAll: "Toate (660)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Design Grafic",
       catWeb: "Web & Mișcare",
@@ -856,12 +856,12 @@
       mxSxoKpi: "Rata de Conversie (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Enciclopedie Completă: 650 de Termeni de Măiestrie & Stack",
-      glossarySub: "Caută printre 650 de concepte reale din design grafic, Next.js App Router, GSAP, Tailwind v4, Three.js, sisteme Big-Tech, Supabase RLS, Stripe și SEO/AIO/GEO.",
-      searchPlaceholder: "Caută 650 de termeni: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Enciclopedie Completă: 660 de Termeni de Măiestrie & Stack",
+      glossarySub: "Caută printre 660 de concepte reale din design grafic, Next.js App Router, GSAP, Tailwind v4, Three.js, sisteme Big-Tech, Supabase RLS, Stripe și SEO/AIO/GEO.",
+      searchPlaceholder: "Caută 660 de termeni: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "STĂPÂNIȚI",
       loadMore: "Încarcă Mai Mulți Termeni",
-      showAll: "Arată Toți 650",
+      showAll: "Arată Toți 660",
       practiceTag: "ÎN PRACTICĂ / AI:",
       emptyTerms: "Nu s-au găsit termeni pentru",
 
@@ -900,7 +900,7 @@
       errDesc: "Această adresă URL nu există. O arhitectură curată de producție returnează un status 404 real, cu paritate instantanee de temă și căi clare înapoi în site.",
       errBack: "Înapoi la Plinta",
 
-      nonBgNotice: "Interfața, cele 9 laboratoare, Launch Gate, întrebările frecvente, titlurile/explicațiile prompturilor și rezumatul planului de studiu sunt traduse nativ în română, în timp ce șabloanele tehnice de prompturi și definițiile detaliate ale celor 650 de termeni rămân în engleza tehnică internațională.",
+      nonBgNotice: "Interfața, cele 9 laboratoare, Launch Gate, întrebările frecvente, titlurile/explicațiile prompturilor și rezumatul planului de studiu sunt traduse nativ în română, în timp ce șabloanele tehnice de prompturi și definițiile detaliate ale celor 660 de termeni rămân în engleza tehnică internațională.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Flash alb la schimbarea paginii în modul întunecat", s: "FAIL", c: "chip-fail" },
@@ -1120,7 +1120,7 @@
       navAiPrompts: "AI-промпти",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Словник (650)",
+      navGlossary: "Словник (660)",
       navRoadmap: "Дорожня карта",
       themeTitle: "Перемкнути темну / світлу тему",
       chooseLangLabel: "Обрати мову",
@@ -1130,12 +1130,12 @@
       heroBadgeNew: "НОВЕ",
       heroPill: "30 покрокових промптів для продакшн-сайтів ->",
       heroTitle: "Візуальний атлас майстерності для AI веб-дизайнерів",
-      heroLead: "Опануйте 650 реальних термінів із графічного дизайну, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, безпеки Supabase/Stripe та SEO/AIO/GEO без ручного написання коду.",
+      heroLead: "Опануйте 660 реальних термінів із графічного дизайну, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, безпеки Supabase/Stripe та SEO/AIO/GEO без ручного написання коду.",
       heroCopyPill: "$ Скопіювати 1-рядкову продакшн-специфікацію",
       ctaLabs: "Відкрити 9 лабораторій",
       ctaPrompts: "30 продакшн-промптів",
       ctaRoadmap: "Покроковий план",
-      ctaGlossary: "Назад до словника (650)",
+      ctaGlossary: "Назад до словника (660)",
       copiedShort: "Скопійовано!",
 
       /* Hero Showcase */
@@ -1227,7 +1227,7 @@
       forkWin5: "Повне SEO/AIO/GEO + заголовки безпеки Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Усі (650)",
+      catAll: "Усі (660)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Графічний дизайн",
       catWeb: "Веб та анімація",
@@ -1402,12 +1402,12 @@
       mxSxoKpi: "Коефіцієнт конверсії (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Повна енциклопедія: 650 термінів майстерності та стеку",
-      glossarySub: "Шукайте серед 650 реальних понять із графічного дизайну, Next.js App Router, GSAP, Tailwind v4, Three.js, систем Big-Tech, Supabase RLS, Stripe та SEO/AIO/GEO.",
-      searchPlaceholder: "Пошук серед 650 термінів: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Повна енциклопедія: 660 термінів майстерності та стеку",
+      glossarySub: "Шукайте серед 660 реальних понять із графічного дизайну, Next.js App Router, GSAP, Tailwind v4, Three.js, систем Big-Tech, Supabase RLS, Stripe та SEO/AIO/GEO.",
+      searchPlaceholder: "Пошук серед 660 термінів: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "ЗАСВОЄНО",
       loadMore: "Завантажити ще терміни",
-      showAll: "Показати всі 650",
+      showAll: "Показати всі 660",
       practiceTag: "НА ПРАКТИЦІ / AI:",
       emptyTerms: "Не знайдено термінів за запитом",
 
@@ -1446,7 +1446,7 @@
       errDesc: "Цієї URL-адреси не існує. Чиста продакшн-архітектура повертає чесний статус 404 із миттєвою відповідністю теми та зрозумілим шляхом назад.",
       errBack: "Назад до Plinta",
 
-      nonBgNotice: "Інтерфейс, 9 лабораторій, Launch Gate, поширені запитання, заголовки/пояснення промптів та огляд дорожньої карти перекладено українською мовою, тоді як технічні шаблони AI-промптів і докладні визначення 650 термінів залишаються міжнародною англійською для максимальної точності.",
+      nonBgNotice: "Інтерфейс, 9 лабораторій, Launch Gate, поширені запитання, заголовки/пояснення промптів та огляд дорожньої карти перекладено українською мовою, тоді як технічні шаблони AI-промптів і докладні визначення 660 термінів залишаються міжнародною англійською для максимальної точності.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Білий спалах при переході між сторінками в темній темі", s: "FAIL", c: "chip-fail" },
@@ -1666,7 +1666,7 @@
       navAiPrompts: "AIプロンプト",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "用語集 (650)",
+      navGlossary: "用語集 (660)",
       navRoadmap: "ロードマップ",
       themeTitle: "ダーク / ライトテーマを切り替え",
       chooseLangLabel: "言語を選択",
@@ -1676,12 +1676,12 @@
       heroBadgeNew: "NEW",
       heroPill: "30の実践的ステップバイステップWeb制作プロンプト ->",
       heroTitle: "AI Webデザイナーのためのビジュアル・クラフト・アトラス",
-      heroLead: "コードを手書きすることなく、グラフィックデザイン、Next.js、GSAP、Tailwind v4、Three.js、UI/UX、Core Web Vitals、Supabase/Stripeのセキュリティ、SEO/AIO/GEOにわたる650の実務用語を体系的に習得。",
+      heroLead: "コードを手書きすることなく、グラフィックデザイン、Next.js、GSAP、Tailwind v4、Three.js、UI/UX、Core Web Vitals、Supabase/Stripeのセキュリティ、SEO/AIO/GEOにわたる660の実務用語を体系的に習得。",
       heroCopyPill: "$ 1行の本番用マスター仕様をコピー",
       ctaLabs: "9つの実験室を開く",
       ctaPrompts: "30の実践プロンプト",
       ctaRoadmap: "ステップ別学習計画",
-      ctaGlossary: "用語集 (650) へ戻る",
+      ctaGlossary: "用語集 (660) へ戻る",
       copiedShort: "コピーしました！",
 
       /* Hero Showcase */
@@ -1773,7 +1773,7 @@
       forkWin5: "完全なSEO/AIO/GEO + Vercel/Cloudflareセキュリティヘッダー",
 
       /* Disciplines */
-      catAll: "すべて (650)",
+      catAll: "すべて (660)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "グラフィックデザイン",
       catWeb: "Web & モーション",
@@ -1948,12 +1948,12 @@
       mxSxoKpi: "コンバージョン率 (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "完全百科事典: クラフト & スタック 650用語",
-      glossarySub: "グラフィックデザイン、Next.js App Router、GSAP、Tailwind v4、Three.js、Big-Techデザインシステム、Supabase RLS、Stripe、SEO/AIO/GEOの実務概念650語を検索。",
-      searchPlaceholder: "650用語を検索: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "完全百科事典: クラフト & スタック 660用語",
+      glossarySub: "グラフィックデザイン、Next.js App Router、GSAP、Tailwind v4、Three.js、Big-Techデザインシステム、Supabase RLS、Stripe、SEO/AIO/GEOの実務概念660語を検索。",
+      searchPlaceholder: "660用語を検索: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "習得済み",
       loadMore: "さらに用語を読み込む",
-      showAll: "650語すべて表示",
+      showAll: "660語すべて表示",
       practiceTag: "実務 / AIでの活用:",
       emptyTerms: "該当する用語が見つかりませんでした:",
 
@@ -1992,7 +1992,7 @@
       errDesc: "このURLは存在しません。クリーンな本番アーキテクチャでは、テーマ状態を即座に維持したまま正しい404ステータスと明確な戻り導線を返します。",
       errBack: "Plinta トップへ戻る",
 
-      nonBgNotice: "UI、9つの実験室、Launch Gate、FAQ、プロンプトのタイトルと解説、ロードマップ概要は自然な日本語に翻訳されています。AIコーディングモデル向けのプロンプト本文テンプレートと650用語の詳細定義は、最高の技術精度を保つため国際標準の英語で提供しています。",
+      nonBgNotice: "UI、9つの実験室、Launch Gate、FAQ、プロンプトのタイトルと解説、ロードマップ概要は自然な日本語に翻訳されています。AIコーディングモデル向けのプロンプト本文テンプレートと660用語の詳細定義は、最高の技術精度を保つため国際標準の英語で提供しています。",
 
       auditBefore: [
         { k: "theme-fouc", d: "ダークモードでのページ遷移時に一瞬白く点滅する", s: "FAIL", c: "chip-fail" },
