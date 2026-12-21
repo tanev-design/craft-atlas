@@ -15,11 +15,10 @@
 .gm-level-btn {
   appearance: none;
   padding: 14px 16px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(6, 11, 20, 0.56);
-  backdrop-filter: blur(12px);
-  color: #f3f7fd;
+  border-radius: 12px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
   text-align: left;
   cursor: pointer;
   display: flex;
@@ -31,8 +30,8 @@
 }
 
 .gm-level-btn:hover {
-  border-color: rgba(255, 255, 255, 0.44);
-  background: rgba(6, 11, 20, 0.78);
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
 }
 
 .gm-level-btn:active {
@@ -40,22 +39,21 @@
 }
 
 .gm-level-btn.is-active {
-  background: #ffffff;
-  color: #0a1220;
-  border-color: #ffffff;
-  box-shadow: 0 12px 28px -10px rgba(6, 11, 20, 0.45);
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
 }
 
 .gm-level-tag {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  opacity: 0.78;
+  color: var(--muted);
 }
 
 .gm-level-btn.is-active .gm-level-tag {
-  color: var(--accent);
-  opacity: 1;
+  color: var(--ground);
+  opacity: 0.78;
 }
 
 .gm-level-name {
@@ -229,11 +227,9 @@
 }
 
 .gm-stage-dark {
-  background:
-    radial-gradient(circle at 50% 108%, rgba(29, 99, 255, 0.34) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 72%),
-    #060b14;
-  color: #f3f7fd;
-  box-shadow: inset 0 0 0 1px rgba(196, 220, 255, 0.12);
+  background: #0d1118;
+  color: #f0f3f7;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
 }
 
 .gm-stage-head {
@@ -491,12 +487,10 @@
 /* STEP 10: Live Auto-Routing Skill Engine Visualizer */
 .router-hero-card {
   padding: clamp(26px, 4vw, 44px);
-  border-radius: var(--radius-2xl);
-  background:
-    radial-gradient(ellipse 72% 48% at 50% 106%, rgba(29, 99, 255, 0.42) 0%, rgba(56, 189, 248, 0.16) 45%, transparent 74%),
-    #060b14;
-  color: #f3f7fd;
-  box-shadow: 0 0 0 1px rgba(196, 220, 255, 0.14), 0 32px 72px -28px rgba(6, 11, 20, 0.62);
+  border-radius: var(--radius-xl);
+  background: #0d1118;
+  color: #f0f3f7;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10);
 }
 
 .router-input-row {

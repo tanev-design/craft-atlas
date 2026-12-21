@@ -141,28 +141,33 @@
   color: var(--muted);
 }
 
-/* Header Search + Local Trust Pill */
+/* Header Search + Local Trust Pill (Always Theme-Native) */
 .header-cmdk-btn {
   appearance: none;
   height: 34px;
   padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(196, 220, 255, 0.22);
-  background: rgba(255, 255, 255, 0.08);
-  color: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11.5px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: background-color 140ms var(--ease-out), transform 110ms var(--ease-out);
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 110ms var(--ease-out);
+}
+
+.header-cmdk-btn:hover {
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 
 .site-header.is-scrolled .header-cmdk-btn {
-  background: var(--surface-alt);
-  border-color: var(--hair);
-  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--muted);
 }
 
 .header-cmdk-btn:active {
@@ -387,14 +392,12 @@
 
 .os-dropzone {
   padding: clamp(24px, 4vw, 40px);
-  border-radius: 22px;
-  background:
-    radial-gradient(ellipse 68% 58% at 50% 108%, rgba(29, 99, 255, 0.14), transparent 72%),
-    var(--surface);
-  border: 2px dashed var(--line-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.5px dashed var(--line-strong);
   text-align: center;
   cursor: pointer;
-  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 
 .os-dropzone.is-dragover,

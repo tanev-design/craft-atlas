@@ -42,3 +42,12 @@ Choose one grounded aesthetic from real design and architectural history before 
 | Rams Functionalism | Matte cool grey + off-white | Clean geometric sans | `4-6px` / recessed control cues |
 | Editorial Print | Cotton paper + ink black | High-contrast serif + Sans | `0px` / horizontal column rules |
 
+## 6. Less Design = Better Design (Ruthless Subtraction Protocol)
+1. **Subtraction First:** Before adding any badge, gradient, glow, border, shadow, or subtitle, ask what breaks if it is deleted. If nothing breaks, delete it.
+2. **Fewer Decisions, Zero Accidents:** Restrict every page to 1 neutral ramp + 1 accent (`<= 10%`), maximum 2 font families, 1 border-radius rule, and 1 focal point per viewport.
+3. **Hero CTA Ceiling:** Maximum 2 actions in the hero (1 high-contrast primary action + 1 quiet secondary action). Never place 3-4 competing buttons side by side.
+4. **Macro vs. Micro Negative Space:** Protect generous macro margins (`64-112px` between major sections) while keeping tightly related items close (Proximity Principle).
+5. **Grayscale Hierarchy Test:** Desaturate the page mentally (or via CSS filter); headlines, focal elements, and CTAs must remain immediately scannable purely through scale, weight, and luminance contrast.
+6. **Show, Never Preach:** Cut multi-sentence filler paragraphs repeating what a heading already states; let live interactive workspaces and crisp visual examples carry the explanation.
+
+

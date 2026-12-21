@@ -1,5 +1,5 @@
-/* Plinta Offline-First Service Worker (Zero Tracking, Local Cache) */
-const CACHE_NAME = "plinta-os-v1";
+/* Plinta Offline-Ready Service Worker (Network-First for HTML/CSS/JS, Cache-First for Immutable Fonts) */
+const CACHE_NAME = "plinta-os-v2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -8,14 +8,11 @@ const CORE_ASSETS = [
   "/godmode.html",
   "/prompts.html",
   "/roadmap.html",
-  "/404.html",
   "/favicon.svg",
   "/manifest.webmanifest",
-  "/css/fonts.css",
-  "/css/tokens.css",
-  "/css/styles.css",
-  "/css/plinta-os.css",
-  "/css/godmode.css"
+  "/fonts/golos-text-latin.woff2",
+  "/fonts/golos-text-cyrillic.woff2",
+  "/fonts/jetbrains-mono-latin.woff2"
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,18 +36,33 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((res) => {
+  // Immutable WOFF2 fonts: Cache-First so reloads NEVER re-fetch or blink fonts
+  if (url.pathname.endsWith(".woff2")) {
+    event.respondWith(
+      caches.match(event.request).then((cached) =>
+        cached ||
+        fetch(event.request).then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+      )
+    );
+    return;
+  }
+
+  // HTML, CSS, JS, Images: Network-First (zero stale-cache flash on reload, offline fallback intact)
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

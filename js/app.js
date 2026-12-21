@@ -99,12 +99,12 @@
   function initTheme() {
     applyThemeState(readSavedTheme(), false);
 
-    // Release transition lock strictly after initial paint settles (zero switch flicker)
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.documentElement.classList.remove("no-theme-anim");
-      });
-    });
+    // Sync floating header scrolled state BEFORE releasing no-theme-anim so reload NEVER flashes header chrome
+    const header = document.querySelector(".site-header");
+    const hasHeroAtmo = !!document.querySelector(".hero-atmosphere");
+    if (header) {
+      header.classList.toggle("is-scrolled", !hasHeroAtmo || (window.scrollY || 0) > 220);
+    }
 
     const btn = document.getElementById("theme-toggle");
     if (btn) {
@@ -455,6 +455,7 @@
     }
 
     rerenderCallbacks.forEach((fn) => fn());
+    document.documentElement.classList.remove("plinta-i18n-hold");
     document.dispatchEvent(new CustomEvent("craft:langchange", { detail: { lang: langCode } }));
   }
 
@@ -1028,5 +1029,12 @@
     initRoadmap();
     initLanguageMenu();
     initMobileNav();
+    document.documentElement.classList.remove("plinta-i18n-hold");
+    // Release transition lock strictly AFTER all initial DOM/scroll/theme states settle
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove("no-theme-anim");
+      });
+    });
   });
 })();

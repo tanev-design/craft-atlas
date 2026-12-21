@@ -215,17 +215,22 @@
   }
 
   function injectHeaderCmdkAndMobileDock() {
-    // Add compact Ctrl+K trigger inside header-controls if not already present
-    const controls = document.querySelector(".header-controls");
-    if (controls && !document.getElementById("header-cmdk-trigger")) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.id = "header-cmdk-trigger";
-      btn.className = "header-cmdk-btn";
-      btn.setAttribute("aria-label", "Search everything (Ctrl+K)");
-      btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span>`;
-      btn.addEventListener("click", () => window.PLINTA_OPEN_CMDK && window.PLINTA_OPEN_CMDK());
-      controls.insertBefore(btn, controls.firstChild);
+    // Bind static Ctrl+K button (rendered in HTML to prevent ANY header layout shift on reload!)
+    const existingBtn = document.getElementById("header-cmdk-trigger");
+    if (existingBtn) {
+      existingBtn.addEventListener("click", () => window.PLINTA_OPEN_CMDK && window.PLINTA_OPEN_CMDK());
+    } else {
+      const controls = document.querySelector(".header-controls");
+      if (controls) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "header-cmdk-trigger";
+        btn.className = "header-cmdk-btn";
+        btn.setAttribute("aria-label", "Search everything (Ctrl+K)");
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span>`;
+        btn.addEventListener("click", () => window.PLINTA_OPEN_CMDK && window.PLINTA_OPEN_CMDK());
+        controls.insertBefore(btn, controls.firstChild);
+      }
     }
 
     // Inject Mobile 5-slot Fixed Bottom Thumb Dock across every page

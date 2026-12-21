@@ -246,338 +246,377 @@
       ctx.restore();
     }
 
-    function draw2PointScene(hy) {
+    /* ======================================================================
+       TRUE 3D ARCHITECTURAL TILT-SHIFT PINHOLE CAMERA PERSPECTIVE ENGINE
+       Guaranteed mathematically exact convergence to VP / VP-L / VP-R,
+       100% plumb verticals, backface culling, and painter's depth sorting.
+       ====================================================================== */
+    function makeCamera(hy, mode, spreadNorm) {
       const cx = LOGICAL_W * 0.5;
-      const spreadNorm = (state.spreadPct - 20) / 76; // 0 .. 1
-      const halfDist = LOGICAL_W * (0.24 + spreadNorm * 0.44);
-      const vpL = { x: cx - halfDist, y: hy, label: "VP-L" };
-      const vpR = { x: cx + halfDist, y: hy, label: "VP-R" };
+      // Camera height controls Horizon Line cleanly: HL 20% = high bird's-eye, HL 80% = low worm's-eye
+      const camY = lerp(4.65, 0.32, (state.horizonPct - 20) / 60);
 
-      // 1. Perspective ground grid converging to VP-L and VP-R
+      if (mode === "2pt") {
+        // Focal length controls VP spread smoothly (dramatic wide 28mm -> serene telephoto 85mm)
+        const focal = lerp(310, 740, spreadNorm);
+        const yaw = 0.64; // ~36.7 deg corner rotation
+        const dist = lerp(5.4, 9.6, spreadNorm);
+        const camX = -Math.sin(yaw) * dist;
+        const camZ = -Math.cos(yaw) * dist;
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+
+        const toCam = (p) => {
+          const dx = p.x - camX;
+          const dy = p.y - camY;
+          const dz = p.z - camZ;
+          return {
+            x: dx * cosY - dz * sinY,
+            y: dy,
+            z: dx * sinY + dz * cosY
+          };
+        };
+
+        const project = (p) => {
+          const c = toCam(p);
+          const z = Math.max(0.25, c.z);
+          return {
+            x: cx + (focal * c.x) / z,
+            y: hy - (focal * c.y) / z,
+            z
+          };
+        };
+
+        // Exact mathematical Vanishing Points along World +X and World +Z axes!
+        const vpL = { x: cx + (focal * (-sinY)) / cosY, y: hy, label: "VP-L" };
+        const vpR = { x: cx + (focal * cosY) / sinY, y: hy, label: "VP-R" };
+        return { camPos: { x: camX, y: camY, z: camZ }, project, vps: [vpL, vpR], focal, mode };
+      }
+
+      // 1-Point Mode: Camera faces straight along +Z; principal X shifts VP across canvas
+      const vpX = LOGICAL_W * lerp(0.18, 0.82, spreadNorm);
+      const focal = 560;
+      const camX = 0;
+      const camZ = -7.6;
+
+      const project = (p) => {
+        const dx = p.x - camX;
+        const dy = p.y - camY;
+        const z = Math.max(0.25, p.z - camZ);
+        return {
+          x: vpX + (focal * (dx - (vpX - cx) * (z / focal) * 0.45)) / z,
+          y: hy - (focal * dy) / z,
+          z
+        };
+      };
+
+      // True 1-point shift-lens projection: front faces parallel to screen, ALL +Z lines meet EXACTLY at (vpX, hy)!
+      const project1Pt = (p) => {
+        const z = Math.max(0.25, p.z - camZ);
+        const zRef = 7.6;
+        const s = zRef / z;
+        const frontX = cx + (focal / zRef) * p.x;
+        const frontY = hy - (focal / zRef) * (p.y - camY);
+        return {
+          x: vpX + (frontX - vpX) * s,
+          y: hy + (frontY - hy) * s,
+          z
+        };
+      };
+
+      void project;
+      const vp = { x: vpX, y: hy, label: "VP" };
+      return { camPos: { x: (vpX - cx) / 140, y: camY, z: camZ }, project: project1Pt, vps: [vp], focal, mode };
+    }
+
+    function buildBoxFaces(x0, y0, z0, x1, y1, z1, palette, layerOrder) {
+      const v = [
+        { x: x0, y: y0, z: z0 }, // 0: L-B-F
+        { x: x1, y: y0, z: z0 }, // 1: R-B-F
+        { x: x1, y: y1, z: z0 }, // 2: R-T-F
+        { x: x0, y: y1, z: z0 }, // 3: L-T-F
+        { x: x0, y: y0, z: z1 }, // 4: L-B-Bk
+        { x: x1, y: y0, z: z1 }, // 5: R-B-Bk
+        { x: x1, y: y1, z: z1 }, // 6: R-T-Bk
+        { x: x0, y: y1, z: z1 }  // 7: L-T-Bk
+      ];
+      return [
+        { pts: [v[3], v[2], v[6], v[7]], n: { x: 0, y: 1, z: 0 }, fill: palette.top, stroke: palette.stroke, layer: layerOrder, name: "top" },
+        { pts: [v[0], v[4], v[5], v[1]], n: { x: 0, y: -1, z: 0 }, fill: palette.bottom, stroke: palette.stroke, layer: layerOrder, name: "bottom" },
+        { pts: [v[0], v[1], v[2], v[3]], n: { x: 0, y: 0, z: -1 }, fill: palette.front, stroke: palette.stroke, layer: layerOrder, name: "front" },
+        { pts: [v[5], v[4], v[7], v[6]], n: { x: 0, y: 0, z: 1 }, fill: palette.back, stroke: palette.stroke, layer: layerOrder, name: "back" },
+        { pts: [v[4], v[0], v[3], v[7]], n: { x: -1, y: 0, z: 0 }, fill: palette.left, stroke: palette.stroke, layer: layerOrder, name: "left" },
+        { pts: [v[1], v[5], v[6], v[2]], n: { x: 1, y: 0, z: 0 }, fill: palette.right, stroke: palette.stroke, layer: layerOrder, name: "right" }
+      ];
+    }
+
+    function drawArchitecturalScene(hy) {
+      const spreadNorm = (state.spreadPct - 20) / 76; // 0 .. 1
+      const cam = makeCamera(hy, state.mode, spreadNorm);
+      const P = cam.project;
+
+      // 1. Exact 3D Perspective Ground Grid (y = 0)
       ctx.save();
-      ctx.strokeStyle = "rgba(130, 178, 255, 0.13)";
+      ctx.strokeStyle = "rgba(130, 178, 255, 0.14)";
       ctx.lineWidth = 1;
-      const gridOrigin = { x: cx, y: LOGICAL_H + 120 };
-      const steps = 9;
-      for (let i = 1; i <= steps; i++) {
-        const t = i / (steps + 1);
-        const pL = pointOnRay(gridOrigin, vpL, t * 0.78);
-        const pR = pointOnRay(gridOrigin, vpR, t * 0.78);
+      const gMin = -5;
+      const gMax = 5;
+      for (let i = gMin; i <= gMax; i++) {
+        const a1 = P({ x: i, y: 0, z: gMin });
+        const a2 = P({ x: i, y: 0, z: gMax });
         ctx.beginPath();
-        ctx.moveTo(pL.x, pL.y);
-        ctx.lineTo(vpR.x, vpR.y);
-        ctx.moveTo(pR.x, pR.y);
-        ctx.lineTo(vpL.x, vpL.y);
+        ctx.moveTo(a1.x, a1.y);
+        ctx.lineTo(a2.x, a2.y);
+        ctx.stroke();
+
+        const b1 = P({ x: gMin, y: 0, z: i });
+        const b2 = P({ x: gMax, y: 0, z: i });
+        ctx.beginPath();
+        ctx.moveTo(b1.x, b1.y);
+        ctx.lineTo(b2.x, b2.y);
         ctx.stroke();
       }
       ctx.restore();
 
-      // 2. Construct architectural stepped mineral plinth
-      // Shift vertical anchor gently so the pavilion stays framed cleanly across 20%..80% HL
-      const spineX = cx - 18;
-      const plinthBaseY = lerp(474, 412, (state.horizonPct - 20) / 60);
-      const plinthTopY = plinthBaseY - 46;
+      // 2. Soft Ground Contact Shadow beneath Plinth (y = 0)
+      const shPts = [
+        P({ x: -2.05, y: 0, z: -1.65 }),
+        P({ x: 2.35, y: 0, z: -1.35 }),
+        P({ x: 2.45, y: 0, z: 1.95 }),
+        P({ x: -1.75, y: 0, z: 1.95 })
+      ];
+      drawPoly(ctx, shPts, "rgba(2, 6, 14, 0.56)", null);
 
-      const P_fb = { x: spineX, y: plinthBaseY };
-      const P_ft = { x: spineX, y: plinthTopY };
-
-      const wFracL = lerp(0.32, 0.21, spreadNorm);
-      const wFracR = lerp(0.38, 0.25, spreadNorm);
-
-      const P_lb = pointOnRay(P_fb, vpL, wFracL);
-      const P_rb = pointOnRay(P_fb, vpR, wFracR);
-      const P_lt = verticalRayIntersect(P_lb.x, P_ft, vpL);
-      const P_rt = verticalRayIntersect(P_rb.x, P_ft, vpR);
-      const P_bt = lineIntersect(P_lt, vpR, P_rt, vpL);
-      const P_bb = lineIntersect(P_lb, vpR, P_rb, vpL);
-
-      // 3. Construct Modernist Cube Pavilion resting concentrically on top of the plinth
-      const C_fb = bilinearQuad(P_bt, P_rt, P_fb, P_lt, 0.80, 0.80);
-      const C_lb = bilinearQuad(P_bt, P_rt, P_fb, P_lt, 0.80, 0.18);
-      const C_rb = bilinearQuad(P_bt, P_rt, P_fb, P_lt, 0.18, 0.80);
-      const C_bb = lineIntersect(C_lb, vpR, C_rb, vpL);
-
-      const cubeHeight = 162;
-      const C_ft = { x: C_fb.x, y: C_fb.y - cubeHeight };
-      const C_lt = verticalRayIntersect(C_lb.x, C_ft, vpL);
-      const C_rt = verticalRayIntersect(C_rb.x, C_ft, vpR);
-      const C_bt = lineIntersect(C_lt, vpR, C_rt, vpL);
-
-      // Subtle architectural roof overhang lip
-      const lipHeight = 18;
-      const C_fLip = { x: C_ft.x, y: C_ft.y + lipHeight };
-      const C_lLip = verticalRayIntersect(C_lb.x, C_fLip, vpL);
-      const C_rLip = verticalRayIntersect(C_rb.x, C_fLip, vpR);
-
-      // Optional Construction Rays behind geometry
+      // 3. Optional Mathematical Construction Rays to exact Vanishing Points
       if (state.showRays) {
         ctx.save();
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.30)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
-        const leftRaySources = [P_fb, P_ft, C_fb, C_ft, C_rb, C_rt];
-        const rightRaySources = [P_fb, P_ft, C_fb, C_ft, C_lb, C_lt];
-        leftRaySources.forEach((pt) => {
-          ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y);
-          ctx.lineTo(vpL.x, vpL.y);
-          ctx.stroke();
-        });
-        rightRaySources.forEach((pt) => {
-          ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y);
-          ctx.lineTo(vpR.x, vpR.y);
-          ctx.stroke();
+        const keyCorners = [
+          { x: -2.0, y: 0.0, z: -1.6 },
+          { x: -2.0, y: 0.44, z: -1.6 },
+          { x: 2.0, y: 0.44, z: -1.6 },
+          { x: -1.35, y: 0.44, z: -1.1 },
+          { x: -1.35, y: 2.28, z: -1.1 },
+          { x: 1.35, y: 2.28, z: -1.1 },
+          { x: -1.48, y: 2.48, z: -1.22 },
+          { x: 1.48, y: 2.48, z: -1.22 }
+        ].map(P);
+        cam.vps.forEach((vp) => {
+          keyCorners.forEach((pt) => {
+            ctx.beginPath();
+            ctx.moveTo(pt.x, pt.y);
+            ctx.lineTo(vp.x, vp.y);
+            ctx.stroke();
+          });
         });
         ctx.restore();
       }
 
-      // 4. Cast Ground Shadow of Plinth (soft architectural grounding)
-      const shOffset = { x: 42, y: 12 };
-      drawPoly(
-        ctx,
-        [
-          P_fb,
-          P_rb,
-          P_bb,
-          { x: P_bb.x + shOffset.x, y: P_bb.y + shOffset.y },
-          { x: P_rb.x + shOffset.x, y: P_rb.y + shOffset.y },
-          { x: P_fb.x + shOffset.x * 0.55, y: P_fb.y + shOffset.y * 0.55 }
-        ],
-        "rgba(3, 6, 12, 0.58)",
-        null
+      // 4. True 3D Solid Volumes (Plinth -> Pavilion Core -> Cantilevered Cornice Roof)
+      const plinthFaces = buildBoxFaces(
+        -2.0, 0.0, -1.6,
+        2.0, 0.44, 1.6,
+        {
+          top: "#dce8f8",
+          bottom: "#23344f",
+          front: "#adc4e2",
+          back: "#4a648a",
+          left: "#637fa8",
+          right: "#4f6a91",
+          stroke: "rgba(243, 247, 253, 0.42)"
+        },
+        1
       );
 
-      // 5. Render Plinth Faces
-      const seePlinthTop = hy < P_ft.y - 2;
-      if (seePlinthTop) {
-        drawPoly(ctx, [P_ft, P_lt, P_bt, P_rt], "#dbe7f6", "rgba(15, 34, 66, 0.45)", 1.2);
-        // Subtle cast shadow of cube pavilion onto plinth top surface
+      const pavilionFaces = buildBoxFaces(
+        -1.35, 0.44, -1.1,
+        1.35, 2.28, 1.1,
+        {
+          top: "#e6f0fc",
+          bottom: "#1d2d45",
+          front: "#c8daf2",
+          back: "#4c678f",
+          left: "#6784ad",
+          right: "#526f99",
+          stroke: "rgba(255, 255, 255, 0.56)"
+        },
+        2
+      );
+
+      const roofFaces = buildBoxFaces(
+        -1.48, 2.28, -1.22,
+        1.48, 2.48, 1.22,
+        {
+          top: "#f0f6ff",
+          bottom: "#2a4166",
+          front: "#e0ecfc",
+          back: "#6884ad",
+          left: "#88a3ca",
+          right: "#7592bd",
+          stroke: "rgba(56, 189, 248, 0.42)"
+        },
+        3
+      );
+
+      // Helper to cull & render a volume cleanly in back-to-front depth order
+      function renderVolume(faces) {
+        const visible = [];
+        for (const f of faces) {
+          const cx3 = (f.pts[0].x + f.pts[1].x + f.pts[2].x + f.pts[3].x) * 0.25;
+          const cy3 = (f.pts[0].y + f.pts[1].y + f.pts[2].y + f.pts[3].y) * 0.25;
+          const cz3 = (f.pts[0].z + f.pts[1].z + f.pts[2].z + f.pts[3].z) * 0.25;
+          const vx = cam.camPos.x - cx3;
+          const vy = cam.camPos.y - cy3;
+          const vz = cam.camPos.z - cz3;
+          // In 1-point shift-lens mode use screen-space signed winding; in 2-point use exact 3D dot product
+          const projPts = f.pts.map(P);
+          let isFrontFacing;
+          if (state.mode === "2pt") {
+            isFrontFacing = f.n.x * vx + f.n.y * vy + f.n.z * vz > 0.001;
+          } else {
+            const ax = projPts[1].x - projPts[0].x;
+            const ay = projPts[1].y - projPts[0].y;
+            const bx = projPts[2].x - projPts[1].x;
+            const by = projPts[2].y - projPts[1].y;
+            const crossZ = ax * by - ay * bx;
+            isFrontFacing = crossZ < -0.5;
+          }
+          if (!isFrontFacing) continue;
+          const avgZ = (projPts[0].z + projPts[1].z + projPts[2].z + projPts[3].z) * 0.25;
+          visible.push({ ...f, projPts, avgZ });
+        }
+        visible.sort((a, b) => b.avgZ - a.avgZ);
+        for (const f of visible) {
+          drawPoly(ctx, f.projPts, f.fill, f.stroke, 1.25);
+        }
+        return visible;
+      }
+
+      // Render architectural stack in strict elevation order (if camera is below roof, roof sits cleanly on top)
+      renderVolume(plinthFaces);
+
+      // Subtle architectural contact shadow cast by pavilion onto plinth top (y = 0.44)
+      if (cam.camPos.y > 0.48) {
         drawPoly(
           ctx,
           [
-            C_fb,
-            C_rb,
-            pointOnRay(C_rb, P_rt, 0.52),
-            pointOnRay(C_fb, P_rt, 0.25)
+            P({ x: -1.35, y: 0.44, z: -1.1 }),
+            P({ x: 1.62, y: 0.44, z: -0.92 }),
+            P({ x: 1.62, y: 0.44, z: 1.32 }),
+            P({ x: -1.15, y: 0.44, z: 1.32 })
           ],
-          "rgba(10, 22, 46, 0.24)",
+          "rgba(10, 22, 46, 0.22)",
           null
         );
       }
-      drawPoly(ctx, [P_ft, P_lt, P_lb, P_fb], "#9eb4d4", "rgba(243, 247, 253, 0.45)", 1.25);
-      drawPoly(ctx, [P_ft, P_rt, P_rb, P_fb], "#455d82", "rgba(243, 247, 253, 0.35)", 1.25);
 
-      // 6. Render Modernist Cube Pavilion
-      const seeCubeTop = hy < C_ft.y - 2;
-      if (seeCubeTop) {
-        drawPoly(ctx, [C_ft, C_lt, C_bt, C_rt], "#eef5ff", "rgba(29, 99, 255, 0.45)", 1.3);
+      const visPav = renderVolume(pavilionFaces);
+
+      // 5. Exact Coplanar 3D Architectural Details (NEVER float or invert!)
+      const frontVisible = visPav.some((f) => f.name === "front");
+      const leftVisible = visPav.some((f) => f.name === "left");
+
+      // Recessed Gallery Portal on Front Face (z = -1.1) with true 3D interior recess (z = -1.1 -> -0.62)
+      if (frontVisible) {
+        const px0 = -0.44, px1 = 0.44, py0 = 0.44, py1 = 1.62, pz0 = -1.1, pz1 = -0.62;
+        const F_bl = P({ x: px0, y: py0, z: pz0 });
+        const F_br = P({ x: px1, y: py0, z: pz0 });
+        const F_tr = P({ x: px1, y: py1, z: pz0 });
+        const F_tl = P({ x: px0, y: py1, z: pz0 });
+        const I_bl = P({ x: px0, y: py0, z: pz1 });
+        const I_br = P({ x: px1, y: py0, z: pz1 });
+        const I_tr = P({ x: px1, y: py1, z: pz1 });
+        const I_tl = P({ x: px0, y: py1, z: pz1 });
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(F_tl.x, F_tl.y);
+        ctx.lineTo(F_tr.x, F_tr.y);
+        ctx.lineTo(F_br.x, F_br.y);
+        ctx.lineTo(F_bl.x, F_bl.y);
+        ctx.closePath();
+        ctx.clip();
+
+        drawPoly(ctx, [F_tl, F_tr, F_br, F_bl], "#0c1729", null);
+        drawPoly(ctx, [F_bl, F_br, I_br, I_bl], "#324c75", "rgba(56, 189, 248, 0.22)", 0.8);
+        drawPoly(ctx, [F_tl, F_tr, I_tr, I_tl], "#162844", "rgba(56, 189, 248, 0.2)", 0.8);
+        drawPoly(ctx, [F_tl, I_tl, I_bl, F_bl], "#263f66", "rgba(56, 189, 248, 0.22)", 0.8);
+        drawPoly(ctx, [F_tr, I_tr, I_br, F_br], "#1b3052", "rgba(56, 189, 248, 0.22)", 0.8);
+        drawPoly(ctx, [I_tl, I_tr, I_br, I_bl], "#08101e", "rgba(56, 189, 248, 0.32)", 0.9);
+        ctx.restore();
+
+        drawPoly(ctx, [F_tl, F_tr, F_br, F_bl], null, "rgba(255, 255, 255, 0.65)", 1.3);
+
+        // Coplanar Upper Clerestory Glass Ribbon on Front Face
+        const winFront = [
+          P({ x: -1.06, y: 1.82, z: -1.1 }),
+          P({ x: 1.06, y: 1.82, z: -1.1 }),
+          P({ x: 1.06, y: 2.08, z: -1.1 }),
+          P({ x: -1.06, y: 2.08, z: -1.1 })
+        ];
+        drawPoly(ctx, winFront, "#1b355e", "rgba(255, 255, 255, 0.52)", 1.1);
       }
 
-      // Lit left facade
-      drawPoly(ctx, [C_ft, C_lt, C_lb, C_fb], "#c9daf0", "rgba(255, 255, 255, 0.65)", 1.4);
-      // Shaded right facade
-      drawPoly(ctx, [C_ft, C_rt, C_rb, C_fb], "#5a749c", "rgba(255, 255, 255, 0.42)", 1.4);
+      // Coplanar Ribbon Window on Left Face (x = -1.35)
+      if (leftVisible) {
+        const winLeft = [
+          P({ x: -1.35, y: 1.38, z: -0.78 }),
+          P({ x: -1.35, y: 1.38, z: 0.78 }),
+          P({ x: -1.35, y: 1.92, z: 0.78 }),
+          P({ x: -1.35, y: 1.92, z: -0.78 })
+        ];
+        drawPoly(ctx, winLeft, "#14294a", "rgba(243, 247, 253, 0.48)", 1.15);
+      }
 
-      // Cornice band accent
-      drawPoly(ctx, [C_ft, C_lt, C_lLip, C_fLip], "#e4effc", "rgba(15, 34, 66, 0.28)", 1);
-      drawPoly(ctx, [C_ft, C_rt, C_rLip, C_fLip], "#7690b8", "rgba(15, 34, 66, 0.28)", 1);
+      renderVolume(roofFaces);
 
-      // Recessed Architectural Portal on Right Facade (exact perspective subdivision!)
-      const d1 = bilinearQuad(C_ft, C_rt, C_rb, C_fb, 0.30, 0.34);
-      const d2 = bilinearQuad(C_ft, C_rt, C_rb, C_fb, 0.72, 0.34);
-      const d3 = bilinearQuad(C_ft, C_rt, C_rb, C_fb, 0.72, 1.0);
-      const d4 = bilinearQuad(C_ft, C_rt, C_rb, C_fb, 0.30, 1.0);
-      drawPoly(ctx, [d1, d2, d3, d4], "#142238", "rgba(243, 247, 253, 0.45)", 1.2);
-
-      // Interior recessed ceiling/wall depth slice pointing to VP-L
-      const dInnerTop = pointOnRay(d2, vpL, 0.14);
-      const dInnerBot = verticalRayIntersect(dInnerTop.x, d3, vpL);
-      drawPoly(ctx, [d2, dInnerTop, dInnerBot, d3], "#243a5e", "rgba(56, 189, 248, 0.25)", 1);
-
-      // Clerestory Window Band on Lit Left Facade
-      const w1 = bilinearQuad(C_ft, C_lt, C_lb, C_fb, 0.16, 0.26);
-      const w2 = bilinearQuad(C_ft, C_lt, C_lb, C_fb, 0.84, 0.26);
-      const w3 = bilinearQuad(C_ft, C_lt, C_lb, C_fb, 0.84, 0.46);
-      const w4 = bilinearQuad(C_ft, C_lt, C_lb, C_fb, 0.16, 0.46);
-      drawPoly(ctx, [w1, w2, w3, w4], "#1e3a66", "rgba(255, 255, 255, 0.55)", 1.2);
-
-      // Highlight Plumb Vertical Spine Rule
-      if (state.showRays) {
+      // Highlight Nearest Plumb Vertical Corner Spine when Rays active
+      if (state.showRays && state.mode === "2pt") {
+        const spineBot = P({ x: -1.35, y: 0.44, z: -1.1 });
+        const spineTop = P({ x: -1.35, y: 2.28, z: -1.1 });
         ctx.save();
         ctx.strokeStyle = "#38bdf8";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(C_ft.x, C_ft.y);
-        ctx.lineTo(C_fb.x, C_fb.y);
+        ctx.moveTo(spineBot.x, spineBot.y);
+        ctx.lineTo(spineTop.x, spineTop.y);
         ctx.stroke();
         ctx.restore();
       }
 
-      drawHorizonAndMarkers(hy, [vpL, vpR]);
-    }
-
-    function draw1PointScene(hy) {
-      const vpX = LOGICAL_W * (0.16 + ((state.spreadPct - 20) / 76) * 0.68);
-      const vp = { x: vpX, y: hy, label: "VP" };
-
-      // 1. One-point converging floor grid
-      ctx.save();
-      ctx.strokeStyle = "rgba(130, 178, 255, 0.15)";
-      ctx.lineWidth = 1;
-      for (let i = -5; i <= 15; i++) {
-        const gx = i * 90;
-        ctx.beginPath();
-        ctx.moveTo(gx, LOGICAL_H);
-        ctx.lineTo(vp.x, vp.y);
-        ctx.stroke();
-      }
-      // Harmonic receding horizontal transversals
-      const floorStart = Math.max(hy + 22, 260);
-      for (let j = 1; j <= 7; j++) {
-        const depthT = Math.pow(j / 7, 1.85);
-        const yLine = lerp(hy + 6, LOGICAL_H, depthT);
-        if (yLine > hy + 8) {
-          ctx.beginPath();
-          ctx.moveTo(0, yLine);
-          ctx.lineTo(LOGICAL_W, yLine);
-          ctx.stroke();
-        }
-      }
-      void floorStart;
-      ctx.restore();
-
-      // 2. Plinth Frontal Face (parallel to picture plane!)
-      const pW = 360;
-      const pH = 44;
-      const pX = LOGICAL_W * 0.5 - pW * 0.5;
-      const pBotY = lerp(470, 412, (state.horizonPct - 20) / 60);
-      const pTopY = pBotY - pH;
-
-      const P_fl = { x: pX, y: pTopY };
-      const P_fr = { x: pX + pW, y: pTopY };
-      const P_fbr = { x: pX + pW, y: pBotY };
-      const P_fbl = { x: pX, y: pBotY };
-
-      const depthP = 0.30;
-      const P_bl = pointOnRay(P_fl, vp, depthP);
-      const P_br = pointOnRay(P_fr, vp, depthP);
-      const P_bbr = pointOnRay(P_fbr, vp, depthP);
-      const P_bbl = pointOnRay(P_fbl, vp, depthP);
-
-      // 3. Modernist Pavilion Cube resting on plinth
-      const cW = 240;
-      const cH = 172;
-      const cX = LOGICAL_W * 0.5 - cW * 0.5;
-      const cBotY = lerp(P_fl.y, P_bl.y, 0.16);
-      const cTopY = cBotY - cH;
-
-      const C_fl = { x: cX, y: cTopY };
-      const C_fr = { x: cX + cW, y: cTopY };
-      const C_fbr = { x: cX + cW, y: cBotY };
-      const C_fbl = { x: cX, y: cBotY };
-
-      const depthC = 0.28;
-      const C_bl = pointOnRay(C_fl, vp, depthC);
-      const C_br = pointOnRay(C_fr, vp, depthC);
-      const C_bbr = pointOnRay(C_fbr, vp, depthC);
-      const C_bbl = pointOnRay(C_fbl, vp, depthC);
-
-      // Optional Construction Rays
-      if (state.showRays) {
-        ctx.save();
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.32)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
-        [P_fl, P_fr, P_fbl, P_fbr, C_fl, C_fr, C_fbl, C_fbr].forEach((pt) => {
-          ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y);
-          ctx.lineTo(vp.x, vp.y);
-          ctx.stroke();
-        });
-        ctx.restore();
-      }
-
-      // Draw plinth visible side/top planes depending on VP position
-      if (vp.x < P_fl.x) {
-        drawPoly(ctx, [P_fl, P_bl, P_bbl, P_fbl], "#58739c", "rgba(243, 247, 253, 0.35)", 1.2);
-      } else if (vp.x > P_fr.x) {
-        drawPoly(ctx, [P_fr, P_br, P_bbr, P_fbr], "#465f85", "rgba(243, 247, 253, 0.35)", 1.2);
-      }
-      if (vp.y < P_fl.y) {
-        drawPoly(ctx, [P_fl, P_fr, P_br, P_bl], "#dce8f8", "rgba(15, 34, 66, 0.4)", 1.2);
-      }
-      drawPoly(ctx, [P_fl, P_fr, P_fbr, P_fbl], "#9ab2d4", "rgba(243, 247, 253, 0.55)", 1.3);
-
-      // Draw pavilion visible side/top/bottom planes
-      if (vp.x < C_fl.x) {
-        drawPoly(ctx, [C_fl, C_bl, C_bbl, C_fbl], "#6884ad", "rgba(243, 247, 253, 0.4)", 1.3);
-      } else if (vp.x > C_fr.x) {
-        drawPoly(ctx, [C_fr, C_br, C_bbr, C_fbr], "#526c94", "rgba(243, 247, 253, 0.4)", 1.3);
-      }
-      if (vp.y < C_fl.y) {
-        drawPoly(ctx, [C_fl, C_fr, C_br, C_bl], "#edf4ff", "rgba(29, 99, 255, 0.42)", 1.3);
-      }
-
-      // Front parallel face of modernist pavilion
-      drawPoly(ctx, [C_fl, C_fr, C_fbr, C_fbl], "#c7d9f2", "rgba(255, 255, 255, 0.7)", 1.5);
-      // Top cornice stripe
-      drawPoly(ctx, [C_fl, C_fr, { x: C_fr.x, y: C_fr.y + 18 }, { x: C_fl.x, y: C_fl.y + 18 }], "#e4effc", "rgba(15, 34, 66, 0.25)", 1);
-
-      // Frontal Architectural Portal with true 1-point interior tunnel receding to VP!
-      const apW = 86;
-      const apH = 112;
-      const apL = LOGICAL_W * 0.5 - apW * 0.5;
-      const apT = C_fbl.y - apH;
-      const A_tl = { x: apL, y: apT };
-      const A_tr = { x: apL + apW, y: apT };
-      const A_br = { x: apL + apW, y: C_fbl.y };
-      const A_bl = { x: apL, y: C_fbl.y };
-
-      const I_tl = pointOnRay(A_tl, vp, 0.24);
-      const I_tr = pointOnRay(A_tr, vp, 0.24);
-      const I_br = pointOnRay(A_br, vp, 0.24);
-      const I_bl = pointOnRay(A_bl, vp, 0.24);
-
-      drawPoly(ctx, [A_tl, A_tr, A_br, A_bl], "#0e1a2e", "rgba(255, 255, 255, 0.55)", 1.25);
-      // Interior floor, ceiling, walls
-      drawPoly(ctx, [A_bl, A_br, I_br, I_bl], "#2d4870", "rgba(56, 189, 248, 0.28)", 1);
-      drawPoly(ctx, [A_tl, A_tr, I_tr, I_tl], "#192d4d", "rgba(56, 189, 248, 0.22)", 1);
-      drawPoly(ctx, [A_tl, I_tl, I_bl, A_bl], "#22395e", "rgba(56, 189, 248, 0.22)", 1);
-      drawPoly(ctx, [A_tr, I_tr, I_br, A_br], "#1a2f50", "rgba(56, 189, 248, 0.22)", 1);
-      drawPoly(ctx, [I_tl, I_tr, I_br, I_bl], "#0a1324", "rgba(56, 189, 248, 0.35)", 1);
-
-      drawHorizonAndMarkers(hy, [vp]);
+      drawHorizonAndMarkers(hy, cam.vps);
     }
 
     function updateLesson() {
       const hl = state.horizonPct;
-      let viewLabel = "Human Eye-Level";
-      let viewMath = "The horizon bisects the structure near standing eye height, giving balanced architectural authority where neither roof nor soffit dominates.";
+      let viewLabel = "Eye-Level";
+      let viewMath = "Horizon sits near standing eye height for balanced architectural proportion.";
       if (hl < 38) {
-        viewLabel = "Worm's-Eye Monumental";
-        viewMath = "The horizon sits near the plinth base so receding roof lines angle sharply downward. Looking upward makes architectural volumes feel towering and heroic.";
+        viewLabel = "Bird's-Eye";
+        viewMath = "High camera exposes plinth and roof terraces for immediate floorplan clarity.";
       } else if (hl > 58) {
-        viewLabel = "Bird's-Eye Overview";
-        viewMath = "The horizon rises above the roof slab, exposing both the plinth deck and roof terrace so viewers grasp spatial floorplan layout immediately.";
+        viewLabel = "Worm's-Eye";
+        viewMath = "Low horizon angles roof lines downward, giving volumes heroic vertical scale.";
       }
 
       if (state.mode === "2pt") {
-        const eqMm = Math.round(lerp(22, 85, (state.spreadPct - 20) / 76));
-        const lensType = eqMm < 36 ? "Wide-Angle Drama" : eqMm > 64 ? "Telephoto Calm" : "Natural 50mm";
-        if (metricMode) metricMode.textContent = "2-Point Perspective";
+        const eqMm = Math.round(lerp(28, 85, (state.spreadPct - 20) / 76));
+        const lensType = eqMm < 40 ? "Wide" : eqMm > 65 ? "Telephoto" : "50mm";
+        if (metricMode) metricMode.textContent = "2-Point";
         if (metricHl) metricHl.textContent = `${hl}% (${viewLabel})`;
-        if (metricLens) metricLens.textContent = `~${eqMm}mm ${lensType}`;
+        if (metricLens) metricLens.textContent = `${eqMm}mm ${lensType}`;
         if (lessonText) {
-          lessonText.innerHTML = `<strong>Live Geometric Rule (2-Point):</strong> Every vertical pillar stays strictly plumb at 90 degrees while left-facing planes converge to VP-L and right-facing planes converge to VP-R on the Horizon Line (HL = ${hl}%). ${viewMath} At ${state.spreadPct}% VP spread (~${eqMm}mm), ${eqMm < 36 ? "tight vanishing points create dramatic wide-angle corner foreshortening." : "wider vanishing points eliminate corner distortion for serene architectural drafting."}`;
+          lessonText.innerHTML = `<strong>2-Point Math:</strong> All verticals stay 90 deg plumb while X-edges converge to VP-R and Z-edges converge to VP-L on HL = ${hl}%. ${viewMath}`;
         }
       } else {
-        const vpPos = state.spreadPct < 42 ? "Left Offset" : state.spreadPct > 68 ? "Right Offset" : "Central Axis";
-        if (metricMode) metricMode.textContent = "1-Point Perspective";
+        const vpPos = state.spreadPct < 42 ? "Left" : state.spreadPct > 68 ? "Right" : "Center";
+        if (metricMode) metricMode.textContent = "1-Point";
         if (metricHl) metricHl.textContent = `${hl}% (${viewLabel})`;
-        if (metricLens) metricLens.textContent = `Single VP (${vpPos})`;
+        if (metricLens) metricLens.textContent = `VP ${vpPos}`;
         if (lessonText) {
-          lessonText.innerHTML = `<strong>Live Geometric Rule (1-Point):</strong> Front-facing walls remain completely parallel to the picture plane (true horizontal and vertical edges), while every depth line including the interior gallery doorway rushes toward one Vanishing Point (${vpPos}, HL = ${hl}%). ${viewMath}`;
+          lessonText.innerHTML = `<strong>1-Point Math:</strong> Frontal planes stay parallel to the screen while every depth line converges to one VP (${vpPos}, HL = ${hl}%). ${viewMath}`;
         }
       }
     }
@@ -587,8 +626,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const hy = LOGICAL_H * (state.horizonPct / 100);
       drawBlueprintBackdrop(hy);
-      if (state.mode === "2pt") draw2PointScene(hy);
-      else draw1PointScene(hy);
+      drawArchitecturalScene(hy);
       ctx.restore();
       updateLesson();
     }
