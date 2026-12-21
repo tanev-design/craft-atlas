@@ -69,10 +69,10 @@
       const ctx = canvas.getContext("2d");
       if (ctx) {
         ctx.font = `700 ${fontSize}px "Golos Text", sans-serif`;
-        const mCap = ctx.measureText("Б");
+        const mCap = ctx.measureText("T");
         const mAsc = ctx.measureText("h");
-        const mX = ctx.measureText("з");
-        const mDesc = ctx.measureText("рp");
+        const mX = ctx.measureText("x");
+        const mDesc = ctx.measureText("ypg");
 
         if (mCap.actualBoundingBoxAscent > 20) capAscent = mCap.actualBoundingBoxAscent;
         if (mAsc.actualBoundingBoxAscent > 20) ascAscent = mAsc.actualBoundingBoxAscent;
