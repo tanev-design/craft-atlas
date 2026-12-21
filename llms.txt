@@ -1,16 +1,20 @@
-# Craft Atlas
-> Free, open-source 14-language full-stack visual hub: 550 craft & senior engineering terms with ELI5 analogies and experience levels, a 10-step animated Zero-to-God-Mode tutorial, 9 interactive visual laboratories, Interactive Production Launch Gate, 30 live-customizable step-by-step production prompts, 34 official docs references, 7-phase curriculum, and the open-source `craft-godmode` auto-routing Agent Skill.
+# Plinta
+> Universal local-first browser OS, 44 zero-upload tools with cross-tool piping, 13-era Design & Art History Museum, interactive fine-art sketching & chiaroscuro studios, 650-term craft/art/architecture/dev encyclopedia with ELI5 analogies, 10-step animated Zero-to-God-Mode tutorial, 9 visual labs, 30 live-customizable AI prompts, offline PWA, and the open-source `plinta` progressive-disclosure Agent Skill.
 
-## Core Pages
-- [Home: Atmospheric Showcase, Interactive Craft Stories, 9 Visual Labs, Launch Gate, 550-Term Encyclopedia & 34 Official Docs](/index.html)
-- [Zero-to-God-Mode Guide: 10 Animated Visual Tutorials & Live craft-godmode Auto-Routing Skill Simulator](/godmode.html)
+## Core Pages & Skill Entry Points
+- [Home: Atmospheric Showcase, 9 Visual Labs, Launch Gate & 650-Term Encyclopedia](/index.html)
+- [Plinta Local OS: 44 Zero-Upload Browser Tools + Universal Drop Router + Cross-Tool Piping](/tools.html)
+- [Design & Art History Museum: 13 Movements, Perspective & Chiaroscuro Studios, Vitruvius & Dieter Rams](/history.html)
+- [Zero-to-God-Mode Guide: 10 Animated Tutorials & Live 12-Playbook Plinta Auto-Router](/godmode.html)
 - [Prompt Studio: 30 Live-Customizable Step-by-Step Production Prompts](/prompts.html)
 - [7-Phase Zero-to-Production Self-Study Roadmap](/roadmap.html)
-- [Open-Source Auto-Routing Skill: craft-godmode SKILL.md](/skills/craft-godmode/SKILL.md)
+- [Viral Auto-Routing Agent Skill: Plinta SKILL.md](/SKILL.md)
 
-## Disciplines Covered (550 Terms)
-- Backend, APIs, Databases & Distributed Systems (HTTP/HTTPS, DNS, TLS, REST, GraphQL, Postgres Indexes, ACID, N+1, Redis, WebSockets, Queues, Rate Limiting, Circuit Breaker, Microservices vs. Modular Monolith)
-- Security, Git, DevOps & Testing (Git Branch/Rebase/Bisect/Reflog, AuthN vs AuthZ, OAuth 2.0/OIDC, JWT, OWASP Top 10, SQLi, XSS, CSRF, IDOR, CSP, Docker, CI/CD, Playwright E2E, OpenTelemetry, SLO/Error Budgets)
-- AI Engineering, Agentic Systems & Senior Craft (Tokens, Context Rot, Progressive Disclosure, RAG, Embeddings, MCP, Tool Calling, Evals, Prompt Injection, Binary-Search Debugging, ADRs, Tech Debt, YAGNI)
-- Next.js 15/16 App Router, Free GSAP Suite, Lenis, Motion, Three.js/R3F/WebGL, Tailwind CSS v4, Astro Islands, Radix UI / shadcn/ui
-- Graphic Craft, Big-Tech Design Systems, UI/UX Psychology, WCAG 2.2 AA, Core Web Vitals, SEO, AIO & GEO
+## Disciplines Covered (650 Terms Across 13 Categories)
+- Fine Art, Sketching, Perspective, Chiaroscuro, Composition & Color History
+- Architecture, Industrial Design, Vitruvian Foundations, Dieter Rams & 13 Historical Styles (Antiquity -> Bauhaus -> Swiss -> Brutalism -> Wabi-Sabi -> Spatial UI)
+- Backend, APIs, Databases, Caching & Distributed Systems
+- Security, Git, DevOps, Testing, CI/CD & Observability
+- AI Engineering, Agentic Systems, Progressive Disclosure & Senior Craft
+- Next.js 15/16 App Router, GSAP, Lenis, Three.js/R3F, Tailwind CSS v4, Astro, shadcn/Radix
+- Graphic Craft, UI/UX Psychology, WCAG 2.2 AA, Core Web Vitals, SEO, AIO & GEO

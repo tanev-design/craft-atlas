@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CRAFT ATLAS — CORE ENGINE (ZERO-FOUC THEME, 14 LANGUAGES, 550 TERMS,
+   PLINTA — CORE ENGINE (ZERO-FOUC THEME, 14 LANGUAGES, 650 TERMS,
    30 LIVE-CUSTOMIZABLE PRODUCTION PROMPTS, HERO SHOWCASE & LAUNCH GATE)
    ========================================================================== */
 
@@ -23,7 +23,8 @@
     const g = Array.isArray(window.CRAFT_BACKEND_TERMS) ? window.CRAFT_BACKEND_TERMS : [];
     const h = Array.isArray(window.CRAFT_DEVOPS_TERMS) ? window.CRAFT_DEVOPS_TERMS : [];
     const i = Array.isArray(window.CRAFT_AIENG_TERMS) ? window.CRAFT_AIENG_TERMS : [];
-    return a.concat(b, c, d, e, f, g, h, i);
+    const j = Array.isArray(window.CRAFT_ART_ARCH_TERMS) ? window.CRAFT_ART_ARCH_TERMS : [];
+    return a.concat(b, c, d, e, f, g, h, i, j);
   }
 
   function escapeHtml(str) {
@@ -595,6 +596,8 @@
       }
 
       const catKeyMap = {
+        artsketch: "catArtSketch",
+        architecture: "catArch",
         frameworks: "catFrameworks",
         backend: "catBackend",
         devops: "catDevops",

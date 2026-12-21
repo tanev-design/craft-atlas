@@ -390,27 +390,31 @@
     if (!input || !mods.length) return;
 
     const rules = [
-      { id: "m1", keys: /design|website|landing|hero|color|palette|font|typo|dark|light|theme|mobile|390|ui|ux|layout|redesign|portfolio|bakery|studio|accessible|wcag|cro|card|footer/i },
-      { id: "m2", keys: /animat|motion|scroll|gsap|lenis|framer|3d|three|webgl|shader|glb|blender|hover|micro-inter|transition|splittext|flip/i },
-      { id: "m3", keys: /next|react|tailwind|astro|shadcn|radix|ssr|rsc|hydration|app router|component|vue|svelte/i },
-      { id: "m4", keys: /backend|api|database|db|postgres|sql|redis|cache|queue|stripe|payment|checkout|subscription|webhook|email|resend|form|scale|slow query|n\+1/i },
-      { id: "m5", keys: /auth|login|signup|supabase|rls|security|cors|csp|hsts|header|owasp|hack|xss|sql inject|rate limit|secret|env|permission|role/i },
-      { id: "m6", keys: /seo|aio|geo|google|rank|chatgpt|perplexity|schema|json-ld|sitemap|robots|llms|open graph|meta|citation|search/i },
-      { id: "m7", keys: /bug|fix|error|crash|debug|slow|speed|lcp|inp|cls|vitals|flash|fouc|flicker|memory leak|broken|overflow|trace/i },
-      { id: "m8", keys: /test|playwright|ci|cd|github action|deploy|vercel|cloudflare|dns|ssl|domain|launch|ship|production|backup|monitor|rollback/i }
+      { id: "m1", keys: /art|history|bauhaus|swiss|brutalis|wabi|deco|nouveau|memphis|sketch|perspective|chiaroscuro|architect|editorial|style|brand|gallery/i },
+      { id: "m2", keys: /design|website|landing|hero|color|palette|oklch|font|typo|dark|light|theme|mobile|390|ui|ux|layout|redesign|portfolio|wcag|card|footer/i },
+      { id: "m3", keys: /animat|motion|scroll|gsap|lenis|framer|3d|three|webgl|shader|glb|blender|hover|micro-inter|transition|splittext|flip/i },
+      { id: "m4", keys: /next|react|tailwind|astro|shadcn|radix|ssr|rsc|hydration|app router|component|vue|svelte/i },
+      { id: "m5", keys: /backend|api|database|db|postgres|sql|redis|cache|queue|stripe|payment|checkout|subscription|webhook|email|resend|form|scale|slow query|n\+1/i },
+      { id: "m6", keys: /auth|login|signup|supabase|rls|security|cors|csp|hsts|header|owasp|hack|xss|sql inject|rate limit|secret|env|permission|role/i },
+      { id: "m7", keys: /seo|aio|geo|google|rank|chatgpt|perplexity|schema|json-ld|sitemap|robots|llms|open graph|meta|citation|search/i },
+      { id: "m8", keys: /bug|fix|error|crash|debug|slow|speed|lcp|inp|cls|vitals|flash|fouc|flicker|memory leak|broken|overflow|trace/i },
+      { id: "m9", keys: /test|playwright|ci|cd|github action|deploy|vercel|cloudflare|dns|ssl|domain|launch|ship|production|backup|monitor|rollback/i },
+      { id: "m10", keys: /local|offline|pwa|service worker|canvas|crypto|audio|pdf|compress|tool|generator|calculator|converter|client-side|dropzone/i },
+      { id: "m11", keys: /copy|headline|i18n|translat|language|locale|rtl|slop|tone|voice|readme/i },
+      { id: "m12", keys: /audit|polish|bolder|quieter|harden|optimize|teach|critique|review|eli5|newbie|beginner|tutorial/i }
     ];
 
     function routePrompt() {
       const q = (input.value || "").trim();
       let matched = rules.filter((r) => r.keys.test(q)).map((r) => r.id);
-      if (!matched.length && q.length > 0) matched = ["m1", "m7"];
-      if (!q.length) matched = ["m1", "m6"];
+      if (!matched.length && q.length > 0) matched = ["m2", "m8"];
+      if (!q.length) matched = ["m1", "m2", "m7"];
       if (matched.length > 3) matched = matched.slice(0, 3); // Progressive disclosure cap per phase!
 
       mods.forEach((m) => m.classList.toggle("is-loaded", matched.includes(m.dataset.modId)));
 
-      const pctSaved = Math.round(((8 - matched.length) / 8) * 100);
-      if (loadedOut) loadedOut.textContent = `${matched.length} / 8 Playbooks Activated`;
+      const pctSaved = Math.round(((12 - matched.length) / 12) * 100);
+      if (loadedOut) loadedOut.textContent = `${matched.length} / 12 Playbooks Activated`;
       if (savedOut) savedOut.textContent = `~${pctSaved}% Context Tokens Saved`;
     }
 
@@ -424,7 +428,7 @@
 
     if (copyPromptBtn) {
       copyPromptBtn.addEventListener("click", async () => {
-        const promptText = `Use the craft-godmode skill. Auto-detect my workspace stack, load ONLY the matching playbooks from craft-godmode/references/, and execute this cleanly with verification: "${input.value.trim() || "Build a fast, modern production website with zero-FOUC dark/light theme and SEO"}"`;
+        const promptText = `Use the plinta skill. Auto-detect my workspace stack, load ONLY the matching playbooks from skills/plinta/references/, execute cleanly, and run scripts/gate.mjs to verify: "${input.value.trim() || "Build a fast, modern production website inspired by Swiss International grids with zero-FOUC dark/light theme and SEO"}"`;
         try { await navigator.clipboard.writeText(promptText); } catch (_) {}
         const prev = copyPromptBtn.textContent;
         copyPromptBtn.textContent = "Copied Universal Skill Prompt!";

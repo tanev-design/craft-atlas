@@ -1618,7 +1618,7 @@ input[type="range"] {
   border-style: solid;
   border-color: var(--ember);
   border-radius: 8px;
-  transition: all 140ms var(--ease-out);
+  transition: padding 140ms var(--ease-out), border-width 140ms var(--ease-out);
 }
 
 .box-content-inner {

@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+      } catch(e) {}
+    })();
+  </script>
+  <title>The History of Design, Art &amp; Architecture | Plinta Museum &amp; Sketching Studio</title>
+  <meta name="description" content="Trace 13 iconic design, art, and architecture movements, experiment with live perspective, chiaroscuro light physics, and framing grids, and study Vitruvius and Dieter Rams.">
+  <meta property="og:title" content="The History of Design, Art &amp; Architecture | Plinta">
+  <meta property="og:description" content="Interactive fine art sketching studios (perspective, chiaroscuro, framing grids), 13 chronological visual movements with copyable HEX DNA and AI prompts, Vitruvian Triad, and Dieter Rams.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/plinta/hero-plinth.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/plinta-os.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://github.com/tanev-design/plinta/#history",
+        "name": "Plinta Design & Art History Museum and Interactive Fine Art Studio",
+        "description": "Interactive perspective, chiaroscuro light physics, and architectural composition framing studios paired with 13 chronological design movements, the Vitruvian Triad, and Dieter Rams' 10 principles.",
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Scoped Museum & Interactive Fine Art Studio Layout Polish */
+    .history-hero-stage {
+      width: 100%;
+      max-width: 1040px;
+      margin-top: 30px;
+      padding: 7px;
+      border-radius: var(--radius-2xl);
+      background: rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.30), 0 32px 72px -34px rgba(6, 11, 20, 0.62);
+    }
+
+    html[data-theme="dark"] .history-hero-stage {
+      background: rgba(15, 22, 35, 0.68);
+      box-shadow: 0 0 0 1px rgba(196, 220, 255, 0.16), 0 34px 76px -30px rgba(0, 0, 0, 0.85);
+    }
+
+    .history-hero-stage .history-hero-art {
+      margin-top: 0;
+      border-radius: 21px;
+      max-height: 430px;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      box-shadow: none;
+    }
+
+    .studio-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .studio-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--ring);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out),
+        transform var(--dur-press) var(--ease-out);
+    }
+
+    .studio-jump-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .studio-jump-link:active {
+      transform: scale(0.97);
+    }
+
+    .studio-jump-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .studios-stack {
+      display: grid;
+      gap: 28px;
+    }
+
+    .studio-card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: clamp(20px, 3vw, 32px);
+      display: grid;
+      gap: 20px;
+      scroll-margin-top: 90px;
+    }
+
+    .studio-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .studio-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .studio-card-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.15;
+    }
+
+    .studio-card-note {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .studio-split {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: clamp(18px, 2.8vw, 28px);
+      align-items: start;
+    }
+
+    .studio-viewport-col {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .art-canvas-frame {
+      box-shadow: var(--ring);
+    }
+
+    .art-canvas-frame canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .studio-lesson-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--ground);
+      box-shadow: var(--ring);
+      display: grid;
+      gap: 10px;
+    }
+
+    .studio-metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .studio-metric-cell {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--ring);
+    }
+
+    .studio-metric-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .studio-metric-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .studio-lesson-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .studio-lesson-text strong {
+      color: var(--accent);
+    }
+
+    .studio-control-hint {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .studio-sub-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .seg-btn {
+      min-height: 40px;
+    }
+
+    /* 9-Step Grayscale Value Strip */
+    .value-strip-wrap {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--ground);
+      box-shadow: var(--ring);
+      display: grid;
+      gap: 10px;
+    }
+
+    .value-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .value-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .value-step-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      min-height: 54px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: transform var(--dur-press) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+
+    .value-step-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .value-step-btn.is-active {
+      box-shadow: 0 0 0 2px var(--ember);
+      transform: translateY(-2px);
+    }
+
+    .value-step-pct {
+      font-size: 9.5px;
+      opacity: 0.85;
+    }
+
+    .light-zone-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .light-zone-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      box-shadow: var(--ring);
+      font-size: 12.5px;
+      transition: background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+    }
+
+    .light-zone-item.is-active {
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--ember);
+    }
+
+    .light-zone-item strong {
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .light-zone-item span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Composition & Architectural Framing Viewport */
+    .comp-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #060b14;
+      border: 1px solid var(--hair);
+      box-shadow: var(--ring);
+    }
+
+    .comp-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .comp-overlay-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      transition: opacity 160ms var(--ease-out);
+    }
+
+    /* Era Timeline Card Refinements */
+    .era-card.is-target-flash {
+      box-shadow: 0 0 0 2px var(--ember), var(--shadow-lift);
+    }
+
+    .era-visual-badge {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100% - 28px);
+    }
+
+    .era-badge-years {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .era-badge-sep {
+      opacity: 0.45;
+    }
+
+    .era-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .era-index-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .era-domain-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .era-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.15;
+    }
+
+    .era-story {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .era-swatch {
+      min-height: 36px;
+      transition: border-color var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-press) var(--ease-out);
+    }
+
+    .era-swatch:hover {
+      border-color: var(--ember);
+      background: var(--accent-soft);
+    }
+
+    .era-swatch:active {
+      transform: scale(0.96);
+    }
+
+    .era-swatch.is-copied {
+      border-color: var(--signal-ok);
+      background: var(--signal-ok-soft);
+      color: var(--signal-ok);
+    }
+
+    .era-rules-block {
+      display: grid;
+      gap: 6px;
+    }
+
+    .era-rules-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 5px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .era-modern-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      font-size: 13px;
+      line-height: 1.54;
+      color: var(--ink);
+    }
+
+    .era-modern-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .era-prompt-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--hair);
+      margin-top: auto;
+    }
+
+    .era-prompt-preview {
+      width: 100%;
+    }
+
+    .era-prompt-preview summary {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+    }
+
+    .era-prompt-preview summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .era-prompt-preview pre {
+      margin: 8px 0 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--obsidian);
+      color: #f3f7fd;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid rgba(196, 220, 255, 0.12);
+    }
+
+    /* Section 3: Vitruvius & Dieter Rams */
+    .foundations-subhead {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .vitruvius-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .vitruvius-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vitruvius-latin {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+    }
+
+    .vitruvius-eng {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .vitruvius-copy {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--muted);
+    }
+
+    .vitruvius-signals {
+      margin: 0;
+      padding-left: 17px;
+      display: grid;
+      gap: 6px;
+      font-size: 12.8px;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .rams-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rams-card {
+      background: var(--surface);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rams-card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .rams-num {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .rams-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .rams-summary {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.54;
+      color: var(--muted);
+    }
+
+    .rams-digital {
+      margin: 0;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--ground);
+      box-shadow: var(--ring);
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink);
+    }
+
+    .rams-digital strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .rams-check {
+      margin: auto 0 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--hair);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .rams-check strong {
+      color: var(--ink);
+    }
+
+    /* Subtle Copy Toast Notification */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 9200;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--ground);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lift);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .studio-split,
+      .vitruvius-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .rams-grid,
+      .studio-metrics-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .value-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .value-step-btn {
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
+
+  <!-- ==================== PLINTA FLOATING CAPSULE NAVIGATION ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 64 64" fill="none">
+            <rect x="8" y="42" width="48" height="10" rx="3" fill="currentColor"/>
+            <rect x="15" y="27" width="34" height="10" rx="2.5" fill="currentColor" opacity="0.88"/>
+            <rect x="22" y="12" width="20" height="10" rx="2" fill="currentColor" opacity="0.72"/>
+          </svg>
+        </span>
+        <span>Plinta</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="tools.html" class="nav-link">Tools (44)</a></li>
+          <li><a href="history.html" class="nav-link" aria-current="page">History &amp; Art</a></li>
+          <li><a href="godmode.html" class="nav-link">God-Mode</a></li>
+          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Prompts</a></li>
+          <li><a href="index.html#encyclopedia" class="nav-link">Glossary (650)</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"></span>
+            <span id="lang-trigger-name">English</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== MUSEUM HERO SECTION ==================== -->
+    <section class="hero-atmosphere hero-compact">
+      <div class="container hero-inner">
+        <h1 class="hero-title" style="max-width:19ch;">The History of Design, Art &amp; Architecture</h1>
+        <p class="hero-lead">Trace how every iconic visual movement was born, explore fine-art sketching and light physics interactively, and translate centuries of craft into modern interfaces.</p>
+
+        <div class="hero-actions">
+          <a href="#fine-art-studio" class="btn btn-hero-light">
+            <span>Open 3 Fine Art Studios</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+          </a>
+          <a href="#history-timeline" class="btn btn-ghost-dark">Explore 13 Movements</a>
+          <a href="#timeless-foundations" class="btn btn-ghost-dark">Vitruvius &amp; Dieter Rams</a>
+        </div>
+
+        <div class="history-hero-stage">
+          <img
+            src="assets/plinta/hero-plinth.jpg"
+            alt="Sculptural honed mineral plinth resting in directional museum daylight with crisp geometric shadows"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+            class="history-hero-art"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: INTERACTIVE FINE ART STUDIO ==================== -->
+    <section id="fine-art-studio" class="section-block" aria-labelledby="studio-section-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="studio-section-title" class="section-title">Interactive Fine Art, Sketching &amp; Composition Studio</h2>
+          <p class="section-sub">Experiment with live linear perspective, sculptural light physics, and architectural framing overlays directly in the browser.</p>
+        </div>
+
+        <div class="studio-jump-bar" aria-label="Jump to interactive art studio">
+          <a href="#studio-perspective" class="studio-jump-link">
+            <span class="studio-jump-num">01</span>
+            <span>Perspective Horizon Simulator</span>
+          </a>
+          <a href="#studio-chiaroscuro" class="studio-jump-link">
+            <span class="studio-jump-num">02</span>
+            <span>Chiaroscuro &amp; Value Physics</span>
+          </a>
+          <a href="#studio-composition" class="studio-jump-link">
+            <span class="studio-jump-num">03</span>
+            <span>Composition &amp; Framing Lab</span>
+          </a>
+        </div>
+
+        <div class="studios-stack">
+          <!-- STUDIO 1: 1-POINT & 2-POINT PERSPECTIVE HORIZON SIMULATOR -->
+          <article id="studio-perspective" class="studio-card">
+            <div class="studio-card-head">
+              <div>
+                <span class="studio-kicker">STUDIO 01 / LINEAR PERSPECTIVE</span>
+                <h3>1-Point &amp; 2-Point Perspective Horizon Simulator</h3>
+              </div>
+              <p class="studio-card-note">Watch an architectural plinth and modernist cube pavilion shift dynamically across eye levels and vanishing-point spreads.</p>
+            </div>
+
+            <div class="studio-split">
+              <div class="studio-viewport-col">
+                <div class="art-canvas-frame">
+                  <canvas
+                    id="perspective-canvas"
+                    width="900"
+                    height="540"
+                    role="img"
+                    aria-label="Live interactive 1-point and 2-point architectural perspective diagram showing a mineral plinth and modernist pavilion cube with horizon line and construction rays"
+                  ></canvas>
+                </div>
+
+                <div id="persp-lesson-box" class="studio-lesson-box" aria-live="polite">
+                  <div class="studio-metrics-strip">
+                    <div class="studio-metric-cell">
+                      <span class="studio-metric-label">Projection Mode</span>
+                      <span id="persp-metric-mode" class="studio-metric-val">2-Point Perspective</span>
+                    </div>
+                    <div class="studio-metric-cell">
+                      <span class="studio-metric-label">Horizon Eye Level</span>
+                      <span id="persp-metric-hl" class="studio-metric-val">46% (Eye-Level)</span>
+                    </div>
+                    <div class="studio-metric-cell">
+                      <span class="studio-metric-label">Lens Geometry</span>
+                      <span id="persp-metric-lens" class="studio-metric-val">~50mm Natural</span>
+                    </div>
+                  </div>
+                  <p id="persp-lesson-text" class="studio-lesson-text"></p>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <div>
+                  <span class="studio-sub-label">Perspective System</span>
+                  <div class="segmented-row" role="group" aria-label="Perspective projection mode">
+                    <button type="button" class="seg-btn" data-persp-mode="1pt" aria-pressed="false">1-Point</button>
+                    <button type="button" class="seg-btn is-active" data-persp-mode="2pt" aria-pressed="true">2-Point</button>
+                    <button type="button" id="persp-rays-toggle" class="seg-btn is-active" aria-pressed="true">Show Construction Rays</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="persp-horizon">Horizon Eye Level (HL)</label>
+                    <span id="persp-horizon-val" class="control-value">46%</span>
+                  </div>
+                  <input type="range" id="persp-horizon" min="20" max="80" step="1" value="46">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="persp-spread" id="persp-spread-label">Left / Right VP Spread</label>
+                    <span id="persp-spread-val" class="control-value">76%</span>
+                  </div>
+                  <input type="range" id="persp-spread" min="20" max="96" step="1" value="76">
+                </div>
+
+                <div>
+                  <span class="studio-sub-label">Architectural Camera Presets</span>
+                  <div class="segmented-row" role="group" aria-label="Perspective viewpoint presets">
+                    <button type="button" class="seg-btn" data-persp-preset="worm">Worm's-Eye (24%)</button>
+                    <button type="button" class="seg-btn" data-persp-preset="eye">Human Eye (46%)</button>
+                    <button type="button" class="seg-btn" data-persp-preset="bird">Bird's-Eye (74%)</button>
+                  </div>
+                </div>
+
+                <p class="studio-control-hint">Tip: Drag directly on the blueprint canvas to adjust horizon height and vanishing points in real time.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- STUDIO 2: CHIAROSCURO & VALUE PHYSICS LIGHT STUDIO -->
+          <article id="studio-chiaroscuro" class="studio-card">
+            <div class="studio-card-head">
+              <div>
+                <span class="studio-kicker">STUDIO 02 / LIGHT &amp; FORM PHYSICS</span>
+                <h3>Chiaroscuro &amp; Value Physics Light Studio</h3>
+              </div>
+              <p class="studio-card-note">Orbit a directional studio lamp around a sculptural plaster sphere resting on a chamfered stone plinth to inspect every light and shadow band.</p>
+            </div>
+
+            <div class="studio-split">
+              <div class="studio-viewport-col">
+                <div class="art-canvas-frame">
+                  <canvas
+                    id="chiaroscuro-canvas"
+                    width="900"
+                    height="540"
+                    role="img"
+                    aria-label="Live interactive chiaroscuro light simulation of a white plaster sphere on a chamfered stone plinth showing specular highlight, halftone, terminator, core shadow, reflected bounce light, and cast shadow"
+                  ></canvas>
+                </div>
+
+                <div class="value-strip-wrap">
+                  <div class="value-strip-head">
+                    <span>9-Step Grayscale Value Strip (Click to inspect zone)</span>
+                    <span id="light-contrast-readout" class="control-value">Key Contrast: 14.2:1</span>
+                  </div>
+                  <div id="value-strip" class="value-strip" role="group" aria-label="9-Step Grayscale Value Scale"></div>
+                </div>
+
+                <div id="light-lesson-box" class="studio-lesson-box" aria-live="polite">
+                  <p id="light-lesson-text" class="studio-lesson-text"></p>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="light-azimuth">Light Azimuth (0 deg to 360 deg)</label>
+                    <span id="light-azimuth-val" class="control-value">128 deg</span>
+                  </div>
+                  <input type="range" id="light-azimuth" min="0" max="360" step="1" value="128">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="light-softness">Softness / Contrast Diffusion</label>
+                    <span id="light-softness-val" class="control-value">36% Soft</span>
+                  </div>
+                  <input type="range" id="light-softness" min="10" max="100" step="1" value="36">
+                </div>
+
+                <div>
+                  <span class="studio-sub-label">Overlay &amp; Lighting Presets</span>
+                  <div class="segmented-row" role="group" aria-label="Lighting studio presets">
+                    <button type="button" id="light-callouts-toggle" class="seg-btn is-active" aria-pressed="true">Show Anatomy Callouts</button>
+                    <button type="button" class="seg-btn" data-light-preset="classic">Classic Key (128 deg)</button>
+                    <button type="button" class="seg-btn" data-light-preset="split">Split Side (180 deg)</button>
+                    <button type="button" class="seg-btn" data-light-preset="rim">Rim Backlight (265 deg)</button>
+                    <button type="button" class="seg-btn" data-light-preset="right">Right Key (48 deg)</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="studio-sub-label">Six Zones of Form Modeling</span>
+                  <div id="light-zone-list" class="light-zone-list">
+                    <div class="light-zone-item" data-zone="specular"><strong>1. Specular Highlight</strong><span>V1 to V2</span></div>
+                    <div class="light-zone-item" data-zone="halftone"><strong>2. Halftone Midtone</strong><span>V3 to V4</span></div>
+                    <div class="light-zone-item" data-zone="terminator"><strong>3. Terminator Line</strong><span>V5 to V6</span></div>
+                    <div class="light-zone-item" data-zone="core"><strong>4. Core Shadow</strong><span>V8 to V9</span></div>
+                    <div class="light-zone-item" data-zone="bounce"><strong>5. Reflected Bounce Light</strong><span>V6 to V7</span></div>
+                    <div class="light-zone-item" data-zone="cast"><strong>6. Cast &amp; Occlusion Shadow</strong><span>V9 Deep</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- STUDIO 3: COMPOSITION & ARCHITECTURAL FRAMING OVERLAY LAB -->
+          <article id="studio-composition" class="studio-card">
+            <div class="studio-card-head">
+              <div>
+                <span class="studio-kicker">STUDIO 03 / ARCHITECTURAL FRAMING</span>
+                <h3>Composition &amp; Architectural Framing Overlay Lab</h3>
+              </div>
+              <p class="studio-card-note">Test classical photographic and typographic grids directly over architectural studies to see how strong layouts anchor eye flow.</p>
+            </div>
+
+            <div class="studio-split">
+              <div class="studio-viewport-col">
+                <div class="comp-viewport">
+                  <img
+                    id="comp-photo"
+                    src="assets/plinta/era-architecture-brutalism.jpg"
+                    alt="Architectural framing study showing brutalist concrete geometry and crisp daylight shadow"
+                    width="1280"
+                    height="800"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                  <svg
+                    id="comp-overlay-svg"
+                    class="comp-overlay-svg"
+                    viewBox="0 0 1600 1000"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  ></svg>
+                </div>
+
+                <div id="comp-lesson-box" class="studio-lesson-box" aria-live="polite">
+                  <div class="studio-metrics-strip">
+                    <div class="studio-metric-cell">
+                      <span class="studio-metric-label">Active Grid</span>
+                      <span id="comp-metric-grid" class="studio-metric-val">Rule of Thirds</span>
+                    </div>
+                    <div class="studio-metric-cell">
+                      <span class="studio-metric-label">Mathematical Ratio</span>
+                      <span id="comp-metric-ratio" class="studio-metric-val">1 : 3 Power Points</span>
+                    </div>
+                    <div class="studio-metric-cell">
+                      <span class="studio-metric-label">Study Plate</span>
+                      <span id="comp-metric-scene" class="studio-metric-val">Brutalist Concrete</span>
+                    </div>
+                  </div>
+                  <p id="comp-lesson-text" class="studio-lesson-text"></p>
+                </div>
+              </div>
+
+              <div class="lab-controls">
+                <div>
+                  <span class="studio-sub-label">Architectural Study Plate</span>
+                  <div class="segmented-row" role="group" aria-label="Choose architectural photograph">
+                    <button type="button" class="seg-btn is-active" data-comp-scene="brutalism" aria-pressed="true">Brutalist Concrete</button>
+                    <button type="button" class="seg-btn" data-comp-scene="ma" aria-pressed="false">Japanese Ma</button>
+                    <button type="button" class="seg-btn" data-comp-scene="drafting" aria-pressed="false">Sketch Drafting</button>
+                  </div>
+                </div>
+
+                <div>
+                  <span class="studio-sub-label">Live SVG Overlay System</span>
+                  <div class="segmented-row" role="group" aria-label="Choose framing overlay">
+                    <button type="button" class="seg-btn is-active" data-comp-overlay="thirds" aria-pressed="true">Rule of Thirds</button>
+                    <button type="button" class="seg-btn" data-comp-overlay="golden" aria-pressed="false">Golden Spiral (Phi 1.618)</button>
+                    <button type="button" class="seg-btn" data-comp-overlay="symmetry" aria-pressed="false">Dynamic Symmetry Diagonals</button>
+                    <button type="button" class="seg-btn" data-comp-overlay="swiss" aria-pressed="false">Swiss 12-Col Grid</button>
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-header">
+                    <label for="comp-opacity">Guide Line Opacity</label>
+                    <span id="comp-opacity-val" class="control-value">85%</span>
+                  </div>
+                  <input type="range" id="comp-opacity" min="20" max="100" step="5" value="85">
+                </div>
+
+                <div>
+                  <span class="studio-sub-label">Overlay Orientation</span>
+                  <div class="segmented-row" role="group" aria-label="Flip overlay orientation">
+                    <button type="button" id="comp-flip-h" class="seg-btn" aria-pressed="false">Flip Horizontal</button>
+                    <button type="button" id="comp-flip-v" class="seg-btn" aria-pressed="false">Flip Vertical</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 13 MOVEMENTS TIMELINE ==================== -->
+    <section id="history-timeline" class="section-block" style="padding-top:24px;" aria-labelledby="timeline-section-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="timeline-section-title" class="section-title">Design &amp; Architecture History Timeline (13 Movements)</h2>
+          <p class="section-sub">Explore where each iconic movement was born, copy exact Color DNA HEX swatches in one click, and paste art-direction prompts straight into modern builds.</p>
+        </div>
+
+        <div class="glossary-toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+            <label for="history-search" class="sr-only">Search design movements, cities, typefaces, or materials</label>
+            <input
+              type="search"
+              id="history-search"
+              class="search-input"
+              placeholder="Search movements, cities, materials, typefaces (e.g. Bauhaus, Kyoto, Zurich, concrete, Rams)..."
+            >
+          </div>
+          <span id="history-count" class="terms-count-note">13 / 13</span>
+
+          <div class="filter-row" role="group" aria-label="Filter movements by domain">
+            <button type="button" class="filter-btn" data-era-domain="all" aria-pressed="true">All 13 Eras</button>
+            <button type="button" class="filter-btn" data-era-domain="architecture" aria-pressed="false">Architecture</button>
+            <button type="button" class="filter-btn" data-era-domain="graphic" aria-pressed="false">Graphic &amp; Type</button>
+            <button type="button" class="filter-btn" data-era-domain="art" aria-pressed="false">Art &amp; Craft</button>
+            <button type="button" class="filter-btn" data-era-domain="industrial-digital" aria-pressed="false">Industrial &amp; Digital</button>
+          </div>
+        </div>
+
+        <div id="era-timeline" class="era-timeline"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: VITRUVIUS & DIETER RAMS ==================== -->
+    <section id="timeless-foundations" class="section-block" style="padding-top:24px;" aria-labelledby="foundations-section-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="foundations-section-title" class="section-title">Timeless Foundations: Vitruvian Triad &amp; Dieter Rams</h2>
+          <p class="section-sub">Architectural engineering from ancient Rome and postwar German industrial design define the exact standards modern web interfaces still live by.</p>
+        </div>
+
+        <h3 class="foundations-subhead">The Vitruvian Triad (De Architectura, c. 30 BCE)</h3>
+        <div id="vitruvius-grid" class="vitruvius-grid"></div>
+
+        <h3 class="foundations-subhead">Dieter Rams' 10 Principles for Good Design</h3>
+        <div id="rams-grid" class="rams-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== PLINTA MONUMENTAL ADAPTIVE FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <h2 class="footer-cta-title">Craft grounded in two millennia of visual history</h2>
+          <p class="footer-cta-sub">Combine Plinta's Design History Museum with 44 browser-local tools, the 10-step God-Mode guide, 30 production AI prompts, and the 650-term encyclopedia.</p>
+          <div class="support-actions">
+            <a href="tools.html" class="btn btn-primary">Open 44 Local Tools</a>
+            <a href="prompts.html" class="btn btn-secondary">30 Production AI Prompts</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Plinta OS</h3>
+          <ul class="footer-col-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tools.html">Local Tools (44)</a></li>
+            <li><a href="history.html">History &amp; Art Museum</a></li>
+            <li><a href="godmode.html">God-Mode Guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Reference</h3>
+          <ul class="footer-col-links">
+            <li><a href="prompts.html">AI Prompts</a></li>
+            <li><a href="index.html#encyclopedia">Glossary (650)</a></li>
+            <li><a href="roadmap.html">7-Phase Roadmap</a></li>
+            <li><a href="#top">Back to Top</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span>Plinta Design &amp; Art History Museum | 100% Browser-Local &amp; Zero Tracking</span>
+        <span>MIT Open Source | Mineral Paper + Abyssal Blueprint</span>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-stage">
+      <div class="footer-ember-glow" aria-hidden="true"></div>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top of Plinta">Plinta</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/flags-and-icons.js" defer></script>
+  <script src="js/i18n-ui.js" defer></script>
+  <script src="js/i18n-locales-a.js" defer></script>
+  <script src="js/i18n-locales-b.js" defer></script>
+  <script src="js/i18n-locales-c.js" defer></script>
+  <script src="js/data-history.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/plinta-shell.js" defer></script>
+  <script src="js/history.js" defer></script>
+</body>
+</html>

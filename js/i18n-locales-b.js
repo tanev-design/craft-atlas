@@ -11,8 +11,12 @@
     pt: {
       /* Navigation & Common */
       skipLink: "Ir para o conteúdo",
-      navAtlas: "Atlas",
+      navAtlas: "Plinta",
       navGodMode: "Guia God-Mode",
+      navTools: "Ferramentas (44)",
+      navHistory: "História e Arte",
+      catArtSketch: "Arte e Esboços",
+      catArch: "Arquitetura e História",
       catBackend: "Backend e Sistemas",
       catDevops: "Segurança, Git e DevOps",
       catAiEng: "IA Eng e Sênior",
@@ -26,7 +30,7 @@
       navAiPrompts: "Prompts de IA",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Glossário (550)",
+      navGlossary: "Glossário (650)",
       navRoadmap: "Roteiro",
       themeTitle: "Alternar tema claro / escuro",
       chooseLangLabel: "Escolher idioma",
@@ -36,12 +40,12 @@
       heroBadgeNew: "NOVO",
       heroPill: "30 prompts passo a passo para sites de produção ->",
       heroTitle: "O atlas visual de ofício para web designers com IA",
-      heroLead: "Domine 550 termos reais de design gráfico, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, segurança Supabase/Stripe e SEO/AIO/GEO sem escrever código manualmente.",
+      heroLead: "Domine 650 termos reais de design gráfico, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, segurança Supabase/Stripe e SEO/AIO/GEO sem escrever código manualmente.",
       heroCopyPill: "$ Copiar especificação mestre de 1 linha",
       ctaLabs: "Abrir 9 laboratórios",
       ctaPrompts: "30 prompts de produção",
       ctaRoadmap: "Plano passo a passo",
-      ctaGlossary: "Voltar ao glossário (550)",
+      ctaGlossary: "Voltar ao glossário (650)",
       copiedShort: "Copiado!",
 
       /* Hero Showcase */
@@ -133,7 +137,7 @@
       forkWin5: "SEO/AIO/GEO completos + cabeçalhos de segurança Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Todos (550)",
+      catAll: "Todos (650)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Design Gráfico",
       catWeb: "Web & Movimento",
@@ -308,20 +312,20 @@
       mxSxoKpi: "Taxa de conversão (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Enciclopédia completa: 550 termos de ofício e stack",
-      glossarySub: "Pesquise 550 conceitos reais em design gráfico, Next.js App Router, GSAP, Tailwind v4, Three.js, design systems de Big Techs, Supabase RLS, Stripe e SEO/AIO/GEO.",
-      searchPlaceholder: "Buscar 550 termos: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Enciclopédia completa: 650 termos de ofício e stack",
+      glossarySub: "Pesquise 650 conceitos reais em design gráfico, Next.js App Router, GSAP, Tailwind v4, Three.js, design systems de Big Techs, Supabase RLS, Stripe e SEO/AIO/GEO.",
+      searchPlaceholder: "Buscar 650 termos: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "DOMINADOS",
       loadMore: "Carregar mais termos",
-      showAll: "Mostrar todos os 550",
+      showAll: "Mostrar todos os 650",
       practiceTag: "NA PRÁTICA / IA:",
       emptyTerms: "Nenhum termo correspondente encontrado para",
 
       /* FAQs */
       faqTitle: "Perguntas frequentes",
-      faq1Q: "Preciso saber programar para usar o Craft Atlas?",
+      faq1Q: "Preciso saber programar para usar o Plinta?",
       faq1A: "Não. Cada termo, laboratório visual e prompt de 5 passos foi escrito para designers modernos que orientam ferramentas de IA (Antigravity, Claude, Cursor, Lovable, Bolt) para publicar sites profissionais sem codar manualmente.",
-      faq2Q: "O Craft Atlas é 100% gratuito e de código aberto?",
+      faq2Q: "O Plinta é 100% gratuito e de código aberto?",
       faq2A: "Sim. Publicado sob licença MIT, sem paywalls, sem login e sem necessidade de chaves de API. Tudo o que se ensina em cursos caros está documentado abertamente aqui.",
       faq3Q: "Por que os prompts de IA continuam em inglês?",
       faq3A: "Mesmo navegando na interface em qualquer um dos 14 idiomas, manter os modelos de prompt em inglês técnico preciso garante que os modelos de IA sigam especificações de CSS, WCAG, SEO e segurança com máxima exatidão.",
@@ -350,9 +354,9 @@
       progressPlan: "PROGRESSO DO CURRÍCULO",
       errTitle: "HTTP 404: Página fora da grade",
       errDesc: "Este endereço não existe. Uma arquitetura de produção limpa retorna status 404 real com paridade imediata de tema e caminhos claros de volta ao site.",
-      errBack: "Voltar ao Craft Atlas",
+      errBack: "Voltar ao Plinta",
 
-      nonBgNotice: "Interface, laboratórios visuais, Launch Gate, perguntas frequentes, títulos/explicações dos prompts e resumo do roteiro estão em português. Os modelos técnicos dos prompts e as definições detalhadas dos 550 termos permanecem em inglês internacional padrão para máxima precisão com ferramentas de IA.",
+      nonBgNotice: "Interface, laboratórios visuais, Launch Gate, perguntas frequentes, títulos/explicações dos prompts e resumo do roteiro estão em português. Os modelos técnicos dos prompts e as definições detalhadas dos 650 termos permanecem em inglês internacional padrão para máxima precisão com ferramentas de IA.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Clarão branco ao trocar de página no modo escuro", s: "FAIL", c: "chip-fail" },
@@ -553,8 +557,12 @@
     nl: {
       /* Navigation & Common */
       skipLink: "Ga naar de inhoud",
-      navAtlas: "Atlas",
+      navAtlas: "Plinta",
       navGodMode: "God-Mode Gids",
+      navTools: "Tools (44)",
+      navHistory: "Geschiedenis & Kunst",
+      catArtSketch: "Kunst & Schetsen",
+      catArch: "Architectuur & Historie",
       catBackend: "Backend & Systemen",
       catDevops: "Beveiliging, Git & DevOps",
       catAiEng: "AI Eng & Senior",
@@ -568,7 +576,7 @@
       navAiPrompts: "AI-prompts",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Woordenlijst (550)",
+      navGlossary: "Woordenlijst (650)",
       navRoadmap: "Stappenplan",
       themeTitle: "Wissel tussen donker / licht thema",
       chooseLangLabel: "Kies taal",
@@ -578,12 +586,12 @@
       heroBadgeNew: "NIEUW",
       heroPill: "30 stapsgewijze productiewebsite-prompts ->",
       heroTitle: "De visuele vakatlas voor AI-webdesigners",
-      heroLead: "Beheers 550 echte begrippen uit grafisch ontwerp, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe-beveiliging en SEO/AIO/GEO zonder handmatig code te schrijven.",
+      heroLead: "Beheers 650 echte begrippen uit grafisch ontwerp, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe-beveiliging en SEO/AIO/GEO zonder handmatig code te schrijven.",
       heroCopyPill: "$ Kopieer 1-regelige productiespecificatie",
       ctaLabs: "Open 9 visuele labs",
       ctaPrompts: "30 productieprompts",
       ctaRoadmap: "Stapsgewijs plan",
-      ctaGlossary: "Terug naar woordenlijst (550)",
+      ctaGlossary: "Terug naar woordenlijst (650)",
       copiedShort: "Gekopieerd!",
 
       /* Hero Showcase */
@@ -675,7 +683,7 @@
       forkWin5: "Volledige SEO/AIO/GEO + Vercel/Cloudflare-beveiligingsheaders",
 
       /* Disciplines */
-      catAll: "Alles (550)",
+      catAll: "Alles (650)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Grafisch Ontwerp",
       catWeb: "Web & Beweging",
@@ -850,20 +858,20 @@
       mxSxoKpi: "Conversiepercentage (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Volledige encyclopedie: 550 vak- en stacktermen",
-      glossarySub: "Doorzoek 550 echte concepten uit grafisch ontwerp, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech design systems, Supabase RLS, Stripe en SEO/AIO/GEO.",
-      searchPlaceholder: "Zoek 550 termen: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Volledige encyclopedie: 650 vak- en stacktermen",
+      glossarySub: "Doorzoek 650 echte concepten uit grafisch ontwerp, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech design systems, Supabase RLS, Stripe en SEO/AIO/GEO.",
+      searchPlaceholder: "Zoek 650 termen: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "BEHEERST",
       loadMore: "Meer termen laden",
-      showAll: "Alle 550 tonen",
+      showAll: "Alle 650 tonen",
       practiceTag: "IN DE PRAKTIJK / AI:",
       emptyTerms: "Geen overeenkomende termen gevonden voor",
 
       /* FAQs */
       faqTitle: "Veelgestelde vragen",
-      faq1Q: "Moet ik kunnen programmeren om Craft Atlas te gebruiken?",
+      faq1Q: "Moet ik kunnen programmeren om Plinta te gebruiken?",
       faq1A: "Nee. Elke term, elk visueel lab en elke 5-stappenprompt is geschreven voor moderne designers die AI-tools (Antigravity, Claude, Cursor, Lovable, Bolt) aansturen om zonder handmatig coderen productiewebsites te bouwen.",
-      faq2Q: "Is Craft Atlas 100% gratis en open source?",
+      faq2Q: "Is Plinta 100% gratis en open source?",
       faq2A: "Ja. Uitgebracht onder de MIT-licentie zonder betaalmuren, zonder accounts en zonder API-sleutels. Alles wat in dure designopleidingen wordt geleerd, staat hier openlijk gedocumenteerd.",
       faq3Q: "Waarom blijven de AI-prompts zelf in het Engels?",
       faq3A: "Ook als je de interface in een van de 14 talen gebruikt, zorgen nauwkeurige Engelse prompt-sjablonen ervoor dat AI-codeermodellen CSS-, WCAG-, SEO- en beveiligingsregels met maximale precisie volgen.",
@@ -892,9 +900,9 @@
       progressPlan: "VOORTGANG LEERPLAN",
       errTitle: "HTTP 404: Pagina buiten het grid",
       errDesc: "Deze URL bestaat niet. Een nette productiearchitectuur geeft een echte 404-status terug met direct themabehoud en duidelijke paden terug de site in.",
-      errBack: "Terug naar Craft Atlas",
+      errBack: "Terug naar Plinta",
 
-      nonBgNotice: "De interface, visuele labs, Launch Gate, veelgestelde vragen, prompttitels/-uitleg en het stappenplanoverzicht zijn naar het Nederlands vertaald. De technische prompt-sjablonen en de gedetailleerde definities van de 550 termen blijven in standaard internationaal Engels voor maximale AI-nauwkeurigheid.",
+      nonBgNotice: "De interface, visuele labs, Launch Gate, veelgestelde vragen, prompttitels/-uitleg en het stappenplanoverzicht zijn naar het Nederlands vertaald. De technische prompt-sjablonen en de gedetailleerde definities van de 650 termen blijven in standaard internationaal Engels voor maximale AI-nauwkeurigheid.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Witte flits bij paginawissel in donkere modus", s: "FAIL", c: "chip-fail" },
@@ -1095,8 +1103,12 @@
     pl: {
       /* Navigation & Common */
       skipLink: "Przejdź do treści",
-      navAtlas: "Atlas",
+      navAtlas: "Plinta",
       navGodMode: "Przewodnik God-Mode",
+      navTools: "Narzędzia (44)",
+      navHistory: "Historia i Sztuka",
+      catArtSketch: "Sztuka i Szkic",
+      catArch: "Architektura i Historia",
       catBackend: "Backend i Systemy",
       catDevops: "Bezpieczeństwo, Git i DevOps",
       catAiEng: "AI Eng i Senior",
@@ -1110,7 +1122,7 @@
       navAiPrompts: "Prompty AI",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Słownik (550)",
+      navGlossary: "Słownik (650)",
       navRoadmap: "Plan nauki",
       themeTitle: "Przełącz motyw jasny / ciemny",
       chooseLangLabel: "Wybierz język",
@@ -1120,12 +1132,12 @@
       heroBadgeNew: "NOWOŚĆ",
       heroPill: "30 promptów krok po kroku do stron produkcyjnych ->",
       heroTitle: "Wizualny atlas rzemiosła dla projektantów stron AI",
-      heroLead: "Opanuj 550 praktycznych pojęć z projektowania graficznego, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, bezpieczeństwa Supabase/Stripe oraz SEO/AIO/GEO bez ręcznego pisania kodu.",
+      heroLead: "Opanuj 650 praktycznych pojęć z projektowania graficznego, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, bezpieczeństwa Supabase/Stripe oraz SEO/AIO/GEO bez ręcznego pisania kodu.",
       heroCopyPill: "$ Kopiuj 1-linijkową specyfikację produkcyjną",
       ctaLabs: "Otwórz 9 laboratoriów",
       ctaPrompts: "30 promptów produkcyjnych",
       ctaRoadmap: "Plan krok po kroku",
-      ctaGlossary: "Wróć do słownika (550)",
+      ctaGlossary: "Wróć do słownika (650)",
       copiedShort: "Skopiowano!",
 
       /* Hero Showcase */
@@ -1217,7 +1229,7 @@
       forkWin5: "Pełne SEO/AIO/GEO + nagłówki bezpieczeństwa Vercel/Cloudflare",
 
       /* Disciplines */
-      catAll: "Wszystkie (550)",
+      catAll: "Wszystkie (650)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Projektowanie graficzne",
       catWeb: "Web i animacja",
@@ -1392,20 +1404,20 @@
       mxSxoKpi: "Współczynnik konwersji (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Kompletna encyklopedia: 550 pojęć rzemiosła i stacku",
-      glossarySub: "Przeszukuj 550 realnych pojęć z projektowania graficznego, Next.js App Router, GSAP, Tailwind v4, Three.js, systemów projektowych Big Tech, Supabase RLS, Stripe i SEO/AIO/GEO.",
-      searchPlaceholder: "Szukaj 550 pojęć: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Kompletna encyklopedia: 650 pojęć rzemiosła i stacku",
+      glossarySub: "Przeszukuj 650 realnych pojęć z projektowania graficznego, Next.js App Router, GSAP, Tailwind v4, Three.js, systemów projektowych Big Tech, Supabase RLS, Stripe i SEO/AIO/GEO.",
+      searchPlaceholder: "Szukaj 650 pojęć: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "OPANOWANE",
       loadMore: "Załaduj więcej pojęć",
-      showAll: "Pokaż wszystkie 550",
+      showAll: "Pokaż wszystkie 650",
       practiceTag: "W PRAKTYCE / AI:",
       emptyTerms: "Nie znaleziono pasujących pojęć dla",
 
       /* FAQs */
       faqTitle: "Częste pytania",
-      faq1Q: "Czy muszę umieć kodować, aby korzystać z Craft Atlas?",
+      faq1Q: "Czy muszę umieć kodować, aby korzystać z Plinta?",
       faq1A: "Nie. Każde pojęcie, laboratorium wizualne i 5-krokowy prompt napisano z myślą o nowoczesnych projektantach kierujących narzędziami AI (Antigravity, Claude, Cursor, Lovable, Bolt), aby wdrażać strony produkcyjne bez ręcznego kodowania.",
-      faq2Q: "Czy Craft Atlas jest w 100% darmowy i open source?",
+      faq2Q: "Czy Plinta jest w 100% darmowy i open source?",
       faq2A: "Tak. Projekt udostępniono na licencji MIT, bez żadnych płatnych barier, logowania ani kluczy API. Wszystko, czego uczą drogie kursy, jest tu otwarcie udokumentowane.",
       faq3Q: "Dlaczego same prompty AI pozostają po angielsku?",
       faq3A: "Nawet gdy przeglądasz interfejs w jednym z 14 języków, utrzymanie szablonów promptów w precyzyjnym angielskim gwarantuje, że modele kodujące AI wykonają specyfikacje CSS, WCAG, SEO i bezpieczeństwa z najwyższą dokładnością.",
@@ -1434,9 +1446,9 @@
       progressPlan: "POSTĘP PROGRAMU",
       errTitle: "HTTP 404: Strona poza siatką",
       errDesc: "Ten adres URL nie istnieje. Czysta architektura produkcyjna zwraca prawdziwy status 404 z natychmiastową spójnością motywu i czytelnym powrotem do serwisu.",
-      errBack: "Wróć do Craft Atlas",
+      errBack: "Wróć do Plinta",
 
-      nonBgNotice: "Interfejs, laboratoria wizualne, Launch Gate, pytania FAQ, tytuły i opisy promptów oraz zarys planu nauki są przetłumaczone na język polski. Techniczne szablony promptów i szczegółowe definicje 550 pojęć pozostają w standardowym międzynarodowym języku angielskim dla maksymalnej precyzji modeli AI.",
+      nonBgNotice: "Interfejs, laboratoria wizualne, Launch Gate, pytania FAQ, tytuły i opisy promptów oraz zarys planu nauki są przetłumaczone na język polski. Techniczne szablony promptów i szczegółowe definicje 650 pojęć pozostają w standardowym międzynarodowym języku angielskim dla maksymalnej precyzji modeli AI.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Biały błysk przy zmianie stron w trybie ciemnym", s: "FAIL", c: "chip-fail" },
@@ -1637,8 +1649,12 @@
     tr: {
       /* Navigation & Common */
       skipLink: "İçeriğe geç",
-      navAtlas: "Atlas",
+      navAtlas: "Plinta",
       navGodMode: "God-Mode Rehberi",
+      navTools: "Araçlar (44)",
+      navHistory: "Tarih ve Sanat",
+      catArtSketch: "Sanat ve Eskiz",
+      catArch: "Mimari ve Tarih",
       catBackend: "Backend ve Sistemler",
       catDevops: "Güvenlik, Git ve DevOps",
       catAiEng: "AI Müh ve Kıdemli",
@@ -1652,7 +1668,7 @@
       navAiPrompts: "AI İstemleri",
       navLaunchGate: "Launch Gate",
       navSearch: "SEO / AIO / GEO",
-      navGlossary: "Sözlük (550)",
+      navGlossary: "Sözlük (650)",
       navRoadmap: "Yol Haritası",
       themeTitle: "Koyu / Açık Temayı Değiştir",
       chooseLangLabel: "Dil Seçin",
@@ -1662,12 +1678,12 @@
       heroBadgeNew: "YENİ",
       heroPill: "30 Adım Adım Prodüksiyon Web Sitesi İstemi ->",
       heroTitle: "AI web tasarımcıları için görsel zanaat atlası",
-      heroLead: "Elle kod yazmadan grafik tasarım, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe güvenliği ve SEO/AIO/GEO alanlarında 550 gerçek terime hakim olun.",
+      heroLead: "Elle kod yazmadan grafik tasarım, Next.js, GSAP, Tailwind v4, Three.js, UI/UX, Core Web Vitals, Supabase/Stripe güvenliği ve SEO/AIO/GEO alanlarında 650 gerçek terime hakim olun.",
       heroCopyPill: "$ 1 Satırlık Prodüksiyon Ana Şartnamesini Kopyala",
       ctaLabs: "9 Görsel Laboratuvarı Aç",
       ctaPrompts: "30 Prodüksiyon İstemi",
       ctaRoadmap: "Adım Adım Plan",
-      ctaGlossary: "Sözlüğe Dön (550)",
+      ctaGlossary: "Sözlüğe Dön (650)",
       copiedShort: "Kopyalandı!",
 
       /* Hero Showcase */
@@ -1759,7 +1775,7 @@
       forkWin5: "Eksiksiz SEO/AIO/GEO + Vercel/Cloudflare güvenlik başlıkları",
 
       /* Disciplines */
-      catAll: "Tümü (550)",
+      catAll: "Tümü (650)",
       catFrameworks: "Next.js / GSAP / 3D",
       catGraphic: "Grafik Tasarım",
       catWeb: "Web ve Hareket",
@@ -1934,20 +1950,20 @@
       mxSxoKpi: "Dönüşüm Oranı (%)",
 
       /* Encyclopedia */
-      glossaryTitle: "Eksiksiz Ansiklopedi: 550 Zanaat ve Teknoloji Terimi",
-      glossarySub: "Grafik tasarım, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech tasarım sistemleri, Supabase RLS, Stripe ve SEO/AIO/GEO genelinde 550 gerçek kavramı arayın.",
-      searchPlaceholder: "550 terim ara: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
+      glossaryTitle: "Eksiksiz Ansiklopedi: 650 Zanaat ve Teknoloji Terimi",
+      glossarySub: "Grafik tasarım, Next.js App Router, GSAP, Tailwind v4, Three.js, Big-Tech tasarım sistemleri, Supabase RLS, Stripe ve SEO/AIO/GEO genelinde 650 gerçek kavramı arayın.",
+      searchPlaceholder: "650 terim ara: Next.js, GSAP, SplitText, Tailwind v4, Three.js, RLS, OKLCH, GEO...",
       masteredLabel: "ÖĞRENİLDİ",
       loadMore: "Daha Fazla Terim Yükle",
-      showAll: "Tüm 550 Terimi Göster",
+      showAll: "Tüm 650 Terimi Göster",
       practiceTag: "PRATİKTE / AI:",
       emptyTerms: "Şunun için eşleşen terim bulunamadı:",
 
       /* FAQs */
       faqTitle: "Sıkça sorulan sorular",
-      faq1Q: "Craft Atlas'ı kullanmak için kod yazmam gerekir mi?",
+      faq1Q: "Plinta'ı kullanmak için kod yazmam gerekir mi?",
       faq1A: "Hayır. Her terim, görsel laboratuvar ve 5 adımlı istem; elle kod yazmadan prodüksiyon web siteleri çıkarmak için AI araçlarını (Antigravity, Claude, Cursor, Lovable, Bolt) yöneten modern tasarımcılar için yazılmıştır.",
-      faq2Q: "Craft Atlas %100 ücretsiz ve açık kaynaklı mı?",
+      faq2Q: "Plinta %100 ücretsiz ve açık kaynaklı mı?",
       faq2A: "Evet. Ödeme duvarı, giriş zorunluluğu veya API anahtarı olmadan MIT Lisansı ile yayınlanmıştır. Pahalı tasarım kurslarında öğretilen her şey burada açıkça belgelenmiştir.",
       faq3Q: "AI istemleri neden İngilizce kalıyor?",
       faq3A: "Arayüzü 14 dilden herhangi birinde kullansanız bile istem şablonlarını kesin teknik İngilizcede tutmak, AI kodlama modellerinin CSS, WCAG, SEO ve güvenlik şartnamelerini en yüksek doğrulukla uygulamasını sağlar.",
@@ -1976,9 +1992,9 @@
       progressPlan: "MÜFREDAT İLERLEMESİ",
       errTitle: "HTTP 404: Sayfa Izgara Dışında",
       errDesc: "Bu URL mevcut değil. Temiz bir prodüksiyon mimarisi anında tema uyumu ve siteye geri dönen net yollarla gerçek bir 404 durumu döndürür.",
-      errBack: "Craft Atlas'a Dön",
+      errBack: "Plinta'a Dön",
 
-      nonBgNotice: "Arayüz, görsel laboratuvarlar, Launch Gate, SSS, istem başlıkları/açıklamaları ve yol haritası özeti Türkçeye çevrilmiştir. Teknik istem şablonları ve 550 terimin ayrıntılı tanımları, AI araçlarıyla en yüksek doğruluk için standart uluslararası İngilizce olarak kalır.",
+      nonBgNotice: "Arayüz, görsel laboratuvarlar, Launch Gate, SSS, istem başlıkları/açıklamaları ve yol haritası özeti Türkçeye çevrilmiştir. Teknik istem şablonları ve 650 terimin ayrıntılı tanımları, AI araçlarıyla en yüksek doğruluk için standart uluslararası İngilizce olarak kalır.",
 
       auditBefore: [
         { k: "theme-fouc", d: "Koyu modda sayfa değiştirirken beyaz parlama", s: "FAIL", c: "chip-fail" },

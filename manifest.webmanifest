@@ -1,0 +1,19 @@
+{
+  "name": "Plinta — Universal Local Design & Engineering OS",
+  "short_name": "Plinta",
+  "description": "100% browser-local design & dev toolkit, Design & Art History Museum, 10-step animated God-Mode tutorial, 9 visual labs, 30 AI prompts, and 650-term encyclopedia.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#060b14",
+  "theme_color": "#1d63ff",
+  "orientation": "any",
+  "categories": ["design", "developer", "education", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agentskills.io/schemas/marketplace.v1.json",
+  "name": "plinta",
+  "version": "1.0.0",
+  "owner": {
+    "name": "tanev-design",
+    "url": "https://github.com/tanev-design"
+  },
+  "description": "Universal progressive-disclosure design, art history, architecture, local-first tools, and full-stack engineering skill with deterministic CLI routing and production craft gating.",
+  "license": "MIT",
+  "plugins": [
+    {
+      "name": "plinta",
+      "description": "Auto-routing design, art direction, UI systems, motion, 3D, full-stack backend, security, SEO/AIO/GEO, and local-first browser engineering skill with deterministic router & static gate scripts.",
+      "version": "1.0.0",
+      "source": "relative",
+      "path": "./skills/plinta",
+      "keywords": [
+        "design",
+        "frontend",
+        "full-stack",
+        "architecture",
+        "art-direction",
+        "security",
+        "seo",
+        "geo",
+        "local-first",
+        "auto-routing"
+      ]
+    }
+  ]
+}

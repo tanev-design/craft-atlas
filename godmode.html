@@ -22,8 +22,9 @@
       } catch(e) {}
     })();
   </script>
-  <title>Zero to God-Mode Developer | Interactive Animated Tutorial &amp; Auto-Routing Skill | Craft Atlas</title>
-  <meta name="description" content="Interactive 10-step animated visual tutorial taking total beginners, juniors, and seniors to God-Mode full-stack and AI engineering, plus the open-source craft-godmode auto-routing skill.">
+  <title>Zero to God-Mode Developer | Animated Tutorial &amp; Plinta Auto-Routing Skill | Plinta</title>
+  <meta name="description" content="Interactive 10-step animated visual tutorial taking total beginners, juniors, and seniors to God-Mode full-stack and AI engineering, plus the open-source Plinta auto-routing skill.">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,6 +34,7 @@
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/plinta-os.css">
   <link rel="stylesheet" href="css/godmode.css">
 </head>
 <body id="top">
@@ -43,21 +45,22 @@
       <a href="/" class="brand-mark">
         <span class="brand-glyph" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/>
-            <line x1="8" y1="2" x2="8" y2="14" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="2" y1="8" x2="14" y2="8" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2" y="11" width="12" height="3" rx="0.8" fill="currentColor"/>
+            <rect x="4" y="6.5" width="8" height="3" rx="0.8" fill="currentColor" opacity="0.82"/>
+            <rect x="6" y="2" width="4" height="3" rx="0.8" fill="currentColor" opacity="0.6"/>
           </svg>
         </span>
-        <span>Craft Atlas</span>
+        <span>Plinta</span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul id="primary-nav-list" class="nav-links">
-          <li><a href="/" class="nav-link" data-i18n="navAtlas">Atlas</a></li>
-          <li><a href="godmode.html" class="nav-link" aria-current="page" data-i18n="navGodMode">God-Mode Guide</a></li>
-          <li><a href="/#labs" class="nav-link" data-i18n="navLabs">Visual Labs</a></li>
+          <li><a href="/" class="nav-link" data-i18n="navAtlas">Plinta</a></li>
+          <li><a href="tools.html" class="nav-link" data-i18n="navTools">Tools (44)</a></li>
+          <li><a href="history.html" class="nav-link" data-i18n="navHistory">History &amp; Art</a></li>
+          <li><a href="godmode.html" class="nav-link" aria-current="page" data-i18n="navGodMode">God-Mode</a></li>
           <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">AI Prompts</a></li>
-          <li><a href="/#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (550)</a></li>
+          <li><a href="/#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary (650)</a></li>
           <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
         </ul>
       </nav>
@@ -96,7 +99,7 @@
       <div class="container hero-inner">
         <a href="#skill-router" class="hero-pill">
           <span class="hero-pill-badge">OPEN SKILL</span>
-          <span>Try the Auto-Routing craft-godmode Skill Engine &rarr;</span>
+          <span>Try the Auto-Routing Plinta Skill Engine &rarr;</span>
         </a>
 
         <h1 class="hero-title" style="max-width:19ch;">From total newbie to God-Mode developer</h1>
@@ -445,37 +448,41 @@
               <button type="button" class="gm-done-btn" data-gm-done="s10" aria-pressed="false">Mark Step Mastered</button>
             </div>
 
-            <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:clamp(1.7rem,3.2vw,2.45rem);letter-spacing:-0.035em;color:#f3f7fd;">Meet <code>craft-godmode</code>: One Simple Prompt, Automatic Context Routing</h2>
-            <p style="margin:0;max-width:68ch;font-size:15px;color:var(--dark-muted);">Type ANY plain-English goal below (or click a preset). Watch our unique 3-tier skill classify your intent and activate <strong>ONLY the 1 to 3 exact engineering playbooks needed</strong>, never polluting context with unrelated rules.</p>
+            <h2 style="margin:0 0 8px;font-family:var(--font-display);font-size:clamp(1.7rem,3.2vw,2.45rem);letter-spacing:-0.035em;color:#f3f7fd;">Meet <code>plinta</code>: One Simple Prompt, Automatic 12-Playbook Routing</h2>
+            <p style="margin:0;max-width:68ch;font-size:15px;color:var(--dark-muted);">Type ANY plain-English goal below (or click a preset). Watch Plinta's 3-tier skill classify your intent and activate <strong>ONLY the 1 to 3 exact playbooks needed</strong>, saving up to 92% context tokens.</p>
 
             <div class="router-input-row">
               <label for="gm10-input" class="sr-only">Test any simple developer or design prompt</label>
-              <input type="text" id="gm10-input" class="router-input" value="Build a fast boutique architecture website with dark mode and SEO" placeholder="Type any simple prompt: e.g. Add Stripe subscriptions + Supabase RLS...">
-              <button type="button" id="gm10-copy-prompt" class="btn btn-ember">Copy Prompt Using Skill</button>
+              <input type="text" id="gm10-input" class="router-input" value="Build a Swiss-grid architecture website with dark mode and SEO" placeholder="Type any simple prompt: e.g. Add Stripe subscriptions + Supabase RLS...">
+              <button type="button" id="gm10-copy-prompt" class="btn btn-ember">Copy Prompt Using Plinta</button>
             </div>
 
             <div class="gm-controls-row" style="margin-bottom:10px;">
-              <button type="button" class="seg-btn" data-gm10-preset="Build a fast boutique architecture website with dark mode and SEO">New Website + SEO</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Build a Swiss-grid architecture website with dark mode and SEO">Swiss Web + SEO</button>
               <button type="button" class="seg-btn" data-gm10-preset="Add GSAP ScrollTrigger animations and a compressed 3D Three.js hero">GSAP + 3D Hero</button>
               <button type="button" class="seg-btn" data-gm10-preset="Add user login with Supabase RLS and Stripe checkout subscriptions">Auth + Stripe SaaS</button>
-              <button type="button" class="seg-btn" data-gm10-preset="Fix my slow Next.js LCP, white theme flash, and Postgres N+1 query">Debug + Speed Fix</button>
-              <button type="button" class="seg-btn" data-gm10-preset="Set up Playwright mobile tests, GitHub Actions CI, and Cloudflare CSP headers">Tests + Launch Gate</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Build a 100% browser-local offline PWA image compressor with Canvas and Web Crypto">Local-First PWA Tool</button>
+              <button type="button" class="seg-btn" data-gm10-preset="Audit and polish my slow Next.js LCP, white theme flash, and Playwright CI tests">Audit + Speed + CI</button>
             </div>
 
             <div class="router-modules-grid">
-              <div class="router-mod" data-mod-id="m1"><span class="router-mod-id">MODULE 01</span><span class="router-mod-name">Design &amp; Zero-FOUC UI</span><span class="router-mod-file">01-design-and-ui.md</span></div>
-              <div class="router-mod" data-mod-id="m2"><span class="router-mod-id">MODULE 02</span><span class="router-mod-name">60fps Motion, GSAP &amp; 3D</span><span class="router-mod-file">02-motion-and-3d.md</span></div>
-              <div class="router-mod" data-mod-id="m3"><span class="router-mod-id">MODULE 03</span><span class="router-mod-name">Next.js, Tailwind v4 &amp; Astro</span><span class="router-mod-file">03-frontend-frameworks.md</span></div>
-              <div class="router-mod" data-mod-id="m4"><span class="router-mod-id">MODULE 04</span><span class="router-mod-name">APIs, Postgres, Cache &amp; Stripe</span><span class="router-mod-file">04-backend-and-data.md</span></div>
-              <div class="router-mod" data-mod-id="m5"><span class="router-mod-id">MODULE 05</span><span class="router-mod-name">Auth, RLS, OWASP &amp; CSP</span><span class="router-mod-file">05-security-and-auth.md</span></div>
-              <div class="router-mod" data-mod-id="m6"><span class="router-mod-id">MODULE 06</span><span class="router-mod-name">SEO, AIO, GEO &amp; JSON-LD</span><span class="router-mod-file">06-seo-aio-geo.md</span></div>
-              <div class="router-mod" data-mod-id="m7"><span class="router-mod-id">MODULE 07</span><span class="router-mod-name">Root Debugging &amp; Vitals</span><span class="router-mod-file">07-debugging-and-perf.md</span></div>
-              <div class="router-mod" data-mod-id="m8"><span class="router-mod-id">MODULE 08</span><span class="router-mod-name">Playwright, CI/CD &amp; Deploy</span><span class="router-mod-file">08-testing-and-launch.md</span></div>
+              <div class="router-mod" data-mod-id="m1"><span class="router-mod-id">MODULE 01</span><span class="router-mod-name">Art Direction &amp; History</span><span class="router-mod-file">01-art-direction-and-history.md</span></div>
+              <div class="router-mod" data-mod-id="m2"><span class="router-mod-id">MODULE 02</span><span class="router-mod-name">Design Systems &amp; UI</span><span class="router-mod-file">02-design-systems-and-ui.md</span></div>
+              <div class="router-mod" data-mod-id="m3"><span class="router-mod-id">MODULE 03</span><span class="router-mod-name">60fps Motion &amp; 3D</span><span class="router-mod-file">03-motion-and-3d.md</span></div>
+              <div class="router-mod" data-mod-id="m4"><span class="router-mod-id">MODULE 04</span><span class="router-mod-name">Next.js, Astro &amp; Tailwind</span><span class="router-mod-file">04-frontend-frameworks.md</span></div>
+              <div class="router-mod" data-mod-id="m5"><span class="router-mod-id">MODULE 05</span><span class="router-mod-name">APIs, Postgres &amp; Stripe</span><span class="router-mod-file">05-backend-and-databases.md</span></div>
+              <div class="router-mod" data-mod-id="m6"><span class="router-mod-id">MODULE 06</span><span class="router-mod-name">Auth, RLS &amp; OWASP</span><span class="router-mod-file">06-security-and-auth.md</span></div>
+              <div class="router-mod" data-mod-id="m7"><span class="router-mod-id">MODULE 07</span><span class="router-mod-name">SEO, AIO &amp; GEO</span><span class="router-mod-file">07-seo-aio-geo.md</span></div>
+              <div class="router-mod" data-mod-id="m8"><span class="router-mod-id">MODULE 08</span><span class="router-mod-name">Root Debug &amp; Vitals</span><span class="router-mod-file">08-debugging-and-perf.md</span></div>
+              <div class="router-mod" data-mod-id="m9"><span class="router-mod-id">MODULE 09</span><span class="router-mod-name">Playwright &amp; CI/CD</span><span class="router-mod-file">09-testing-and-launch.md</span></div>
+              <div class="router-mod" data-mod-id="m10"><span class="router-mod-id">MODULE 10</span><span class="router-mod-name">Local-First Tools &amp; PWA</span><span class="router-mod-file">10-local-first-web-tools.md</span></div>
+              <div class="router-mod" data-mod-id="m11"><span class="router-mod-id">MODULE 11</span><span class="router-mod-name">Copywriting &amp; i18n</span><span class="router-mod-file">11-copywriting-and-i18n.md</span></div>
+              <div class="router-mod" data-mod-id="m12"><span class="router-mod-id">MODULE 12</span><span class="router-mod-name">Steering Modes</span><span class="router-mod-file">12-routing-and-modes.md</span></div>
             </div>
 
             <div class="router-stats-bar">
               <div>
-                <strong id="gm10-loaded" class="mono" style="color:#38bdf8;font-size:14px;">2 / 8 Playbooks Activated</strong>
+                <strong id="gm10-loaded" class="mono" style="color:#38bdf8;font-size:14px;">3 / 12 Playbooks Activated</strong>
                 <span id="gm10-saved" class="mono" style="margin-left:14px;color:#34d399;font-size:13px;">~75% Context Tokens Saved</span>
               </div>
               <div class="gm-controls-row">
@@ -483,10 +490,10 @@
                   type="button"
                   class="btn btn-hero-light"
                   style="min-height:40px;font-size:13px;"
-                  data-copy-text="npx skills add tanev-design/craft-atlas --skill craft-godmode">
+                  data-copy-text="npx skills add tanev-design/plinta">
                   <span data-copy-status>Copy Install Command</span>
                 </button>
-                <a href="skills/craft-godmode/SKILL.md" target="_blank" class="btn btn-ghost-dark" style="min-height:40px;font-size:13px;">View SKILL.md Source</a>
+                <a href="skills/plinta/SKILL.md" target="_blank" class="btn btn-ghost-dark" style="min-height:40px;font-size:13px;">View SKILL.md Source</a>
               </div>
             </div>
           </div>
@@ -500,16 +507,17 @@
       <div class="footer-meta-bar" style="padding-top:0;">
         <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
         <div style="display:flex;gap:18px;">
-          <a href="/" data-i18n="navAtlas">Atlas</a>
+          <a href="/" data-i18n="navAtlas">Plinta</a>
+          <a href="tools.html" data-i18n="navTools">Tools (44)</a>
+          <a href="history.html" data-i18n="navHistory">History &amp; Art</a>
           <a href="prompts.html" data-i18n="navAiPrompts">AI Prompts</a>
-          <a href="/#encyclopedia" data-i18n="navGlossary">Glossary (550)</a>
-          <a href="roadmap.html" data-i18n="navRoadmap">Roadmap</a>
+          <a href="/#encyclopedia" data-i18n="navGlossary">Glossary (650)</a>
         </div>
       </div>
     </div>
     <div class="footer-wordmark-stage">
       <div class="footer-ember-glow" aria-hidden="true"></div>
-      <a href="#top" class="footer-wordmark" aria-label="Back to top">Craft Atlas</a>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top">Plinta</a>
     </div>
   </footer>
 
@@ -520,6 +528,7 @@
   <script src="js/i18n-locales-b.js" defer></script>
   <script src="js/i18n-locales-c.js" defer></script>
   <script src="js/app.js" defer></script>
+  <script src="js/plinta-shell.js" defer></script>
   <script src="js/godmode.js" defer></script>
 </body>
 </html>

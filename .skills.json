@@ -1,0 +1,16 @@
+{
+  "name": "plinta",
+  "version": "1.0.0",
+  "entry": "skills/plinta/SKILL.md",
+  "skills": [
+    {
+      "name": "plinta",
+      "path": "skills/plinta",
+      "scripts": [
+        "skills/plinta/scripts/route.mjs",
+        "skills/plinta/scripts/gate.mjs",
+        "skills/plinta/scripts/doctor.mjs"
+      ]
+    }
+  ]
+}

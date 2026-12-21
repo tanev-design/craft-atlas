@@ -1,0 +1,20 @@
+{
+  "name": "plinta",
+  "owner": {
+    "name": "tanev-design",
+    "url": "https://github.com/tanev-design"
+  },
+  "metadata": {
+    "description": "Plinta: Universal progressive-disclosure design, architecture, local-first browser tools, and full-stack engineering skill.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "plinta",
+      "source": "./skills/plinta",
+      "description": "Auto-routing full-stack design, art direction, motion, backend, security, SEO/AIO/GEO, and local-first tool engineering skill.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

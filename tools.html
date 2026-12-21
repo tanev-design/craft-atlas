@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+      } catch(e) {}
+    })();
+  </script>
+  <title>Plinta Local Tools OS (44 Browser-Local Studios) | Plinta</title>
+  <meta name="description" content="44 browser-local tools running strictly on your device with zero uploads: Image Studio, Design & CSS, Developer & Code, Privacy & Security, Text & QR, and Business, Utils & Media with Cross-Tool Piping and Shareable URL-Hash Presets.">
+  <meta property="og:title" content="Plinta Local Tools OS: 44 Browser-Local Studios">
+  <meta property="og:description" content="Zero-upload local workbench with smart Drop-Anything auto-routing, Cross-Tool Piping, and shareable URL-hash presets.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/plinta-os.css">
+
+  <style>
+    /* Scoped Plinta Local OS Workspace & Utility Enhancements */
+    .os-shell {
+      padding-top: 76px;
+      min-height: 100vh;
+    }
+
+    .os-sidebar {
+      top: 76px;
+      height: calc(100vh - 76px);
+    }
+
+    .os-side-list {
+      display: grid;
+      gap: 2px;
+    }
+
+    .os-side-cat-block {
+      display: grid;
+      gap: 2px;
+    }
+
+    .os-side-sublist {
+      display: none;
+      padding-left: 10px;
+      margin: 2px 0 6px;
+      border-left: 1px solid var(--hair);
+      gap: 2px;
+    }
+
+    .os-side-cat-block.is-expanded .os-side-sublist {
+      display: grid;
+    }
+
+    .os-side-tool-btn {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12.2px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+    }
+
+    .os-side-tool-btn:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .os-side-tool-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .os-side-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--hair);
+      display: grid;
+      gap: 4px;
+    }
+
+    .os-side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+    }
+
+    .os-side-link:hover {
+      background: var(--surface-alt);
+      color: var(--accent);
+    }
+
+    .os-topbar-left,
+    .os-topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .os-icon-btn {
+      appearance: none;
+      border: 1px solid var(--hair);
+      background: var(--ground);
+      color: var(--ink);
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    .os-icon-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--line-strong);
+    }
+
+    .os-icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .os-icon-btn.is-fav {
+      background: var(--signal-warn-soft);
+      color: var(--signal-warn);
+      border-color: transparent;
+    }
+
+    .os-trust-banner {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--signal-ok-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .os-trust-banner[hidden] {
+      display: none;
+    }
+
+    .os-home-head {
+      display: grid;
+      gap: 8px;
+    }
+
+    .os-home-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .os-home-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 72ch;
+      line-height: 1.55;
+    }
+
+    .os-drop-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .os-drop-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .os-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .os-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .os-filter-input {
+      min-width: 220px;
+      flex: 1 1 240px;
+      max-width: 340px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: var(--font-body);
+    }
+
+    .os-tool-card {
+      position: relative;
+    }
+
+    .os-card-fav {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .os-card-fav:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .os-card-fav.is-fav {
+      color: var(--signal-warn);
+    }
+
+    .os-ws-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .os-ws-title-wrap {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .os-ws-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .os-ws-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .os-btn {
+      appearance: none;
+      border: 1px solid var(--hair);
+      background: var(--surface);
+      color: var(--ink);
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 130ms var(--ease-out), border-color 130ms var(--ease-out), transform 110ms var(--ease-out);
+    }
+
+    .os-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--line-strong);
+    }
+
+    .os-btn:active {
+      transform: scale(0.97);
+    }
+
+    .os-btn-primary {
+      border-color: transparent;
+      background: linear-gradient(180deg, #2b74ff 0%, #1454e6 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(20, 84, 230, 0.45);
+    }
+
+    .os-btn-primary:hover {
+      background: linear-gradient(180deg, #3c82ff 0%, #0e42bd 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .os-btn-danger {
+      border-color: transparent;
+      background: var(--signal-bad-soft);
+      color: var(--signal-bad);
+    }
+
+    .os-btn-danger:hover {
+      background: var(--signal-bad);
+      color: #ffffff;
+    }
+
+    .os-btn-sm {
+      min-height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .os-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .os-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .os-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .os-checker {
+      background-image:
+        linear-gradient(45deg, var(--surface-alt) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--surface-alt) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--surface-alt) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--surface-alt) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    }
+
+    .os-code-out {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--obsidian);
+      color: #eaf2ff;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .os-metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: 8px;
+    }
+
+    .os-metric-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--ring);
+      display: grid;
+      gap: 2px;
+    }
+
+    .os-metric-box span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .os-metric-box strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .os-drop-inline {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--line-strong);
+      background: var(--surface);
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+    }
+
+    .os-drop-inline:hover,
+    .os-drop-inline.is-dragover {
+      border-color: var(--ember);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .os-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+      gap: 8px;
+    }
+
+    .os-swatch-card {
+      border: 1px solid var(--hair);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: var(--ink);
+    }
+
+    .os-swatch-chip {
+      height: 54px;
+      width: 100%;
+      display: block;
+    }
+
+    .os-swatch-meta {
+      padding: 7px 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: grid;
+      gap: 2px;
+    }
+
+    .os-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .os-diff-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border-radius: 4px;
+    }
+
+    .os-diff-add {
+      background: var(--signal-ok-soft);
+      color: var(--signal-ok);
+    }
+
+    .os-diff-del {
+      background: var(--signal-bad-soft);
+      color: var(--signal-bad);
+    }
+
+    .os-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      z-index: 9500;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--obsidian);
+      color: #f3f7fd;
+      box-shadow: 0 12px 32px -10px rgba(6, 11, 20, 0.55);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .os-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile Drawer Mode for Sidebar */
+    @media (max-width: 1024px) {
+      .os-shell.is-mobile-drawer .os-sidebar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        top: 68px;
+        bottom: 66px;
+        width: min(296px, 86vw);
+        height: auto;
+        z-index: 1150;
+        box-shadow: var(--shadow-lift);
+      }
+
+      .os-toast {
+        bottom: 84px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .os-grid-2,
+      .os-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Clean Print Stylesheet for Invoice Builder */
+    @media print {
+      .site-header,
+      .os-sidebar,
+      .os-topbar,
+      .os-trust-banner,
+      .os-ws-header,
+      .tool-pipe-bar,
+      .tool-statusbar,
+      .plinta-mobile-dock,
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0a1220 !important;
+        padding: 0 !important;
+      }
+
+      .os-shell,
+      .os-main,
+      .tool-workspace {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+
+      .print-invoice-sheet {
+        box-shadow: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Plinta Local Tools OS",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "description": "44 browser-local design, image, developer, cryptography, text, QR, business, and audio/video tools running strictly on your device with zero server uploads.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
+
+  <!-- ==================== PLINTA NAVIGATION HEADER ==================== -->
+  <header class="site-header is-scrolled">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="11" width="12" height="3" rx="1" fill="currentColor"/>
+            <rect x="3.5" y="6.8" width="9" height="2.8" rx="0.9" fill="currentColor" opacity="0.9"/>
+            <rect x="5" y="2.6" width="6" height="2.8" rx="0.8" fill="currentColor" opacity="0.78"/>
+          </svg>
+        </span>
+        <span>Plinta</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="tools.html" class="nav-link" aria-current="page">Tools (44)</a></li>
+          <li><a href="history.html" class="nav-link">History &amp; Art</a></li>
+          <li><a href="godmode.html" class="nav-link">God-Mode</a></li>
+          <li><a href="prompts.html" class="nav-link">AI Prompts</a></li>
+          <li><a href="index.html#encyclopedia" class="nav-link">Glossary (650)</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"></span>
+            <span id="lang-trigger-name">English</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- ==================== PLINTA LOCAL TOOLS OS APP-SHELL ==================== -->
+  <main id="main-content">
+    <div id="os-shell" class="os-shell">
+      <!-- LEFT COLLAPSIBLE SIDEBAR -->
+      <aside id="os-sidebar" class="os-sidebar" aria-label="Local Tools Navigation">
+        <button type="button" class="os-side-search" data-open-cmdk>
+          <span>Search all 44 tools</span>
+          <span class="cmdk-kbd">Ctrl+K</span>
+        </button>
+
+        <div class="os-side-group-title">Workspace</div>
+        <div class="os-side-list">
+          <button type="button" class="os-side-btn is-active" data-side-view="home">
+            <span>Dashboard</span>
+            <span class="os-cat-count">44</span>
+          </button>
+          <button type="button" class="os-side-btn" data-side-view="favorites">
+            <span>Favorites ★</span>
+            <span id="os-fav-count" class="os-cat-count">0</span>
+          </button>
+          <button type="button" class="os-side-btn" data-side-view="recent">
+            <span>Recent</span>
+            <span id="os-recent-count" class="os-cat-count">0</span>
+          </button>
+        </div>
+
+        <div class="os-side-group-title">Categories</div>
+        <div id="os-sidebar-cats" class="os-side-list">
+          <button type="button" class="os-side-btn is-active" data-side-cat="all">
+            <span>All 44 Tools</span>
+            <span class="os-cat-count">44</span>
+          </button>
+
+          <div class="os-side-cat-block" data-cat-block="image">
+            <button type="button" class="os-side-btn" data-side-cat="image">
+              <span>Image Studio</span>
+              <span class="os-cat-count">10</span>
+            </button>
+            <div class="os-side-sublist" data-cat-tools="image"></div>
+          </div>
+
+          <div class="os-side-cat-block" data-cat-block="design">
+            <button type="button" class="os-side-btn" data-side-cat="design">
+              <span>Design &amp; CSS</span>
+              <span class="os-cat-count">10</span>
+            </button>
+            <div class="os-side-sublist" data-cat-tools="design"></div>
+          </div>
+
+          <div class="os-side-cat-block" data-cat-block="dev">
+            <button type="button" class="os-side-btn" data-side-cat="dev">
+              <span>Developer &amp; Code</span>
+              <span class="os-cat-count">9</span>
+            </button>
+            <div class="os-side-sublist" data-cat-tools="dev"></div>
+          </div>
+
+          <div class="os-side-cat-block" data-cat-block="security">
+            <button type="button" class="os-side-btn" data-side-cat="security">
+              <span>Privacy &amp; Security</span>
+              <span class="os-cat-count">5</span>
+            </button>
+            <div class="os-side-sublist" data-cat-tools="security"></div>
+          </div>
+
+          <div class="os-side-cat-block" data-cat-block="text">
+            <button type="button" class="os-side-btn" data-side-cat="text">
+              <span>Text &amp; QR</span>
+              <span class="os-cat-count">5</span>
+            </button>
+            <div class="os-side-sublist" data-cat-tools="text"></div>
+          </div>
+
+          <div class="os-side-cat-block" data-cat-block="biz">
+            <button type="button" class="os-side-btn" data-side-cat="biz">
+              <span>Business, Utils &amp; Media</span>
+              <span class="os-cat-count">5</span>
+            </button>
+            <div class="os-side-sublist" data-cat-tools="biz"></div>
+          </div>
+        </div>
+
+        <div class="os-side-footer">
+          <button type="button" class="os-side-link" data-open-tool="sec-privacy">
+            <span>Privacy Center</span>
+            <span class="os-cat-count">Local</span>
+          </button>
+          <button type="button" class="os-side-link" data-install-pwa id="os-install-pwa-btn" style="display:none;">
+            <span>Install PWA</span>
+            <span class="os-cat-count">Offline</span>
+          </button>
+          <a href="godmode.html#skill-router" class="os-side-link">
+            <span>Plinta AI Skill</span>
+            <span class="os-cat-count">CLI</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN WORKSPACE COLUMN -->
+      <section class="os-main" aria-label="Plinta Tools Main Workspace">
+        <!-- Top Utility Bar -->
+        <div class="os-topbar">
+          <div class="os-topbar-left">
+            <button type="button" id="os-sidebar-toggle" class="os-icon-btn" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle Sidebar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="9" y1="3" x2="9" y2="21"/>
+              </svg>
+            </button>
+            <div id="os-breadcrumb" class="os-crumb">Dashboard</div>
+          </div>
+
+          <div class="os-topbar-right">
+            <button type="button" id="os-fav-toggle" class="os-icon-btn" hidden aria-pressed="false" title="Toggle Favorite">
+              <span id="os-fav-star">☆</span>
+              <span>Favorite</span>
+            </button>
+
+            <button type="button" id="os-share-preset" class="os-icon-btn" hidden title="Copy Shareable URL-Hash Preset">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span>Copy Share Preset URL</span>
+            </button>
+
+            <button type="button" id="os-trust-pill" class="local-trust-pill" aria-expanded="false" aria-controls="os-trust-banner">
+              <span class="local-trust-dot" aria-hidden="true"></span>
+              <span>Local · Zero Upload</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Honest Zero-Upload Local Explanation Banner -->
+        <div id="os-trust-banner" class="os-trust-banner" hidden>
+          <div>
+            <strong>100% Client-Side Execution:</strong> Every image, font, JSON payload, password, AES-256-GCM cipher, audio tone, and invoice runs inside your browser's own Canvas, Web Crypto, and Web Audio APIs. Zero bytes are transmitted to any external server. You can turn off Wi-Fi and keep working.
+          </div>
+          <div class="os-row">
+            <button type="button" class="os-btn os-btn-sm" data-open-tool="sec-privacy">Inspect Privacy Center</button>
+            <button type="button" id="os-trust-close" class="os-btn os-btn-sm">Hide</button>
+          </div>
+        </div>
+
+        <!-- ==================== DASHBOARD HOME VIEW ==================== -->
+        <div id="os-home-view" style="display:grid;gap:20px;">
+          <div class="os-home-head">
+            <h1 class="os-home-title">Plinta Local OS: 44 tools running strictly in your browser</h1>
+            <p class="os-home-sub">Zero sign-ups, zero server uploads, instant Cross-Tool Piping ("Send output to..."), and shareable URL-hash presets. Drop any file below or pick a studio to launch immediately.</p>
+          </div>
+
+          <!-- Universal Drop-Anything Smart Auto-Router -->
+          <div id="os-universal-drop" class="os-dropzone" role="button" tabindex="0" aria-label="Drop any image, SVG, JSON, CSV, Markdown, audio, video, or font file to open the matching tool">
+            <input type="file" id="os-universal-file" hidden accept="image/*,.svg,.json,.csv,.md,.markdown,.txt,audio/*,video/*,.woff2,.woff,.ttf,.otf">
+            <p class="os-drop-title">Drop Anything Here, Click to Browse, or Press Ctrl+V to Paste</p>
+            <p class="os-drop-sub">Smart Auto-Router detects your file or clipboard format and opens the right studio with your asset already loaded.</p>
+            <div class="os-drop-chips" aria-hidden="true">
+              <span>PNG / JPG / WebP -> Image Studio</span>
+              <span>SVG -> SVG Optimizer</span>
+              <span>JSON / CSV -> JSON Studio</span>
+              <span>Markdown -> MD Editor</span>
+              <span>WOFF2 / TTF -> Font Tester</span>
+              <span>Audio / Video -> Media Studio</span>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills + Live Search -->
+          <div class="os-filter-bar">
+            <div id="os-cat-pills" class="os-cat-pills" role="group" aria-label="Filter tools by category">
+              <button type="button" class="seg-btn is-active" data-pill-cat="all" aria-pressed="true">All (44)</button>
+              <button type="button" class="seg-btn" data-pill-cat="image" aria-pressed="false">Image Studio (10)</button>
+              <button type="button" class="seg-btn" data-pill-cat="design" aria-pressed="false">Design &amp; CSS (10)</button>
+              <button type="button" class="seg-btn" data-pill-cat="dev" aria-pressed="false">Developer &amp; Code (9)</button>
+              <button type="button" class="seg-btn" data-pill-cat="security" aria-pressed="false">Privacy &amp; Security (5)</button>
+              <button type="button" class="seg-btn" data-pill-cat="text" aria-pressed="false">Text &amp; QR (5)</button>
+              <button type="button" class="seg-btn" data-pill-cat="biz" aria-pressed="false">Business, Utils &amp; Media (5)</button>
+            </div>
+            <input type="search" id="os-filter-input" class="os-filter-input" placeholder="Filter 44 tools by name or keyword..." aria-label="Filter 44 tools">
+          </div>
+
+          <!-- Responsive 44-Tool Cards Grid -->
+          <div id="os-tools-grid" class="os-tools-grid"></div>
+        </div>
+
+        <!-- ==================== ACTIVE TOOL WORKSPACE VIEW ==================== -->
+        <div id="os-workspace-view" hidden>
+          <div class="tool-workspace">
+            <div class="os-ws-header">
+              <div class="os-ws-title-wrap">
+                <div class="os-row">
+                  <button type="button" id="os-back-home" class="os-btn os-btn-sm">&larr; All 44 Tools</button>
+                  <span id="os-ws-cat-badge" class="os-tool-badge">Studio</span>
+                </div>
+                <h2 id="os-ws-title" class="os-ws-title">Tool Title</h2>
+                <p id="os-ws-desc" class="os-ws-desc">Tool description</p>
+              </div>
+              <div id="os-ws-actions" class="os-row"></div>
+            </div>
+
+            <!-- Active Tool Interactive Surface -->
+            <div id="os-tool-mount"></div>
+
+            <!-- Cross-Tool Pipe Bar -->
+            <div id="os-pipe-bar" class="tool-pipe-bar" hidden>
+              <strong>Send Output To:</strong>
+              <div id="os-pipe-buttons" class="os-row"></div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="tool-statusbar">
+              <span id="os-status-text">Ready · Runs locally in your browser, nothing uploaded</span>
+              <span id="os-status-meta">100% Client-Side</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="os-toast" class="os-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/flags-and-icons.js" defer></script>
+  <script src="js/i18n-ui.js" defer></script>
+  <script src="js/i18n-locales-a.js" defer></script>
+  <script src="js/i18n-locales-b.js" defer></script>
+  <script src="js/i18n-locales-c.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/plinta-shell.js" defer></script>
+  <script src="js/tools-engine.js" defer></script>
+</body>
+</html>
