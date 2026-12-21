@@ -593,51 +593,56 @@
 /* ---------- 4. DESIGN HISTORY MUSEUM & FINE ART STUDIO ---------- */
 .history-hero-art {
   width: 100%;
-  max-height: 380px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 20px;
-  box-shadow: var(--shadow-lift);
+  border-radius: 16px;
   margin-top: 24px;
+  display: block;
 }
 
 .era-timeline {
   display: grid;
-  gap: 24px;
+  gap: 28px;
 }
 
 .era-card {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 6px;
-  padding: 6px;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
   background: var(--surface);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
+  overflow: hidden;
   scroll-margin-top: 90px;
 }
 
 .era-visual-col {
   position: relative;
-  border-radius: 18px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
   overflow: hidden;
-  min-height: 290px;
   background: #060b14;
+  border-bottom: 1px solid var(--hair);
 }
 
 .era-visual-col img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
 .era-visual-badge {
   position: absolute;
-  left: 14px;
-  bottom: 14px;
+  left: 16px;
+  bottom: 16px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(6, 11, 20, 0.78);
+  background: rgba(6, 11, 20, 0.80);
   backdrop-filter: blur(8px);
   color: #f3f7fd;
   font-family: var(--font-mono);
@@ -645,10 +650,24 @@
 }
 
 .era-body {
-  padding: clamp(20px, 3vw, 30px);
+  padding: clamp(22px, 3vw, 32px);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
+}
+
+.era-body-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(20px, 3vw, 34px);
+  align-items: start;
+}
+
+.era-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
 .era-swatches {
@@ -726,7 +745,7 @@
     display: none;
   }
   .tool-split,
-  .era-card {
+  .era-body-grid {
     grid-template-columns: 1fr;
   }
 }

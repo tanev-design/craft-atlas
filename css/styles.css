@@ -532,6 +532,7 @@ html[data-theme="dark"] .hero-atmosphere.hero-compact {
 
 .plinta-hero-frame {
   width: 100%;
+  max-width: 980px;
   margin: clamp(32px, 4.5vw, 48px) 0 0;
   border-radius: 16px;
   overflow: hidden;
@@ -543,7 +544,7 @@ html[data-theme="dark"] .hero-atmosphere.hero-compact {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 440px;
+  max-height: none;
   object-fit: cover;
   aspect-ratio: 16 / 9;
 }

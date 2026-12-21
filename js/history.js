@@ -1582,8 +1582,8 @@
                 <img
                   src="${escapeHtml(imgSrc)}"
                   alt="${escapeHtml(era.name)} architectural and material craft study (${escapeHtml(era.origin)})"
-                  width="800"
-                  height="600"
+                  width="1344"
+                  height="756"
                   loading="lazy"
                   decoding="async"
                 >
@@ -1600,66 +1600,69 @@
                   <span class="era-domain-pill">${escapeHtml(domainLabel)}</span>
                 </div>
 
-                <h3 class="era-title">${escapeHtml(era.name)}</h3>
-
-                <p class="term-eli5"><strong>3-SECOND ELI5:</strong> ${escapeHtml(era.eli5)}</p>
-
-                <p class="era-story">${escapeHtml(era.birthStory)}</p>
-
-                <div>
-                  <span class="studio-sub-label">Color DNA Swatches (1-Click Copy HEX)</span>
-                  <div class="era-swatches">
-                    ${palette
-                      .map(
-                        (hex) => `
-                        <button type="button" class="era-swatch" data-copy-hex="${escapeHtml(hex)}" aria-label="Copy color ${escapeHtml(hex)}">
-                          <span class="era-swatch-dot" style="background:${escapeHtml(hex)};" aria-hidden="true"></span>
-                          <span class="era-swatch-code">${escapeHtml(hex)}</span>
-                        </button>`
-                      )
-                      .join("")}
+                <div class="era-body-grid">
+                  <div class="era-col">
+                    <h3 class="era-title">${escapeHtml(era.name)}</h3>
+                    <p class="term-eli5"><strong>3-SECOND ELI5:</strong> ${escapeHtml(era.eli5)}</p>
+                    <p class="era-story">${escapeHtml(era.birthStory)}</p>
+                    <div class="era-modern-box">
+                      <strong>Modern UI Translation</strong>
+                      <span>${escapeHtml(era.modernUiLesson)}</span>
+                    </div>
                   </div>
-                </div>
 
-                <div class="era-dna-grid">
-                  <div class="era-dna-cell">
-                    <strong>Geometry</strong>
-                    <span>${escapeHtml(era.visualDna && era.visualDna.geometry)}</span>
+                  <div class="era-col">
+                    <div>
+                      <span class="studio-sub-label">Color DNA Swatches (1-Click Copy HEX)</span>
+                      <div class="era-swatches">
+                        ${palette
+                          .map(
+                            (hex) => `
+                            <button type="button" class="era-swatch" data-copy-hex="${escapeHtml(hex)}" aria-label="Copy color ${escapeHtml(hex)}">
+                              <span class="era-swatch-dot" style="background:${escapeHtml(hex)};" aria-hidden="true"></span>
+                              <span class="era-swatch-code">${escapeHtml(hex)}</span>
+                            </button>`
+                          )
+                          .join("")}
+                      </div>
+                    </div>
+
+                    <div class="era-dna-grid">
+                      <div class="era-dna-cell">
+                        <strong>Geometry</strong>
+                        <span>${escapeHtml(era.visualDna && era.visualDna.geometry)}</span>
+                      </div>
+                      <div class="era-dna-cell">
+                        <strong>Typography</strong>
+                        <span>${escapeHtml(era.visualDna && era.visualDna.typography)}</span>
+                      </div>
+                      <div class="era-dna-cell">
+                        <strong>Materials</strong>
+                        <span>${escapeHtml(era.visualDna && era.visualDna.materials)}</span>
+                      </div>
+                    </div>
+
+                    <div class="era-rules-block">
+                      <span class="studio-sub-label">Core Craft Rules</span>
+                      <ul class="era-rules-list">
+                        ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+                      </ul>
+                    </div>
+
+                    <div class="era-prompt-footer">
+                      <button type="button" class="copy-prompt-btn" data-copy-era-prompt="${escapeHtml(era.id)}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        <span>Copy Art-Direction AI Prompt</span>
+                      </button>
+
+                      <details class="era-prompt-preview">
+                        <summary>Inspect AI Art-Direction Prompt</summary>
+                        <pre>${escapeHtml(era.aiPromptSnippet)}</pre>
+                      </details>
+                    </div>
                   </div>
-                  <div class="era-dna-cell">
-                    <strong>Typography</strong>
-                    <span>${escapeHtml(era.visualDna && era.visualDna.typography)}</span>
-                  </div>
-                  <div class="era-dna-cell">
-                    <strong>Materials</strong>
-                    <span>${escapeHtml(era.visualDna && era.visualDna.materials)}</span>
-                  </div>
-                </div>
-
-                <div class="era-rules-block">
-                  <span class="studio-sub-label">Core Craft Rules</span>
-                  <ul class="era-rules-list">
-                    ${rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
-                  </ul>
-                </div>
-
-                <div class="era-modern-box">
-                  <strong>Modern UI Translation</strong>
-                  <span>${escapeHtml(era.modernUiLesson)}</span>
-                </div>
-
-                <div class="era-prompt-footer">
-                  <button type="button" class="copy-prompt-btn" data-copy-era-prompt="${escapeHtml(era.id)}">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                    </svg>
-                    <span>Copy Art-Direction AI Prompt</span>
-                  </button>
-
-                  <details class="era-prompt-preview">
-                    <summary>Inspect AI Art-Direction Prompt</summary>
-                    <pre>${escapeHtml(era.aiPromptSnippet)}</pre>
-                  </details>
                 </div>
               </div>
             </article>`;
