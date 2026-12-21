@@ -12,7 +12,7 @@
           t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         var d = document.documentElement;
-        d.classList.add("no-theme-anim");
+        d.classList.add("no-theme-anim", "plinta-font-wait");
         d.setAttribute("data-theme", t);
         d.style.colorScheme = t;
         var l = localStorage.getItem("craftAtlasLangV4") || "en";
@@ -21,8 +21,13 @@
         d.setAttribute("data-dual", l === "bg" ? "true" : "false");
         if (l !== "en") {
           d.classList.add("plinta-i18n-hold");
-          setTimeout(function(){ d.classList.remove("plinta-i18n-hold"); }, 250);
+          setTimeout(function(){ d.classList.remove("plinta-i18n-hold"); }, 220);
         }
+        var releaseFonts = function(){ d.classList.remove("plinta-font-wait"); };
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function(){ requestAnimationFrame(releaseFonts); });
+        }
+        setTimeout(releaseFonts, 180);
       } catch(e) {}
     })();
   </script>

@@ -1,5 +1,5 @@
-/* Plinta Offline-Ready Service Worker (Network-First for HTML/CSS/JS, Cache-First for Immutable Fonts) */
-const CACHE_NAME = "plinta-os-v2";
+/* Plinta Offline-Ready Service Worker (v3: Cache-First for immutable fonts & fonts.css, Network-First for pages/code) */
+const CACHE_NAME = "plinta-os-v3";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "/roadmap.html",
   "/favicon.svg",
   "/manifest.webmanifest",
+  "/css/fonts.css",
   "/fonts/golos-text-latin.woff2",
   "/fonts/golos-text-cyrillic.woff2",
   "/fonts/jetbrains-mono-latin.woff2"
@@ -36,8 +37,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Immutable WOFF2 fonts: Cache-First so reloads NEVER re-fetch or blink fonts
-  if (url.pathname.endsWith(".woff2")) {
+  // Immutable WOFF2 fonts & fonts.css: Cache-First so reloads NEVER wait or swap fonts
+  if (url.pathname.endsWith(".woff2") || url.pathname === "/css/fonts.css") {
     event.respondWith(
       caches.match(event.request).then((cached) =>
         cached ||

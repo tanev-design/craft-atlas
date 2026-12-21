@@ -47,7 +47,7 @@ const server = http.createServer((req, res) => {
   }
   const ext = path.extname(file).toLowerCase();
   let cache = "no-cache";
-  if (ext === ".woff2") cache = "public, max-age=31536000, immutable";
+  if (ext === ".woff2" || path.basename(file) === "fonts.css") cache = "public, max-age=31536000, immutable";
   else if (ext === ".jpg" || ext === ".png" || ext === ".webp" || ext === ".svg") cache = "public, max-age=86400";
 
   res.writeHead(found ? 200 : 404, {
