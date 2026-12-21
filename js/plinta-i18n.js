@@ -356,7 +356,7 @@ window.CRAFT_I18N = {
     faq6A: "Yes. Every step focuses on universal web engineering craft: tokens, concentric layout, Core Web Vitals, accessibility, connected Schema, and HTTP security headers across any stack.",
 
     /* Resources & Footer */
-    resourcesTitle: "34 Official Docs, Design Systems & Open Standards",
+    resourcesTitle: "36 Official Docs, Design Systems & Open Standards",
     resourcesSub: "Primary documentation from Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare, and W3C.",
     supportTitle: "Build & ship better sites for free",
     supportDesc: "Open-source visual craft education for modern AI web designers. Explore all 30 production prompts, track your 7-phase roadmap, or star on GitHub.",
@@ -728,7 +728,7 @@ window.CRAFT_I18N = {
     faq6Q: "Работят ли промптовете с React, Next.js или чист HTML?",
     faq6A: "Да. Всяка стъпка обхваща универсални уеб стандарти: токени, концентрично рамкиране, Core Web Vitals, достъпност, Schema и HTTP сигурност за всеки стек.",
 
-    resourcesTitle: "34 официални документации, дизайн системи и стандарти",
+    resourcesTitle: "36 официални документации, дизайн системи и стандарти",
     resourcesSub: "Първична документация от Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare и W3C.",
     supportTitle: "Създавай и пускай по-добри сайтове безплатно",
     supportDesc: "Отворен визуален проект за модерни AI уеб дизайнери. Разгледай 30-те продукционни промпта, следвай 7-фазовия план или остави звезда в GitHub.",
@@ -1125,7 +1125,7 @@ window.CRAFT_I18N = {
       faq6A: "Ja. Jeder Schritt vermittelt universelles Web-Handwerk: Tokens, konzentrisches Layout, Core Web Vitals, Barrierefreiheit, verknüpftes Schema und HTTP-Sicherheitsheader für jeden Stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 offizielle Dokumentationen, Designsysteme & offene Standards",
+      resourcesTitle: "36 offizielle Dokumentationen, Designsysteme & offene Standards",
       resourcesSub: "Primärdokumentation von Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare und W3C.",
       supportTitle: "Bessere Websites kostenlos bauen & launchen",
       supportDesc: "Open-Source-Wissen zu visuellem Handwerk für moderne KI-Webdesigner. Entdecke alle 30 Produktions-Prompts, verfolge den 7-Phasen-Lernplan oder vergib einen Stern auf GitHub.",
@@ -1673,7 +1673,7 @@ window.CRAFT_I18N = {
       faq6A: "Sí. Cada paso se centra en ingeniería web universal: tokens, diseño concéntrico, Core Web Vitals, accesibilidad, Schema conectado y cabeceras HTTP de seguridad válidas para cualquier stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 documentaciones oficiales, sistemas de diseño y estándares",
+      resourcesTitle: "36 documentaciones oficiales, sistemas de diseño y estándares",
       resourcesSub: "Documentación primaria de Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare y W3C.",
       supportTitle: "Diseña y publica mejores sitios gratis",
       supportDesc: "Formación visual de código abierto para diseñadores web modernos con IA. Explora los 30 prompts de producción, sigue el plan de 7 fases o deja una estrella en GitHub.",
@@ -2221,7 +2221,7 @@ window.CRAFT_I18N = {
       faq6A: "Oui. Chaque étape repose sur des fondamentaux universels du web : tokens, mise en page concentrique, Core Web Vitals, accessibilité, Schema relié et en-têtes HTTP de sécurité adaptés à toute stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 documentations officielles, design systems & standards ouverts",
+      resourcesTitle: "36 documentations officielles, design systems & standards ouverts",
       resourcesSub: "Documentation officielle d'Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare et du W3C.",
       supportTitle: "Concevez et lancez de meilleurs sites gratuitement",
       supportDesc: "Ressource visuelle open source pour les designers web modernes assistés par IA. Explorez les 30 prompts de production, suivez le plan en 7 phases ou ajoutez une étoile sur GitHub.",
@@ -2769,7 +2769,7 @@ window.CRAFT_I18N = {
       faq6A: "Sì. Ogni passo riguarda principi universali di ingegneria web: token, layout concentrico, Core Web Vitals, accessibilità, Schema collegato e header HTTP di sicurezza per qualsiasi stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 documentazioni ufficiali, design system & standard aperti",
+      resourcesTitle: "36 documentazioni ufficiali, design system & standard aperti",
       resourcesSub: "Documentazione primaria di Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare e W3C.",
       supportTitle: "Progetta e pubblica siti migliori gratis",
       supportDesc: "Formazione visiva open source per moderni web designer IA. Esplora tutti i 30 prompt di produzione, segui il percorso in 7 fasi o lascia una stella su GitHub.",
@@ -3331,7 +3331,7 @@ window.CRAFT_I18N = {
       faq6A: "Sim. Cada etapa foca nos fundamentos universais de engenharia web: tokens, layout concêntrico, Core Web Vitals, acessibilidade, Schema conectado e cabeçalhos de segurança HTTP em qualquer stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 documentações oficiais, design systems e padrões abertos",
+      resourcesTitle: "36 documentações oficiais, design systems e padrões abertos",
       resourcesSub: "Documentação primária de Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare e W3C.",
       supportTitle: "Crie e publique sites melhores gratuitamente",
       supportDesc: "Educação visual aberta sobre ofício web para designers modernos com IA. Explore os 30 prompts de produção, acompanhe o roteiro de 7 fases ou dê uma estrela no GitHub.",
@@ -3877,7 +3877,7 @@ window.CRAFT_I18N = {
       faq6A: "Ja. Elke stap richt zich op universeel webvakmanschap: tokens, concentrische layouts, Core Web Vitals, toegankelijkheid, gekoppeld Schema en HTTP-beveiligingsheaders voor elke stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 officiële documentaties, design systems en open standaarden",
+      resourcesTitle: "36 officiële documentaties, design systems en open standaarden",
       resourcesSub: "Primaire documentatie van Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare en W3C.",
       supportTitle: "Bouw en lanceer betere sites helemaal gratis",
       supportDesc: "Open-source visuele vakopleiding voor moderne AI-webdesigners. Verken alle 30 productieprompts, volg je 7-fasenplan of geef een ster op GitHub.",
@@ -4423,7 +4423,7 @@ window.CRAFT_I18N = {
       faq6A: "Tak. Każdy krok skupia się na uniwersalnym rzemiośle webowym: tokenach, koncentrycznym układzie, Core Web Vitals, dostępności, powiązanej Schemie i nagłówkach HTTP w dowolnym stacku.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 oficjalne dokumentacje, systemy projektowe i otwarte standardy",
+      resourcesTitle: "36 oficjalne dokumentacje, systemy projektowe i otwarte standardy",
       resourcesSub: "Dokumentacja źródłowa od Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare i W3C.",
       supportTitle: "Twórz i publikuj lepsze strony za darmo",
       supportDesc: "Otwarta edukacja wizualna dla nowoczesnych projektantów stron AI. Przejrzyj wszystkie 30 promptów produkcyjnych, realizuj 7-etapowy plan lub zostaw gwiazdkę na GitHubie.",
@@ -4969,7 +4969,7 @@ window.CRAFT_I18N = {
       faq6A: "Evet. Her adım; tokenlar, eş merkezli yerleşim, Core Web Vitals, erişilebilirlik, bağlı Schema ve HTTP güvenlik başlıkları gibi evrensel web mühendisliği zanaatına odaklanır.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 Resmi Dokümantasyon, Tasarım Sistemi ve Açık Standart",
+      resourcesTitle: "36 Resmi Dokümantasyon, Tasarım Sistemi ve Açık Standart",
       resourcesSub: "Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare ve W3C birincil kaynakları.",
       supportTitle: "Daha iyi siteleri ücretsiz kurun ve yayınlayın",
       supportDesc: "Modern AI web tasarımcıları için açık kaynaklı görsel zanaat eğitimi. 30 prodüksiyon istemini keşfedin, 7 aşamalı yol haritanızı izleyin veya GitHub'da yıldız verin.",
@@ -5527,7 +5527,7 @@ window.CRAFT_I18N = {
       faq6A: "Ναι. Κάθε βήμα εστιάζει σε καθολικά πρότυπα web μηχανικής: tokens, ομόκεντρη διάταξη, Core Web Vitals, προσβασιμότητα, συνδεδεμένο Schema και κεφαλίδες ασφαλείας HTTP σε κάθε stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 Επίσημες Τεκμηριώσεις, Συστήματα Σχεδιασμού & Ανοιχτά Πρότυπα",
+      resourcesTitle: "36 Επίσημες Τεκμηριώσεις, Συστήματα Σχεδιασμού & Ανοιχτά Πρότυπα",
       resourcesSub: "Πρωτογενής τεκμηρίωση από Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare και W3C.",
       supportTitle: "Δημιουργήστε & δημοσιεύστε καλύτερα sites δωρεάν",
       supportDesc: "Ανοιχτή εκπαίδευση οπτικής δεξιοτεχνίας για σύγχρονους AI web designers. Εξερευνήστε τα 30 prompts παραγωγής, ακολουθήστε το πλάνο 7 φάσεων ή δώστε αστέρι στο GitHub.",
@@ -6073,7 +6073,7 @@ window.CRAFT_I18N = {
       faq6A: "Da. Fiecare pas vizează inginerie web universală: tokeni, încadrare concentrică, Core Web Vitals, accesibilitate, Schema conectată și anteturi de securitate HTTP pe orice stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 de Documentații Oficiale, Sisteme de Design & Standarde Deschise",
+      resourcesTitle: "36 de Documentații Oficiale, Sisteme de Design & Standarde Deschise",
       resourcesSub: "Documentație primară de la Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare și W3C.",
       supportTitle: "Construiește și lansează site-uri mai bune gratuit",
       supportDesc: "Educație vizuală open-source pentru web designeri AI moderni. Explorează toate cele 30 de prompturi de producție, urmărește planul în 7 faze sau oferă o stea pe GitHub.",
@@ -6619,7 +6619,7 @@ window.CRAFT_I18N = {
       faq6A: "Так. Кожен крок фокусується на універсальній веб-інженерії: токенах, концентричній верстці, Core Web Vitals, доступності, зв’язаній Schema та заголовках безпеки HTTP для будь-якого стеку.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 офіційні документації, дизайн-системи та відкриті стандарти",
+      resourcesTitle: "36 офіційні документації, дизайн-системи та відкриті стандарти",
       resourcesSub: "Першоджерела документації від Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare та W3C.",
       supportTitle: "Створюйте й запускайте кращі сайти безкоштовно",
       supportDesc: "Відкрита візуальна освіта для сучасних AI веб-дизайнерів. Досліджуйте всі 30 продакшн-промптів, проходьте 7-фазну дорожню карту або поставте зірку на GitHub.",
@@ -7165,7 +7165,7 @@ window.CRAFT_I18N = {
       faq6A: "はい。各ステップはトークン、同心円レイアウト、Core Web Vitals、アクセシビリティ、連結Schema、HTTPセキュリティヘッダーなど、あらゆる技術スタックに共通するWeb工学の基本に基づいています。",
 
       /* Resources & Footer */
-      resourcesTitle: "34の公式ドキュメント・デザインシステム・公開標準",
+      resourcesTitle: "36の公式ドキュメント・デザインシステム・公開標準",
       resourcesSub: "Apple、Google、Stripe、Shopify、Next.js、GSAP、Tailwind CSS、Three.js、Supabase、Vercel、Cloudflare、W3C の一次ドキュメント。",
       supportTitle: "より優れたサイトを無料で設計・公開しよう",
       supportDesc: "現代のAI Webデザイナーのためのオープンソース・ビジュアル教材。30の本番プロンプトや7フェーズのロードマップを活用し、気に入ったらGitHubでスターをお願いします。",

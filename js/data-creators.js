@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CRAFT ATLAS — 34 OFFICIAL DOCUMENTATION, DESIGN SYSTEM & OPEN STANDARD HUBS
+   PLINTA — 36 OFFICIAL DOCUMENTATION, DESIGN SYSTEM & OPEN STANDARD HUBS
    Strictly official engineering docs, big-tech design systems & open standards
    (Zero personal/influencer names).
    ========================================================================== */
@@ -47,5 +47,7 @@ window.CRAFT_FREE_DOCS = [
   { name: "Supabase Docs", url: "https://supabase.com/docs", topic: "Postgres Auth & Row Level Security (RLS)" },
   { name: "Resend Docs", url: "https://resend.com/docs", topic: "Transactional Email & React Email" },
   { name: "Playwright Docs", url: "https://playwright.dev/docs/intro", topic: "E2E & Visual Regression Testing" },
-  { name: "Squoosh Optimizer", url: "https://squoosh.app/", topic: "Free AVIF & WebP Image Compression" }
+  { name: "Squoosh Optimizer", url: "https://squoosh.app/", topic: "Free AVIF & WebP Image Compression" },
+  { name: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", topic: "Web Application Security Standard" },
+  { name: "PostgreSQL Docs", url: "https://www.postgresql.org/docs/", topic: "Indexes, ACID, Queries & RLS" }
 ];

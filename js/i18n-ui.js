@@ -353,7 +353,7 @@ window.CRAFT_I18N = {
     faq6A: "Yes. Every step focuses on universal web engineering craft: tokens, concentric layout, Core Web Vitals, accessibility, connected Schema, and HTTP security headers across any stack.",
 
     /* Resources & Footer */
-    resourcesTitle: "34 Official Docs, Design Systems & Open Standards",
+    resourcesTitle: "36 Official Docs, Design Systems & Open Standards",
     resourcesSub: "Primary documentation from Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare, and W3C.",
     supportTitle: "Build & ship better sites for free",
     supportDesc: "Open-source visual craft education for modern AI web designers. Explore all 30 production prompts, track your 7-phase roadmap, or star on GitHub.",
@@ -725,7 +725,7 @@ window.CRAFT_I18N = {
     faq6Q: "Работят ли промптовете с React, Next.js или чист HTML?",
     faq6A: "Да. Всяка стъпка обхваща универсални уеб стандарти: токени, концентрично рамкиране, Core Web Vitals, достъпност, Schema и HTTP сигурност за всеки стек.",
 
-    resourcesTitle: "34 официални документации, дизайн системи и стандарти",
+    resourcesTitle: "36 официални документации, дизайн системи и стандарти",
     resourcesSub: "Първична документация от Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare и W3C.",
     supportTitle: "Създавай и пускай по-добри сайтове безплатно",
     supportDesc: "Отворен визуален проект за модерни AI уеб дизайнери. Разгледай 30-те продукционни промпта, следвай 7-фазовия план или остави звезда в GitHub.",

@@ -335,7 +335,7 @@
       faq6A: "Ναι. Κάθε βήμα εστιάζει σε καθολικά πρότυπα web μηχανικής: tokens, ομόκεντρη διάταξη, Core Web Vitals, προσβασιμότητα, συνδεδεμένο Schema και κεφαλίδες ασφαλείας HTTP σε κάθε stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 Επίσημες Τεκμηριώσεις, Συστήματα Σχεδιασμού & Ανοιχτά Πρότυπα",
+      resourcesTitle: "36 Επίσημες Τεκμηριώσεις, Συστήματα Σχεδιασμού & Ανοιχτά Πρότυπα",
       resourcesSub: "Πρωτογενής τεκμηρίωση από Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare και W3C.",
       supportTitle: "Δημιουργήστε & δημοσιεύστε καλύτερα sites δωρεάν",
       supportDesc: "Ανοιχτή εκπαίδευση οπτικής δεξιοτεχνίας για σύγχρονους AI web designers. Εξερευνήστε τα 30 prompts παραγωγής, ακολουθήστε το πλάνο 7 φάσεων ή δώστε αστέρι στο GitHub.",
@@ -881,7 +881,7 @@
       faq6A: "Da. Fiecare pas vizează inginerie web universală: tokeni, încadrare concentrică, Core Web Vitals, accesibilitate, Schema conectată și anteturi de securitate HTTP pe orice stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 de Documentații Oficiale, Sisteme de Design & Standarde Deschise",
+      resourcesTitle: "36 de Documentații Oficiale, Sisteme de Design & Standarde Deschise",
       resourcesSub: "Documentație primară de la Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare și W3C.",
       supportTitle: "Construiește și lansează site-uri mai bune gratuit",
       supportDesc: "Educație vizuală open-source pentru web designeri AI moderni. Explorează toate cele 30 de prompturi de producție, urmărește planul în 7 faze sau oferă o stea pe GitHub.",
@@ -1427,7 +1427,7 @@
       faq6A: "Так. Кожен крок фокусується на універсальній веб-інженерії: токенах, концентричній верстці, Core Web Vitals, доступності, зв’язаній Schema та заголовках безпеки HTTP для будь-якого стеку.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 офіційні документації, дизайн-системи та відкриті стандарти",
+      resourcesTitle: "36 офіційні документації, дизайн-системи та відкриті стандарти",
       resourcesSub: "Першоджерела документації від Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare та W3C.",
       supportTitle: "Створюйте й запускайте кращі сайти безкоштовно",
       supportDesc: "Відкрита візуальна освіта для сучасних AI веб-дизайнерів. Досліджуйте всі 30 продакшн-промптів, проходьте 7-фазну дорожню карту або поставте зірку на GitHub.",
@@ -1973,7 +1973,7 @@
       faq6A: "はい。各ステップはトークン、同心円レイアウト、Core Web Vitals、アクセシビリティ、連結Schema、HTTPセキュリティヘッダーなど、あらゆる技術スタックに共通するWeb工学の基本に基づいています。",
 
       /* Resources & Footer */
-      resourcesTitle: "34の公式ドキュメント・デザインシステム・公開標準",
+      resourcesTitle: "36の公式ドキュメント・デザインシステム・公開標準",
       resourcesSub: "Apple、Google、Stripe、Shopify、Next.js、GSAP、Tailwind CSS、Three.js、Supabase、Vercel、Cloudflare、W3C の一次ドキュメント。",
       supportTitle: "より優れたサイトを無料で設計・公開しよう",
       supportDesc: "現代のAI Webデザイナーのためのオープンソース・ビジュアル教材。30の本番プロンプトや7フェーズのロードマップを活用し、気に入ったらGitHubでスターをお願いします。",

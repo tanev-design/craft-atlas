@@ -337,7 +337,7 @@
       faq6A: "Sim. Cada etapa foca nos fundamentos universais de engenharia web: tokens, layout concêntrico, Core Web Vitals, acessibilidade, Schema conectado e cabeçalhos de segurança HTTP em qualquer stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 documentações oficiais, design systems e padrões abertos",
+      resourcesTitle: "36 documentações oficiais, design systems e padrões abertos",
       resourcesSub: "Documentação primária de Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare e W3C.",
       supportTitle: "Crie e publique sites melhores gratuitamente",
       supportDesc: "Educação visual aberta sobre ofício web para designers modernos com IA. Explore os 30 prompts de produção, acompanhe o roteiro de 7 fases ou dê uma estrela no GitHub.",
@@ -883,7 +883,7 @@
       faq6A: "Ja. Elke stap richt zich op universeel webvakmanschap: tokens, concentrische layouts, Core Web Vitals, toegankelijkheid, gekoppeld Schema en HTTP-beveiligingsheaders voor elke stack.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 officiële documentaties, design systems en open standaarden",
+      resourcesTitle: "36 officiële documentaties, design systems en open standaarden",
       resourcesSub: "Primaire documentatie van Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare en W3C.",
       supportTitle: "Bouw en lanceer betere sites helemaal gratis",
       supportDesc: "Open-source visuele vakopleiding voor moderne AI-webdesigners. Verken alle 30 productieprompts, volg je 7-fasenplan of geef een ster op GitHub.",
@@ -1429,7 +1429,7 @@
       faq6A: "Tak. Każdy krok skupia się na uniwersalnym rzemiośle webowym: tokenach, koncentrycznym układzie, Core Web Vitals, dostępności, powiązanej Schemie i nagłówkach HTTP w dowolnym stacku.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 oficjalne dokumentacje, systemy projektowe i otwarte standardy",
+      resourcesTitle: "36 oficjalne dokumentacje, systemy projektowe i otwarte standardy",
       resourcesSub: "Dokumentacja źródłowa od Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare i W3C.",
       supportTitle: "Twórz i publikuj lepsze strony za darmo",
       supportDesc: "Otwarta edukacja wizualna dla nowoczesnych projektantów stron AI. Przejrzyj wszystkie 30 promptów produkcyjnych, realizuj 7-etapowy plan lub zostaw gwiazdkę na GitHubie.",
@@ -1975,7 +1975,7 @@
       faq6A: "Evet. Her adım; tokenlar, eş merkezli yerleşim, Core Web Vitals, erişilebilirlik, bağlı Schema ve HTTP güvenlik başlıkları gibi evrensel web mühendisliği zanaatına odaklanır.",
 
       /* Resources & Footer */
-      resourcesTitle: "34 Resmi Dokümantasyon, Tasarım Sistemi ve Açık Standart",
+      resourcesTitle: "36 Resmi Dokümantasyon, Tasarım Sistemi ve Açık Standart",
       resourcesSub: "Apple, Google, Stripe, Shopify, Next.js, GSAP, Tailwind CSS, Three.js, Supabase, Vercel, Cloudflare ve W3C birincil kaynakları.",
       supportTitle: "Daha iyi siteleri ücretsiz kurun ve yayınlayın",
       supportDesc: "Modern AI web tasarımcıları için açık kaynaklı görsel zanaat eğitimi. 30 prodüksiyon istemini keşfedin, 7 aşamalı yol haritanızı izleyin veya GitHub'da yıldız verin.",
