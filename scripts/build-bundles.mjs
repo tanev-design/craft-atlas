@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT = path.resolve(process.argv[2] || "D:\\Craft-Atlas");
+const ROOT = path.resolve(process.argv[2] || "D:\\Plinta");
 
 const I18N_FILES = [
   "js/i18n-ui.js",

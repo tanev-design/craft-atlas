@@ -25,7 +25,7 @@ const MIME = {
   ".md": "text/markdown; charset=utf-8"
 };
 
-const root = path.resolve(process.argv[2] || "D:\\Craft-Atlas");
+const root = path.resolve(process.argv[2] || "D:\\Plinta");
 const port = Number(process.argv[3] || 4400);
 
 function resolveFile(urlPath) {
