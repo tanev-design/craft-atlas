@@ -370,7 +370,11 @@
       document.querySelectorAll("[data-wb-orbit]").forEach((b) => {
         b.addEventListener("click", () => {
           state.orbit = b.dataset.wbOrbit;
-          document.querySelectorAll("[data-wb-orbit]").forEach((x) => x.classList.toggle("is-active", x === b));
+          document.querySelectorAll("[data-wb-orbit]").forEach((x) => {
+            const on = x === b;
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-selected", on ? "true" : "false");
+          });
           const ob = document.getElementById("wb-orbit-body");
           if (ob) ob.innerHTML = ORBIT_VIEWS[state.orbit] || ORBIT_VIEWS.overview;
         });

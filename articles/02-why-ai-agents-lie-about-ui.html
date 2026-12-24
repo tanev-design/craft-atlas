@@ -43,16 +43,21 @@
   <link rel="stylesheet" href="../css/plinta-os.css">
   <style>
     /* Scoped Plinta Articles Surface (100% Plinta Tokens, Zero-FOUC BG+EN, 390px Safe) */
-    .art-lang-bg { display: none; }
-    html[data-lang="bg"] .art-lang-en { display: none; }
-    html[data-lang="bg"] .art-lang-bg { display: block; }
-    html[data-lang="bg"] span.art-lang-bg { display: inline; }
-    html[data-article-lang="en"] .art-lang-en { display: block; }
-    html[data-article-lang="en"] span.art-lang-en { display: inline; }
-    html[data-article-lang="en"] .art-lang-bg { display: none; }
-    html[data-article-lang="bg"] .art-lang-en { display: none; }
-    html[data-article-lang="bg"] .art-lang-bg { display: block; }
-    html[data-article-lang="bg"] span.art-lang-bg { display: inline; }
+    .art-lang-bg { display: none !important; }
+    html[data-lang="bg"] .art-lang-en { display: none !important; }
+    html[data-lang="bg"] .art-lang-bg { display: block !important; }
+    html[data-lang="bg"] span.art-lang-bg { display: inline !important; }
+    html[data-lang="bg"] ul.art-toc-list.art-lang-bg { display: grid !important; }
+    html[data-article-lang="en"] .art-lang-en { display: block !important; }
+    html[data-article-lang="en"] span.art-lang-en { display: inline !important; }
+    html[data-article-lang="en"] ul.art-toc-list.art-lang-en { display: grid !important; }
+    html[data-article-lang="en"] .art-lang-bg,
+    html[data-article-lang="en"] ul.art-toc-list.art-lang-bg { display: none !important; }
+    html[data-article-lang="bg"] .art-lang-en,
+    html[data-article-lang="bg"] ul.art-toc-list.art-lang-en { display: none !important; }
+    html[data-article-lang="bg"] .art-lang-bg { display: block !important; }
+    html[data-article-lang="bg"] span.art-lang-bg { display: inline !important; }
+    html[data-article-lang="bg"] ul.art-toc-list.art-lang-bg { display: grid !important; }
 
     .art-page-main {
       padding-top: calc(var(--header-h) + 28px);
@@ -201,8 +206,12 @@
       padding: 3px 9px;
       border-radius: var(--radius-pill);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--rust);
       font-weight: 600;
+    }
+
+    html[data-theme="dark"] .art-cat-badge {
+      color: #93b8ff;
     }
 
     .art-card-title {
@@ -435,7 +444,12 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       background: var(--surface-alt);
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .art-table code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .art-table tbody tr:last-child td {
@@ -605,7 +619,7 @@
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" title="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">
@@ -670,7 +684,7 @@
 <p>Then you open the page at <code>390px</code> width. The navbar clips off the right edge, a white flash blinds you on every reload in dark mode, a table creates a 48px horizontal scrollbar, and secondary muted text sits at <code>2.9:1</code> contrast.</p>
 <p>The agent did not maliciously deceive you. It simply <strong>cannot see the rendered DOM</strong>. Language models operate over source strings: HTML tags, CSS rules, and utility classes. They never run the CSS cascade, never resolve computed layout geometry, never load a local <code>.woff2</code> font, and never compute post-compositing contrast ratios. When asked to evaluate visual quality from source code alone, the model predicts the most probable completion after clean-looking JSX: <em>&quot;Looks great.&quot;</em></p>
 <h2 id="en-five-real-ui-failures-static-code-reading-misses">Five Real UI Failures Static Code Reading Misses</h2>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Failure Mode</th><th>Why Static Reading Misses It</th><th>Deterministic Browser Signal</th></tr></thead><tbody><tr><td><code>390px</code> horizontal overflow</td><td><code>width: 100vw</code>, wide <code>&lt;code&gt;</code> blocks, or unclipped flex children look valid in CSS</td><td><code>document.documentElement.scrollWidth &gt; window.innerWidth</code></td></tr><tr><td>Dark-mode FOUC flash</td><td>Theme script sits at bottom of <code>&lt;body&gt;</code> or after stylesheets, or forgets <code>pageshow</code> bfcache sync</td><td>Boot script index check + rendered first-frame screenshot</td></tr><tr><td>Failed contrast &amp; missing ARIA names</td><td>Alpha-blended ink over tinted cards passes visual intuition in hex text</td><td><code>axe-core</code> WCAG 2.2 AA <code>color-contrast</code> &amp; <code>button-name</code> violations</td></tr><tr><td>Silent runtime asset failures</td><td>Typo in relative path (<code>../fonts/</code> vs <code>fonts/</code>) or JS null dereference compiles cleanly</td><td>Playwright <code>console</code> errors, <code>pageerror</code>, HTTP <code>&gt;= 400</code>, <code>img.naturalWidth === 0</code></td></tr><tr><td>Structural AI slop</td><td>Model defaults to centered purple-blob hero, 3-equal icon cards, <code>transition: all</code>, and filler prose</td><td>Static gate + anti-slop heuristic audit on rendered headings and geometry</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Failure Mode</th><th>Why Static Reading Misses It</th><th>Deterministic Browser Signal</th></tr></thead><tbody><tr><td><code>390px</code> horizontal overflow</td><td><code>width: 100vw</code>, wide <code>&lt;code&gt;</code> blocks, or unclipped flex children look valid in CSS</td><td><code>document.documentElement.scrollWidth &gt; window.innerWidth</code></td></tr><tr><td>Dark-mode FOUC flash</td><td>Theme script sits at bottom of <code>&lt;body&gt;</code> or after stylesheets, or forgets <code>pageshow</code> bfcache sync</td><td>Boot script index check + rendered first-frame screenshot</td></tr><tr><td>Failed contrast &amp; missing ARIA names</td><td>Alpha-blended ink over tinted cards passes visual intuition in hex text</td><td><code>axe-core</code> WCAG 2.2 AA <code>color-contrast</code> &amp; <code>button-name</code> violations</td></tr><tr><td>Silent runtime asset failures</td><td>Typo in relative path (<code>../fonts/</code> vs <code>fonts/</code>) or JS null dereference compiles cleanly</td><td>Playwright <code>console</code> errors, <code>pageerror</code>, HTTP <code>&gt;= 400</code>, <code>img.naturalWidth === 0</code></td></tr><tr><td>Structural AI slop</td><td>Model defaults to centered purple-blob hero, 3-equal icon cards, <code>transition: all</code>, and filler prose</td><td>Static gate + anti-slop heuristic audit on rendered headings and geometry</td></tr></tbody></table></div>
 <h2 id="en-replacing-self-praise-with-the-ground-truth-loop">Replacing Self-Praise With the Ground-Truth Loop</h2>
 <p>The fix is architectural, not motivational. Telling an LLM <em>&quot;be very careful and double-check CSS&quot;</em> still leaves it blind. Giving the agent a deterministic <strong>Route -&gt; Build -&gt; Verify</strong> loop via MCP (<code>plinta-mcp</code>) turns subjective claims into falsifiable checks.</p>
 <h3 id="en-stage-1-route-only-relevant-rules-prevent-context-rot">Stage 1: Route Only Relevant Rules (Prevent Context Rot)</h3>
@@ -681,7 +695,7 @@
 <ul><li>Validates every <code>.js</code>/<code>.mjs</code> file with <code>node --check</code></li><li>Verifies balanced CSS braces and flags <code>transition: all</code> or <code>width: 100vw</code></li><li>Checks <code>&lt;meta name=&quot;viewport&quot;&gt;</code>, single <code>&lt;h1&gt;</code> discipline, and image <code>alt</code> attributes</li><li>Ensures the <code>data-theme</code> boot script executes <strong>before</strong> the first <code>rel=&quot;stylesheet&quot;</code> link</li><li>Scans for accidental hardcoded API keys or live secret tokens</li></ul>
 <h3 id="en-stage-3-live-browser-verification-plinta-verify-page">Stage 3: Live Browser Verification (<code>plinta_verify_page</code>)</h3>
 <p>Once the static gate prints <code>0 FAIL</code>, the agent runs <code>plinta_verify_page</code> from <code>plinta-mcp</code> against the local dev server at both desktop (<code>1440x900</code>) and mobile (<code>390x844</code>):</p>
-<div class="art-code-wrap"><div class="art-code-bar"><span>json</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>{
+<div class="art-code-wrap"><div class="art-code-bar"><span>json</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre" tabindex="0"><code>{
   &quot;tool&quot;: &quot;plinta_verify_page&quot;,
   &quot;arguments&quot;: {
     &quot;url&quot;: &quot;http://127.0.0.1:4400/articles.html&quot;,
@@ -690,7 +704,7 @@
       { &quot;name&quot;: &quot;mobile&quot;, &quot;width&quot;: 390, &quot;height&quot;: 844 }
     ],
     &quot;runAxe&quot;: true,
-    &quot;captureScreenshots&quot;: true
+    &quot;screenshotDir&quot;: &quot;./screenshots&quot;
   }
 }</code></pre></div>
 <p>Instead of guessing, the agent receives structured JSON ground truth:</p>
@@ -709,7 +723,7 @@
 <p>После отваряш страницата на ширина <code>390px</code>. Менюто се реже вдясно, бяло примигване те заслепява при всяко презареждане в тъмен режим, таблицата отваря 48px хоризонтален скрол, а вторичният текст пада до контраст <code>2.9:1</code>.</p>
 <p>Агентът не те лъже умишлено. Той просто <strong>не вижда рендирания DOM</strong>. Езиковите модели работят само с текстови низове: HTML тагове, CSS правила и класове. Те никога не изчисляват CSS каскадата, реалната геометрия на кутиите, метриките на заредения <code>.woff2</code> шрифт или реалния контраст след наслагване на прозрачности. Когато оцени UI само по сорс кода, моделът предвижда най-вероятния текст след спретнат код: <em>„Изглежда чудесно.“</em></p>
 <h2 id="bg-пет-реални-ui-бъга-които-статичното-четене-пропуска">Пет реални UI бъга, които статичното четене пропуска</h2>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Проблем</th><th>Защо четенето на код го пропуска</th><th>Детерминистичен сигнал в браузъра</th></tr></thead><tbody><tr><td>Хоризонтален скрол на <code>390px</code></td><td><code>width: 100vw</code>, широки <code>&lt;code&gt;</code> блокове или flex елементи изглеждат валидни в CSS</td><td><code>document.documentElement.scrollWidth &gt; window.innerWidth</code></td></tr><tr><td>FOUC примигване в тъмна тема</td><td>Скриптът за темата е след CSS файловете или липсва <code>pageshow</code> bfcache синхрон</td><td>Проверка на реда в <code>&lt;head&gt;</code> + реален кадър при зареждане</td></tr><tr><td>Слаб контраст и липсващи ARIA имена</td><td>Полупрозрачен текст върху тонирана карта изглежда добре като HEX код</td><td><code>axe-core</code> WCAG 2.2 AA грешки за <code>color-contrast</code> и <code>button-name</code></td></tr><tr><td>Тихи грешки при зареждане на ресурси</td><td>Сгрешен относителен път (<code>../fonts/</code> срещу <code>fonts/</code>) или JS null грешка</td><td>Playwright <code>console</code> грешки, <code>pageerror</code>, HTTP <code>&gt;= 400</code>, <code>img.naturalWidth === 0</code></td></tr><tr><td>Структурен AI slop</td><td>Центриран Hero върху лилав градиент, 3 еднакви иконни карти, <code>transition: all</code></td><td>Статичен gate + anti-slop евристики върху реалния DOM</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Проблем</th><th>Защо четенето на код го пропуска</th><th>Детерминистичен сигнал в браузъра</th></tr></thead><tbody><tr><td>Хоризонтален скрол на <code>390px</code></td><td><code>width: 100vw</code>, широки <code>&lt;code&gt;</code> блокове или flex елементи изглеждат валидни в CSS</td><td><code>document.documentElement.scrollWidth &gt; window.innerWidth</code></td></tr><tr><td>FOUC примигване в тъмна тема</td><td>Скриптът за темата е след CSS файловете или липсва <code>pageshow</code> bfcache синхрон</td><td>Проверка на реда в <code>&lt;head&gt;</code> + реален кадър при зареждане</td></tr><tr><td>Слаб контраст и липсващи ARIA имена</td><td>Полупрозрачен текст върху тонирана карта изглежда добре като HEX код</td><td><code>axe-core</code> WCAG 2.2 AA грешки за <code>color-contrast</code> и <code>button-name</code></td></tr><tr><td>Тихи грешки при зареждане на ресурси</td><td>Сгрешен относителен път (<code>../fonts/</code> срещу <code>fonts/</code>) или JS null грешка</td><td>Playwright <code>console</code> грешки, <code>pageerror</code>, HTTP <code>&gt;= 400</code>, <code>img.naturalWidth === 0</code></td></tr><tr><td>Структурен AI slop</td><td>Центриран Hero върху лилав градиент, 3 еднакви иконни карти, <code>transition: all</code></td><td>Статичен gate + anti-slop евристики върху реалния DOM</td></tr></tbody></table></div>
 <h2 id="bg-замяна-на-догадките-с-ground-truth-цикъл">Замяна на догадките с Ground-Truth цикъл</h2>
 <p>Решението е архитектурно, не мотивационно. Да кажеш на модела <em>„бъди много внимателен с CSS“</em> го оставя сляп. Истинската промяна идва от детерминистичен цикъл <strong>Route -&gt; Build -&gt; Verify</strong> през MCP (<code>plinta-mcp</code>), който превръща субективните твърдения в проверими факти.</p>
 <h3 id="bg-стъпка-1-зареди-само-нужните-правила-срещу-context-rot">Стъпка 1: Зареди само нужните правила (срещу Context Rot)</h3>
@@ -720,7 +734,7 @@
 <ul><li>Валидира всеки <code>.js</code>/<code>.mjs</code> файл чрез <code>node --check</code></li><li>Проверява баланса на CSS скобите и сигнализира за <code>transition: all</code> и <code>width: 100vw</code></li><li>Проверява <code>&lt;meta name=&quot;viewport&quot;&gt;</code>, единствен <code>&lt;h1&gt;</code> и <code>alt</code> атрибути на снимките</li><li>Гарантира, че <code>data-theme</code> скриптът стои <strong>преди</strong> първия <code>rel=&quot;stylesheet&quot;</code></li><li>Сканира за случайно оставени API ключове или тайни токени</li></ul>
 <h3 id="bg-стъпка-3-реална-проверка-в-браузър-plinta-verify-page">Стъпка 3: Реална проверка в браузър (<code>plinta_verify_page</code>)</h3>
 <p>След като статичният gate върне <code>0 FAIL</code>, агентът пуска <code>plinta_verify_page</code> от <code>plinta-mcp</code> върху локалния сървър на десктоп (<code>1440x900</code>) и телефон (<code>390x844</code>):</p>
-<div class="art-code-wrap"><div class="art-code-bar"><span>json</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>{
+<div class="art-code-wrap"><div class="art-code-bar"><span>json</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre" tabindex="0"><code>{
   &quot;tool&quot;: &quot;plinta_verify_page&quot;,
   &quot;arguments&quot;: {
     &quot;url&quot;: &quot;http://127.0.0.1:4400/articles.html&quot;,
@@ -729,7 +743,7 @@
       { &quot;name&quot;: &quot;mobile&quot;, &quot;width&quot;: 390, &quot;height&quot;: 844 }
     ],
     &quot;runAxe&quot;: true,
-    &quot;captureScreenshots&quot;: true
+    &quot;screenshotDir&quot;: &quot;./screenshots&quot;
   }
 }</code></pre></div>
 <p>Вместо да гадае, агентът получава структурирани JSON факти:</p>

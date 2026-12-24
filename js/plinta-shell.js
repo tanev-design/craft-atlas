@@ -234,8 +234,8 @@
         btn.type = "button";
         btn.id = "header-cmdk-trigger";
         btn.className = "header-cmdk-btn";
-        btn.setAttribute("aria-label", "Search everything (Ctrl+K)");
-        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span>`;
+        btn.setAttribute("title", "Search everything (Ctrl+K)");
+        btn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span>`;
         btn.addEventListener("click", () => window.PLINTA_OPEN_CMDK && window.PLINTA_OPEN_CMDK());
         controls.insertBefore(btn, controls.firstChild);
       }

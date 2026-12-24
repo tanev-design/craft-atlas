@@ -2901,7 +2901,17 @@ html[data-theme="dark"] .footer-wordmark {
 
 @media (max-width: 560px) {
   .header-cmdk-btn { display: none; }
-  #lang-trigger-name { display: none; }
+  #lang-trigger-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
   .lang-trigger { padding: 0 8px; gap: 5px; }
   .header-controls { gap: 6px; }
 }
@@ -3453,7 +3463,7 @@ html[data-theme="dark"] .plinta-wb-shell {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #71717a;
+  color: #a1a1aa;
   padding: 4px 8px 2px;
 }
 
@@ -3495,7 +3505,7 @@ html[data-theme="dark"] .plinta-wb-shell {
 
 .plinta-wb-item-sub {
   font-size: 11px;
-  color: #8b8d94;
+  color: #a1a1aa;
 }
 
 .plinta-wb-pill {
@@ -3636,7 +3646,7 @@ html[data-theme="dark"] .plinta-wb-shell {
   height: 32px;
   padding: 0 12px;
   border-radius: 8px;
-  background: #2f7bf6;
+  background: #1d5ef0;
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
@@ -3644,7 +3654,7 @@ html[data-theme="dark"] .plinta-wb-shell {
   transition: background-color 140ms var(--ease-out), transform 110ms var(--ease-out);
 }
 
-.plinta-wb-btn-primary:hover { background: #468bf9; }
+.plinta-wb-btn-primary:hover { background: #1449c7; }
 .plinta-wb-btn-primary:active { transform: scale(0.97); }
 
 .plinta-wb-btn-ghost {
@@ -3704,7 +3714,7 @@ html[data-theme="dark"] .plinta-wb-shell {
   height: 26px;
   border-radius: 6px;
   background: transparent;
-  color: #8b8d94;
+  color: #a1a1aa;
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
@@ -3732,7 +3742,7 @@ html[data-theme="dark"] .plinta-wb-shell {
   display: block;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: #828386;
+  color: #a1a1aa;
 }
 
 .plinta-wb-kpi strong {

@@ -43,16 +43,21 @@
   <link rel="stylesheet" href="css/plinta-os.css">
   <style>
     /* Scoped Plinta Articles Surface (100% Plinta Tokens, Zero-FOUC BG+EN, 390px Safe) */
-    .art-lang-bg { display: none; }
-    html[data-lang="bg"] .art-lang-en { display: none; }
-    html[data-lang="bg"] .art-lang-bg { display: block; }
-    html[data-lang="bg"] span.art-lang-bg { display: inline; }
-    html[data-article-lang="en"] .art-lang-en { display: block; }
-    html[data-article-lang="en"] span.art-lang-en { display: inline; }
-    html[data-article-lang="en"] .art-lang-bg { display: none; }
-    html[data-article-lang="bg"] .art-lang-en { display: none; }
-    html[data-article-lang="bg"] .art-lang-bg { display: block; }
-    html[data-article-lang="bg"] span.art-lang-bg { display: inline; }
+    .art-lang-bg { display: none !important; }
+    html[data-lang="bg"] .art-lang-en { display: none !important; }
+    html[data-lang="bg"] .art-lang-bg { display: block !important; }
+    html[data-lang="bg"] span.art-lang-bg { display: inline !important; }
+    html[data-lang="bg"] ul.art-toc-list.art-lang-bg { display: grid !important; }
+    html[data-article-lang="en"] .art-lang-en { display: block !important; }
+    html[data-article-lang="en"] span.art-lang-en { display: inline !important; }
+    html[data-article-lang="en"] ul.art-toc-list.art-lang-en { display: grid !important; }
+    html[data-article-lang="en"] .art-lang-bg,
+    html[data-article-lang="en"] ul.art-toc-list.art-lang-bg { display: none !important; }
+    html[data-article-lang="bg"] .art-lang-en,
+    html[data-article-lang="bg"] ul.art-toc-list.art-lang-en { display: none !important; }
+    html[data-article-lang="bg"] .art-lang-bg { display: block !important; }
+    html[data-article-lang="bg"] span.art-lang-bg { display: inline !important; }
+    html[data-article-lang="bg"] ul.art-toc-list.art-lang-bg { display: grid !important; }
 
     .art-page-main {
       padding-top: calc(var(--header-h) + 28px);
@@ -201,8 +206,12 @@
       padding: 3px 9px;
       border-radius: var(--radius-pill);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--rust);
       font-weight: 600;
+    }
+
+    html[data-theme="dark"] .art-cat-badge {
+      color: #93b8ff;
     }
 
     .art-card-title {
@@ -435,7 +444,12 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       background: var(--surface-alt);
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .art-table code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .art-table tbody tr:last-child td {
@@ -593,7 +607,7 @@
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" title="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">

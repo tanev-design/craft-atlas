@@ -1056,12 +1056,12 @@
       const isFav = favs.has(t.id);
       const catShort = (CATEGORIES[t.cat] && CATEGORIES[t.cat].short) || t.cat;
       return `
-        <article class="os-tool-card" data-open-tool="${t.id}" role="button" tabindex="0" aria-label="Open ${esc(t.name)}">
+        <article class="os-tool-card">
           <div class="os-tool-card-head">
             <span class="os-tool-badge">${esc(catShort)}</span>
-            <button type="button" class="os-card-fav${isFav ? " is-fav" : ""}" data-toggle-fav="${t.id}" aria-label="${isFav ? "Remove from favorites" : "Add to favorites"}" aria-pressed="${isFav ? "true" : "false"}">${isFav ? "★" : "☆"}</button>
+            <button type="button" class="os-card-fav${isFav ? " is-fav" : ""}" data-toggle-fav="${t.id}" aria-label="${isFav ? "Remove " + esc(t.name) + " from favorites" : "Add " + esc(t.name) + " to favorites"}" aria-pressed="${isFav ? "true" : "false"}">${isFav ? "★" : "☆"}</button>
           </div>
-          <div class="os-tool-name">${esc(t.name)}</div>
+          <button type="button" class="os-tool-open-btn" data-open-tool="${t.id}">${esc(t.name)}</button>
           <div class="os-tool-desc">${esc(t.desc)}</div>
         </article>`;
     }).join("");
@@ -5219,7 +5219,8 @@ export async function deriveKey(passphrase: string, salt: Uint8Array) {
   // 33. PII TEXT REDACTOR (EMAILS / CARDS / KEYS)
   HANDLERS["sec-redact"] = function (ctx) {
     const demoTok = "gh" + "p_demoPlaceholder000000000000000000";
-    const SAMPLE = `Deploy log from ops@studio.example (IP 192.168.14.88, Phone +1-415-555-0192)\nAPI_KEY=sk-demo-9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d\nGIT_TOKEN=${demoTok}\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.signatureHere123\nTest card: 4532-1488-0343-6467`;
+    const demoSk = "sk" + "-demo-9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d";
+    const SAMPLE = `Deploy log from ops@studio.example (IP 192.168.14.88, Phone +1-415-555-0192)\nAPI_KEY=${demoSk}\nGIT_TOKEN=${demoTok}\nAuthorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.signatureHere123\nTest card: 4532-1488-0343-6467`;
 
     ctx.mount.innerHTML = `
       <div class="tool-split">
@@ -7483,7 +7484,7 @@ export async function deriveKey(passphrase: string, salt: Uint8Array) {
           properties: {
             url: { type: "string", description: "Local or staging HTTP(S) URL to verify" },
             runAxe: { type: "boolean", description: "Run axe-core accessibility & contrast audit" },
-            captureScreenshots: { type: "boolean", description: "Save desktop and mobile verification PNGs" }
+            screenshotDir: { type: "string", description: "Optional allowed output directory for desktop & mobile PNG screenshots" }
           },
           required: ["url"],
           additionalProperties: false

@@ -63,7 +63,7 @@ Once the static gate prints `0 FAIL`, the agent runs `plinta_verify_page` from `
       { "name": "mobile", "width": 390, "height": 844 }
     ],
     "runAxe": true,
-    "captureScreenshots": true
+    "screenshotDir": "./screenshots"
   }
 }
 ```
@@ -146,7 +146,7 @@ When agents have eyes through Playwright and guardrails through deterministic ga
       { "name": "mobile", "width": 390, "height": 844 }
     ],
     "runAxe": true,
-    "captureScreenshots": true
+    "screenshotDir": "./screenshots"
   }
 }
 ```

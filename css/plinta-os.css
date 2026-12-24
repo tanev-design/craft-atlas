@@ -431,7 +431,7 @@
 }
 
 .os-tool-card {
-  appearance: none;
+  position: relative;
   border: 0;
   background: var(--surface);
   color: var(--ink);
@@ -439,14 +439,14 @@
   border-radius: 16px;
   box-shadow: var(--shadow-card);
   text-align: left;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 8px;
   transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 
-.os-tool-card:hover {
+.os-tool-card:hover,
+.os-tool-card:focus-within {
   transform: translateY(-2px);
   box-shadow: 0 0 0 1.5px var(--ember), var(--shadow-lift);
 }
@@ -464,7 +464,39 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--rust);
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .os-tool-badge {
+  color: #93b8ff;
+}
+
+.os-tool-open-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.os-tool-open-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.os-tool-open-btn:focus-visible {
+  outline: none;
 }
 
 .os-tool-name {

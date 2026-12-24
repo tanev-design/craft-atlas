@@ -110,7 +110,7 @@
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" title="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">
@@ -275,9 +275,9 @@
                   <span style="color:#4ade80;">LIVE</span>
                 </div>
                 <div class="plinta-wb-orbit-tabs" role="tablist" aria-label="Inspector views">
-                  <button type="button" class="plinta-wb-orbit-tab is-active" data-wb-orbit="overview">Overview</button>
-                  <button type="button" class="plinta-wb-orbit-tab" data-wb-orbit="security">Vault</button>
-                  <button type="button" class="plinta-wb-orbit-tab" data-wb-orbit="routines">Routines</button>
+                  <button type="button" class="plinta-wb-orbit-tab is-active" role="tab" aria-selected="true" data-wb-orbit="overview">Overview</button>
+                  <button type="button" class="plinta-wb-orbit-tab" role="tab" aria-selected="false" data-wb-orbit="security">Vault</button>
+                  <button type="button" class="plinta-wb-orbit-tab" role="tab" aria-selected="false" data-wb-orbit="routines">Routines</button>
                 </div>
                 <div id="wb-orbit-body">
                   <div class="plinta-wb-kpi-grid">
@@ -1006,7 +1006,7 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
           <p class="section-sub" data-i18n="matrixSub">Exact differences between search and conversion disciplines and what you optimize on production sites.</p>
         </div>
 
-        <div class="matrix-table-wrap">
+        <div class="matrix-table-wrap" tabindex="0">
           <table class="matrix-table">
             <thead>
               <tr>

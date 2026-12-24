@@ -43,16 +43,21 @@
   <link rel="stylesheet" href="../css/plinta-os.css">
   <style>
     /* Scoped Plinta Articles Surface (100% Plinta Tokens, Zero-FOUC BG+EN, 390px Safe) */
-    .art-lang-bg { display: none; }
-    html[data-lang="bg"] .art-lang-en { display: none; }
-    html[data-lang="bg"] .art-lang-bg { display: block; }
-    html[data-lang="bg"] span.art-lang-bg { display: inline; }
-    html[data-article-lang="en"] .art-lang-en { display: block; }
-    html[data-article-lang="en"] span.art-lang-en { display: inline; }
-    html[data-article-lang="en"] .art-lang-bg { display: none; }
-    html[data-article-lang="bg"] .art-lang-en { display: none; }
-    html[data-article-lang="bg"] .art-lang-bg { display: block; }
-    html[data-article-lang="bg"] span.art-lang-bg { display: inline; }
+    .art-lang-bg { display: none !important; }
+    html[data-lang="bg"] .art-lang-en { display: none !important; }
+    html[data-lang="bg"] .art-lang-bg { display: block !important; }
+    html[data-lang="bg"] span.art-lang-bg { display: inline !important; }
+    html[data-lang="bg"] ul.art-toc-list.art-lang-bg { display: grid !important; }
+    html[data-article-lang="en"] .art-lang-en { display: block !important; }
+    html[data-article-lang="en"] span.art-lang-en { display: inline !important; }
+    html[data-article-lang="en"] ul.art-toc-list.art-lang-en { display: grid !important; }
+    html[data-article-lang="en"] .art-lang-bg,
+    html[data-article-lang="en"] ul.art-toc-list.art-lang-bg { display: none !important; }
+    html[data-article-lang="bg"] .art-lang-en,
+    html[data-article-lang="bg"] ul.art-toc-list.art-lang-en { display: none !important; }
+    html[data-article-lang="bg"] .art-lang-bg { display: block !important; }
+    html[data-article-lang="bg"] span.art-lang-bg { display: inline !important; }
+    html[data-article-lang="bg"] ul.art-toc-list.art-lang-bg { display: grid !important; }
 
     .art-page-main {
       padding-top: calc(var(--header-h) + 28px);
@@ -201,8 +206,12 @@
       padding: 3px 9px;
       border-radius: var(--radius-pill);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--rust);
       font-weight: 600;
+    }
+
+    html[data-theme="dark"] .art-cat-badge {
+      color: #93b8ff;
     }
 
     .art-card-title {
@@ -435,7 +444,12 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       background: var(--surface-alt);
-      white-space: nowrap;
+      white-space: normal;
+    }
+
+    .art-table code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .art-table tbody tr:last-child td {
@@ -605,7 +619,7 @@
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" title="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">
@@ -670,18 +684,18 @@
 <p>Mixture-of-Experts (MoE) changes that math. <strong>Qwen 4 35B-A3B</strong> holds 35B total parameters on disk, yet activates only roughly 3B parameters per token. That means compute per token stays close to a small 3B model while knowledge capacity scales with the full expert pool. The remaining bottleneck is memory residency: how you load 22-29 GiB of weights plus a 64K KV cache without choking a 12 GB GPU and 32 GB of host RAM.</p>
 <h2 id="en-verified-reference-hardware">Verified Reference Hardware</h2>
 <p>Every measurement in this write-up comes from one real desktop workstation with zero cloud offloading:</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Component</th><th>Exact Specification</th><th>Role in Inference</th></tr></thead><tbody><tr><td>GPU</td><td>AMD Radeon RX 7700 XT (12 GB VRAM, Vulkan)</td><td>Active attention, KV cache, hot layers</td></tr><tr><td>CPU</td><td>AMD Ryzen 7 5700X3D (8 physical cores, BelowNormal priority)</td><td>MoE routing, prompt orchestration, background headroom</td></tr><tr><td>System RAM</td><td>32 GB DDR4-3600</td><td>Host buffer without starving browser or IDE</td></tr><tr><td>NVMe Storage</td><td>Samsung SSD 980 PRO 1TB (PCIe 4.0)</td><td>Streams 10.73 GiB PLE tensors lazily on demand</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Component</th><th>Exact Specification</th><th>Role in Inference</th></tr></thead><tbody><tr><td>GPU</td><td>AMD Radeon RX 7700 XT (12 GB VRAM, Vulkan)</td><td>Active attention, KV cache, hot layers</td></tr><tr><td>CPU</td><td>AMD Ryzen 7 5700X3D (8 physical cores, BelowNormal priority)</td><td>MoE routing, prompt orchestration, background headroom</td></tr><tr><td>System RAM</td><td>32 GB DDR4-3600</td><td>Host buffer without starving browser or IDE</td></tr><tr><td>NVMe Storage</td><td>Samsung SSD 980 PRO 1TB (PCIe 4.0)</td><td>Streams 10.73 GiB PLE tensors lazily on demand</td></tr></tbody></table></div>
 <p>Running the server process at <code>BelowNormal</code> CPU priority keeps the desktop, browser, and editor responsive even during heavy 64K prompt prefills.</p>
 <h2 id="en-model-profiles-and-quantization-tradeoffs">Model Profiles and Quantization Tradeoffs</h2>
 <p>Instead of forcing one quant for every task, keeping two SHA-256 verified Cloudroom GGUF builds alongside the native vision projector (<code>mmproj-BF16.gguf</code>, 861 MiB) covers both deep engineering and fast iterative loops:</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Profile</th><th>GGUF File</th><th>Disk Size</th><th>KLD vs BF16</th><th>KV Cache</th><th>Context &amp; Thinking</th><th>Best Use</th></tr></thead><tbody><tr><td>Max Accuracy (Default)</td><td><code>Qwen4-35B-A3B-Cloudroom-4bit.gguf</code></td><td>29.27 GiB</td><td>0.0376 (near-BF16)</td><td><code>q8_0</code></td><td>64K ctx + 12K thinking + Vision</td><td>Architecture, refactors, visual QA</td></tr><tr><td>Fast Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + 4K thinking + Vision</td><td>Rapid tool calls, log analysis (~950 tok/s prefill)</td></tr><tr><td>Instant Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + thinking off</td><td>Autocomplete, quick lookups</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Profile</th><th>GGUF File</th><th>Disk Size</th><th>KLD vs BF16</th><th>KV Cache</th><th>Context &amp; Thinking</th><th>Best Use</th></tr></thead><tbody><tr><td>Max Accuracy (Default)</td><td><code>Qwen4-35B-A3B-Cloudroom-4bit.gguf</code></td><td>29.27 GiB</td><td>0.0376 (near-BF16)</td><td><code>q8_0</code></td><td>64K ctx + 12K thinking + Vision</td><td>Architecture, refactors, visual QA</td></tr><tr><td>Fast Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + 4K thinking + Vision</td><td>Rapid tool calls, log analysis (~950 tok/s prefill)</td></tr><tr><td>Instant Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + thinking off</td><td>Autocomplete, quick lookups</td></tr></tbody></table></div>
 <h2 id="en-why-load-mode-none-lazy-mode-on-changes-everything">Why <code>--load-mode none --lazy-mode on</code> Changes Everything</h2>
 <p>With standard eager loading on a 12 GB Vulkan GPU, <code>llama.cpp</code> pulls far more inactive expert and PLE (Per-Layer Embedding) data into host RAM than a single forward pass needs. That causes two real problems: OS page cache thrashing and slower prompt prefill.</p>
 <p>Switching <code>llama-server</code> on Vulkan to <code>--load-mode none --lazy-mode on</code> lets the 10.73 GiB PLE tables stream lazily straight off the Samsung 980 PRO NVMe drive while keeping hot compute and KV cache squarely on the RX 7700 XT:</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Metric</th><th>Before (Eager RAM Load)</th><th>After (<code>--load-mode none --lazy-mode on</code>)</th><th>Measured Delta</th></tr></thead><tbody><tr><td>Prompt Prefill Throughput</td><td>~378 tok/s</td><td>~950 tok/s (Fast Mode)</td><td>~2.5x faster prefill</td></tr><tr><td>Resident Host RAM</td><td>~12.7 GB</td><td>~4.8 GB</td><td>-7.9 GB RAM freed (-62%)</td></tr><tr><td>Context Window</td><td>65,536 tokens</td><td>65,536 tokens</td><td>Full 64K preserved</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Metric</th><th>Before (Eager RAM Load)</th><th>After (<code>--load-mode none --lazy-mode on</code>)</th><th>Measured Delta</th></tr></thead><tbody><tr><td>Prompt Prefill Throughput</td><td>~378 tok/s</td><td>~950 tok/s (Fast Mode)</td><td>~2.5x faster prefill</td></tr><tr><td>Resident Host RAM</td><td>~12.7 GB</td><td>~4.8 GB</td><td>-7.9 GB RAM freed (-62%)</td></tr><tr><td>Context Window</td><td>65,536 tokens</td><td>65,536 tokens</td><td>Full 64K preserved</td></tr></tbody></table></div>
 <blockquote class="art-quote"><p>Lower resident RAM is not just a vanity metric. Freeing nearly 8 GB of RAM lets you run Chromium Playwright verification, a local dev server, your editor, and an MCP agent harness side by side without touching swap.</p></blockquote>
 <h3 id="en-minimal-reproducible-llama-server-flags">Minimal Reproducible <code>llama-server</code> Flags</h3>
-<div class="art-code-wrap"><div class="art-code-bar"><span>bash</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>llama-server \
+<div class="art-code-wrap"><div class="art-code-bar"><span>bash</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre" tabindex="0"><code>llama-server \
   -m D:\AI\models\Qwen4-35B-A3B-Cloudroom-4bit.gguf \
   --mmproj D:\AI\models\mmproj-BF16.gguf \
   -c 65536 \
@@ -695,7 +709,7 @@
 <p>For Fast Mode (<code>~950 tok/s</code> prefill), swap to the 2-bit GGUF and <code>q4_0</code> KV cache (<code>--cache-type-k q4_0 --cache-type-v q4_0</code>). Want to calculate exact VRAM, RAM, and flags for your own GPU? Open the <a href="../tools.html#ai-vram">Local LLM VRAM &amp; KV-Cache Calculator</a> inside Plinta Local OS.</p>
 <h2 id="en-wiring-qwen-4-into-hermes-agent-with-64k-context">Wiring Qwen 4 Into Hermes Agent With 64K Context</h2>
 <p>Exposing <code>llama-server</code> on localhost (<code>127.0.0.1:8081</code>) gives Hermes Agent a private OpenAI-compatible endpoint with native vision support and zero per-token API spend.</p>
-<div class="art-code-wrap"><div class="art-code-bar"><span>yaml</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code># ~/.hermes/config.yaml (excerpt: keep API keys strictly in ~/.hermes/.env)
+<div class="art-code-wrap"><div class="art-code-bar"><span>yaml</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre" tabindex="0"><code># ~/.hermes/config.yaml (excerpt: keep API keys strictly in ~/.hermes/.env)
 model:
   provider: custom
   base_url: http://127.0.0.1:8081/v1
@@ -723,18 +737,18 @@ mcp_servers:
 <p>Архитектурата Mixture-of-Experts (MoE) променя тази сметка. <strong>Qwen 4 35B-A3B</strong> съдържа 35B общи параметри на диска, но активира едва около 3B параметъра на всеки генериран токен. Така изчисленията на токен остават близки до малък 3B модел, докато капацитетът от знания идва от целия набор експерти. Истинското тясно място остава паметта: как да държим 22-29 GiB тегла плюс 64K KV кеш без да задушим 12 GB видеокарта и 32 GB системна RAM.</p>
 <h2 id="bg-реален-тестван-хардуер">Реален тестван хардуер</h2>
 <p>Всички измервания в тази статия са от една реална десктоп машина, 100% локално без облачни сървъри:</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Компонент</th><th>Точна спецификация</th><th>Роля при инференция</th></tr></thead><tbody><tr><td>Видеокарта (GPU)</td><td>AMD Radeon RX 7700 XT (12 GB VRAM, Vulkan)</td><td>Активни слоеве, attention и KV кеш</td></tr><tr><td>Процесор (CPU)</td><td>AMD Ryzen 7 5700X3D (8 физически ядра, BelowNormal приоритет)</td><td>MoE рутиране и оркестрация без лаг на ОС</td></tr><tr><td>Системна RAM</td><td>32 GB DDR4-3600</td><td>Буфер за хоста без да спира браузъра и редактора</td></tr><tr><td>NVMe SSD</td><td>Samsung SSD 980 PRO 1TB (PCIe 4.0)</td><td>Мързеливо стриймване на 10.73 GiB PLE тензори</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Компонент</th><th>Точна спецификация</th><th>Роля при инференция</th></tr></thead><tbody><tr><td>Видеокарта (GPU)</td><td>AMD Radeon RX 7700 XT (12 GB VRAM, Vulkan)</td><td>Активни слоеве, attention и KV кеш</td></tr><tr><td>Процесор (CPU)</td><td>AMD Ryzen 7 5700X3D (8 физически ядра, BelowNormal приоритет)</td><td>MoE рутиране и оркестрация без лаг на ОС</td></tr><tr><td>Системна RAM</td><td>32 GB DDR4-3600</td><td>Буфер за хоста без да спира браузъра и редактора</td></tr><tr><td>NVMe SSD</td><td>Samsung SSD 980 PRO 1TB (PCIe 4.0)</td><td>Мързеливо стриймване на 10.73 GiB PLE тензори</td></tr></tbody></table></div>
 <p>Пускането на сървъра с <code>BelowNormal</code> приоритет запазва десктопа, браузъра и IDE редактора напълно отзивчиви дори по време на тежък 64K prompt prefill.</p>
 <h2 id="bg-профили-и-компромис-между-точност-и-скорост">Профили и компромис между точност и скорост</h2>
 <p>Вместо един-единствен GGUF файл за всичко, два проверени по SHA-256 Cloudroom варианта плюс модула за визия (<code>mmproj-BF16.gguf</code>, 861 MiB) покриват и дълбоко инженерство, и бързи итерации:</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Профил</th><th>GGUF файл</th><th>Размер</th><th>KLD спрямо BF16</th><th>KV кеш</th><th>Контекст и мислене</th><th>Подходящ за</th></tr></thead><tbody><tr><td>Max Accuracy (по подразбиране)</td><td><code>Qwen4-35B-A3B-Cloudroom-4bit.gguf</code></td><td>29.27 GiB</td><td>0.0376 (близо до BF16)</td><td><code>q8_0</code></td><td>64K ctx + 12K thinking + Vision</td><td>Архитектура, рефакториране, визуален QA</td></tr><tr><td>Fast Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + 4K thinking + Vision</td><td>Бързи tool цикли, логове (~950 tok/s prefill)</td></tr><tr><td>Instant Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx без thinking забавяне</td><td>Бързи справки и редакции</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Профил</th><th>GGUF файл</th><th>Размер</th><th>KLD спрямо BF16</th><th>KV кеш</th><th>Контекст и мислене</th><th>Подходящ за</th></tr></thead><tbody><tr><td>Max Accuracy (по подразбиране)</td><td><code>Qwen4-35B-A3B-Cloudroom-4bit.gguf</code></td><td>29.27 GiB</td><td>0.0376 (близо до BF16)</td><td><code>q8_0</code></td><td>64K ctx + 12K thinking + Vision</td><td>Архитектура, рефакториране, визуален QA</td></tr><tr><td>Fast Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + 4K thinking + Vision</td><td>Бързи tool цикли, логове (~950 tok/s prefill)</td></tr><tr><td>Instant Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx без thinking забавяне</td><td>Бързи справки и редакции</td></tr></tbody></table></div>
 <h2 id="bg-защо-load-mode-none-lazy-mode-on-променя-играта">Защо <code>--load-mode none --lazy-mode on</code> променя играта</h2>
 <p>При стандартно зареждане на 12 GB Vulkan видеокарта <code>llama.cpp</code> зарежда в системната RAM много неактивни експерти и PLE (Per-Layer Embedding) таблици, които не са нужни за текущия токен. Това води до излишно заемане на RAM и по-бавен prefill.</p>
 <p>С включване на <code>--load-mode none --lazy-mode on</code> под Vulkan, 10.73 GiB PLE данни се четат мързеливо директно от PCIe 4.0 Samsung 980 PRO NVMe, докато горещите слоеве и 64K KV кешът стоят на RX 7700 XT:</p>
-<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Метрика</th><th>Преди (стандартно зареждане)</th><th>След (<code>--load-mode none --lazy-mode on</code>)</th><th>Измерена разлика</th></tr></thead><tbody><tr><td>Prompt Prefill скорост</td><td>~378 tok/s</td><td>~950 tok/s (Fast Mode)</td><td>~2.5x по-бърз prefill</td></tr><tr><td>Заета системна RAM</td><td>~12.7 GB</td><td>~4.8 GB</td><td>-7.9 GB освободена RAM (-62%)</td></tr><tr><td>Контекстен прозорец</td><td>65,536 токена</td><td>65,536 токена</td><td>Пълните 64K са запазени</td></tr></tbody></table></div>
+<div class="art-table-wrap" tabindex="0"><table class="art-table"><thead><tr><th>Метрика</th><th>Преди (стандартно зареждане)</th><th>След (<code>--load-mode none --lazy-mode on</code>)</th><th>Измерена разлика</th></tr></thead><tbody><tr><td>Prompt Prefill скорост</td><td>~378 tok/s</td><td>~950 tok/s (Fast Mode)</td><td>~2.5x по-бърз prefill</td></tr><tr><td>Заета системна RAM</td><td>~12.7 GB</td><td>~4.8 GB</td><td>-7.9 GB освободена RAM (-62%)</td></tr><tr><td>Контекстен прозорец</td><td>65,536 токена</td><td>65,536 токена</td><td>Пълните 64K са запазени</td></tr></tbody></table></div>
 <blockquote class="art-quote"><p>По-ниската заета RAM не е козметично число. Освобождаването на близо 8 GB памет ти позволява да държиш Playwright браузър за визуална проверка, локален сървър, редактор и MCP агент едновременно без суапване към диска.</p></blockquote>
 <h3 id="bg-възпроизводими-флагове-за-llama-server">Възпроизводими флагове за <code>llama-server</code></h3>
-<div class="art-code-wrap"><div class="art-code-bar"><span>bash</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>llama-server \
+<div class="art-code-wrap"><div class="art-code-bar"><span>bash</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre" tabindex="0"><code>llama-server \
   -m D:\AI\models\Qwen4-35B-A3B-Cloudroom-4bit.gguf \
   --mmproj D:\AI\models\mmproj-BF16.gguf \
   -c 65536 \
@@ -748,7 +762,7 @@ mcp_servers:
 <p>За Fast Mode (<code>~950 tok/s</code> prefill) смени модела на 2-bit GGUF и задай <code>--cache-type-k q4_0 --cache-type-v q4_0</code>. За да сметнеш точните VRAM, RAM и флагове за твоята видеокарта, отвори <a href="../tools.html#ai-vram">Local LLM VRAM &amp; KV-Cache калкулатора</a> в Plinta Local OS.</p>
 <h2 id="bg-свързване-на-qwen-4-с-hermes-agent-64k-контекст">Свързване на Qwen 4 с Hermes Agent (64K контекст)</h2>
 <p>Когато <code>llama-server</code> слуша на <code>127.0.0.1:8081</code>, Hermes Agent получава локален OpenAI-съвместим endpoint с вградена поддръжка на изображения и нулева цена за токени:</p>
-<div class="art-code-wrap"><div class="art-code-bar"><span>yaml</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code># ~/.hermes/config.yaml (извадка: API ключовете стоят само в ~/.hermes/.env)
+<div class="art-code-wrap"><div class="art-code-bar"><span>yaml</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre" tabindex="0"><code># ~/.hermes/config.yaml (извадка: API ключовете стоят само в ~/.hermes/.env)
 model:
   provider: custom
   base_url: http://127.0.0.1:8081/v1

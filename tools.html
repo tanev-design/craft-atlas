@@ -270,7 +270,14 @@
       position: relative;
     }
 
+    #os-home-view:not([hidden]) {
+      display: grid;
+      gap: 20px;
+    }
+
     .os-card-fav {
+      position: relative;
+      z-index: 2;
       appearance: none;
       border: 0;
       background: transparent;
@@ -675,7 +682,7 @@
       </nav>
 
       <div class="header-controls">
-        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" title="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span></button>
         <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
           <span class="theme-switch-thumb" aria-hidden="true"></span>
           <span class="theme-icon theme-icon-sun" aria-hidden="true">
@@ -862,16 +869,16 @@
         </div>
 
         <!-- ==================== DASHBOARD HOME VIEW ==================== -->
-        <div id="os-home-view" style="display:grid;gap:20px;">
+        <div id="os-home-view">
           <div class="os-home-head">
             <h1 class="os-home-title">Plinta Local OS: 47 tools running strictly in your browser</h1>
             <p class="os-home-sub">Zero sign-ups, zero server uploads, instant Cross-Tool Piping ("Send output to..."), and shareable URL-hash presets. Drop any file below or pick a studio to launch immediately.</p>
           </div>
 
           <!-- Universal Drop-Anything Smart Auto-Router -->
-          <div id="os-universal-drop" class="os-dropzone" role="button" tabindex="0" aria-label="Drop any image, SVG, JSON, CSV, Markdown, audio, video, or font file to open the matching tool">
+          <div id="os-universal-drop" class="os-dropzone" role="button" tabindex="0">
             <input type="file" id="os-universal-file" hidden accept="image/*,.svg,.json,.csv,.md,.markdown,.txt,audio/*,video/*,.woff2,.woff,.ttf,.otf">
-            <p class="os-drop-title">Drop Anything Here, Click to Browse, or Press Ctrl+V to Paste</p>
+            <p id="os-drop-title" class="os-drop-title">Drop Anything Here, Click to Browse, or Press Ctrl+V to Paste</p>
             <p class="os-drop-sub">Smart Auto-Router detects your file or clipboard format and opens the right studio with your asset already loaded.</p>
             <div class="os-drop-chips" aria-hidden="true">
               <span>PNG / JPG / WebP -> Image Studio</span>
@@ -911,7 +918,7 @@
                   <button type="button" id="os-back-home" class="os-btn os-btn-sm">&larr; All 47 Tools</button>
                   <span id="os-ws-cat-badge" class="os-tool-badge">Studio</span>
                 </div>
-                <h2 id="os-ws-title" class="os-ws-title">Tool Title</h2>
+                <h2 id="os-ws-title" class="os-ws-title" role="heading" aria-level="1">Tool Title</h2>
                 <p id="os-ws-desc" class="os-ws-desc">Tool description</p>
               </div>
               <div id="os-ws-actions" class="os-row"></div>
