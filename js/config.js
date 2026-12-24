@@ -5,7 +5,7 @@
    ========================================================================== */
 
 window.CRAFT_CONFIG = {
-  repoUrl: "https://github.com/tanev-design/craft-atlas",
+  repoUrl: "https://github.com/tanev-design/plinta",
   skillInstall: "npx skills add tanev-design/plinta",
   donations: {
     enabled: true,

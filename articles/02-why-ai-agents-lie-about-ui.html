@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+        d.setAttribute("data-base", "../");
+      } catch(e) {}
+    })();
+  </script>
+  <title>Why AI Coding Agents Lie About UI (And How Ground-Truth Browser Verification Fixes It) | Plinta Articles</title>
+  <meta name="description" content="LLMs predict text tokens, not rendered pixels. Here are the 5 real CSS, mobile, FOUC, and contrast bugs coding agents miss when reading source code, and how plinta-mcp + Playwright + axe-core replaces guesswork with proof.">
+  <meta property="og:title" content="Why AI Coding Agents Lie About UI (And How Ground-Truth Browser Verification Fixes It) | Plinta">
+  <meta property="og:description" content="LLMs predict text tokens, not rendered pixels. Here are the 5 real CSS, mobile, FOUC, and contrast bugs coding agents miss when reading source code, and how plinta-mcp + Playwright + axe-core replaces guesswork with proof.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/plinta/hero-plinth.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Plinta Engineering Articles" href="../rss.xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <link rel="preload" href="../fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/plinta-os.css">
+  <style>
+    /* Scoped Plinta Articles Surface (100% Plinta Tokens, Zero-FOUC BG+EN, 390px Safe) */
+    .art-lang-bg { display: none; }
+    html[data-lang="bg"] .art-lang-en { display: none; }
+    html[data-lang="bg"] .art-lang-bg { display: block; }
+    html[data-lang="bg"] span.art-lang-bg { display: inline; }
+    html[data-article-lang="en"] .art-lang-en { display: block; }
+    html[data-article-lang="en"] span.art-lang-en { display: inline; }
+    html[data-article-lang="en"] .art-lang-bg { display: none; }
+    html[data-article-lang="bg"] .art-lang-en { display: none; }
+    html[data-article-lang="bg"] .art-lang-bg { display: block; }
+    html[data-article-lang="bg"] span.art-lang-bg { display: inline; }
+
+    .art-page-main {
+      padding-top: calc(var(--header-h) + 28px);
+      padding-bottom: 72px;
+    }
+
+    .art-index-head {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .art-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .art-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .art-head-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .art-lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--hair);
+      gap: 2px;
+    }
+
+    .art-lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 34px;
+      min-width: 44px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .art-lang-btn.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--ring);
+    }
+
+    .art-rss-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+
+    .art-rss-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--ember);
+      color: var(--accent);
+    }
+
+    .art-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+
+    .art-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .art-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .art-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1.5px var(--ember), var(--shadow-lift);
+    }
+
+    .art-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .art-cat-badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .art-card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+    }
+
+    .art-card-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .art-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .art-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .art-card-cta {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Single Article Reader Layout */
+    .art-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .art-breadcrumb:hover {
+      color: var(--accent);
+    }
+
+    .art-reader-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 248px;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .art-prose {
+      min-width: 0;
+      max-width: 68ch;
+      font-size: 1.03rem;
+      line-height: 1.68;
+      color: var(--ink);
+    }
+
+    .art-prose h2 {
+      margin: 2.1em 0 0.65em;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.2vw, 1.68rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      scroll-margin-top: 84px;
+    }
+
+    .art-prose h2:first-child {
+      margin-top: 0;
+    }
+
+    .art-prose h3 {
+      margin: 1.6em 0 0.5em;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      scroll-margin-top: 84px;
+    }
+
+    .art-prose p {
+      margin: 0 0 1.15em;
+    }
+
+    .art-prose ul,
+    .art-prose ol {
+      margin: 0 0 1.2em;
+      padding-left: 1.35em;
+      display: grid;
+      gap: 7px;
+    }
+
+    .art-prose a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    .art-prose code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .art-quote {
+      margin: 1.4em 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--ember);
+      border-radius: 0 12px 12px 0;
+      background: var(--surface);
+      box-shadow: var(--ring);
+      color: var(--ink);
+    }
+
+    .art-quote p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .art-code-wrap {
+      margin: 1.35em 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--obsidian);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+
+    .art-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--obsidian-2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .art-copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fafafa;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out);
+    }
+
+    .art-copy-btn:hover {
+      background: rgba(47, 123, 246, 0.35);
+    }
+
+    .art-pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #e4ecff;
+    }
+
+    .art-pre code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      word-break: normal;
+    }
+
+    .art-table-wrap {
+      margin: 1.4em 0;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      max-width: 100%;
+    }
+
+    .art-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.48;
+      text-align: left;
+    }
+
+    .art-table th,
+    .art-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+    }
+
+    .art-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      white-space: nowrap;
+    }
+
+    .art-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .art-toc {
+      position: sticky;
+      top: 84px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 10px;
+    }
+
+    .art-toc-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .art-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .art-toc-list a {
+      display: block;
+      padding: 4px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 140ms var(--ease-out);
+    }
+
+    .art-toc-list a:hover {
+      color: var(--accent);
+    }
+
+    .art-nav-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .art-nav-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      text-decoration: none;
+      color: var(--ink);
+      display: grid;
+      gap: 4px;
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .art-nav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1.5px var(--ember), var(--shadow-md);
+    }
+
+    .art-nav-card span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .art-nav-card strong {
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 960px) {
+      .art-reader-grid {
+        grid-template-columns: 1fr;
+      }
+      .art-toc {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .art-grid,
+      .art-nav-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why AI Coding Agents Lie About UI (And How Ground-Truth Browser Verification Fixes It)",
+  "description": "LLMs predict text tokens, not rendered pixels. Here are the 5 real CSS, mobile, FOUC, and contrast bugs coding agents miss when reading source code, and how plinta-mcp + Playwright + axe-core replaces guesswork with proof.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": [
+    "en",
+    "bg"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Plinta",
+    "url": "https://github.com/tanev-design/plinta"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Plinta",
+    "url": "https://github.com/tanev-design/plinta"
+  },
+  "url": "https://tanev-design.github.io/plinta/articles/02-why-ai-agents-lie-about-ui.html"
+}
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
+  <header class="site-header is-scrolled">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="plintaHdrWarm" x1="10" y1="12" x2="36" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffb800"/>
+                <stop offset="55%" stop-color="#ff9a3c"/>
+                <stop offset="100%" stop-color="#e87918"/>
+              </linearGradient>
+              <linearGradient id="plintaHdrCool" x1="54" y1="10" x2="28" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#29abe2"/>
+                <stop offset="52%" stop-color="#2f7bf6"/>
+                <stop offset="100%" stop-color="#1a5fdf"/>
+              </linearGradient>
+            </defs>
+            <path d="M13 33.5L23.5 14.5C24.4 12.9 26.1 12 27.9 12H34.5L24.2 31H30.8L25.5 41.2H16.2C12.8 41.2 11.1 37 13 33.5Z" fill="url(#plintaHdrWarm)"/>
+            <path d="M15.5 41.2H31.2L26.8 52H18.4C14.8 52 12.6 48.2 14.1 44.8L15.5 41.2Z" fill="#d97706"/>
+            <path d="M51 30.5L40.5 49.5C39.6 51.1 37.9 52 36.1 52H29.5L39.8 33H33.2L38.5 22.8H47.8C51.2 22.8 52.9 27 51 30.5Z" fill="url(#plintaHdrCool)"/>
+            <path d="M48.5 22.8H32.8L37.2 12H45.6C49.2 12 51.4 15.8 49.9 19.2L48.5 22.8Z" fill="#1a5fdf"/>
+          </svg>
+        </span>
+        <span>Plinta</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="../tools.html" class="nav-link" data-i18n="navTools">Tools (47)</a></li>
+          <li><a href="../articles.html" class="nav-link" aria-current="page" data-i18n="navArticles">Articles</a></li>
+          <li><a href="../history.html" class="nav-link" data-i18n="navHistory">History</a></li>
+          <li><a href="../godmode.html" class="nav-link" data-i18n="navGodMode">God-Mode</a></li>
+          <li><a href="../prompts.html" class="nav-link" data-i18n="navAiPrompts">Prompts</a></li>
+          <li><a href="../index.html#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary</a></li>
+          <li><a href="../roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.5"/></svg></span>
+            <span id="lang-trigger-name">English</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="art-page-main">
+    <div class="container">
+      <div class="art-index-head">
+        <div class="art-kicker-row">
+          <a href="../articles.html" class="art-breadcrumb">
+            <span class="art-lang-en">&larr; All Engineering Articles</span>
+            <span class="art-lang-bg">&larr; Всички инженерни статии</span>
+          </a>
+          <div class="art-head-tools">
+            <div class="art-lang-switch" role="group" aria-label="Article language">
+              <button type="button" class="art-lang-btn is-active" data-set-art-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="art-lang-btn" data-set-art-lang="bg" aria-pressed="false">BG</button>
+            </div>
+            <a href="../rss.xml" class="art-rss-pill">RSS</a>
+          </div>
+        </div>
+
+        <div class="art-meta-row">
+          <span class="art-cat-badge"><span class="art-lang-en">Agentic Engineering</span><span class="art-lang-bg">Агентно инженерство</span></span>
+          <time datetime="2026-12-24"><span class="art-lang-en">Dec 24, 2026</span><span class="art-lang-bg">24.12.2026 г.</span></time>
+          <span>&middot;</span>
+          <span><span class="art-lang-en">4 min read</span><span class="art-lang-bg">3 мин четене</span></span>
+        </div>
+
+        <h1 class="art-h1"><span class="art-lang-en">Why AI Coding Agents Lie About UI (And How Ground-Truth Browser Verification Fixes It)</span><span class="art-lang-bg">Защо AI агентите лъжат за UI (и как реалната проверка в браузър решава проблема)</span></h1>
+        <p class="art-lead"><span class="art-lang-en">LLMs predict text tokens, not rendered pixels. Here are the 5 real CSS, mobile, FOUC, and contrast bugs coding agents miss when reading source code, and how plinta-mcp + Playwright + axe-core replaces guesswork with proof.</span><span class="art-lang-bg">Езиковите модели предвиждат текстови токени, а не рендирани пиксели. Виж 5 реални CSS, мобилни, FOUC и контрастни бъга, които агентите пропускат в кода, и как plinta-mcp + Playwright + axe-core заменят догадките с доказателства.</span></p>
+        <div class="art-tag-row"><span class="art-tag">Playwright</span><span class="art-tag">axe-core</span><span class="art-tag">MCP</span><span class="art-tag">plinta-mcp</span><span class="art-tag">CSS</span><span class="art-tag">Anti-Slop</span><span class="art-tag">WCAG</span></div>
+      </div>
+
+      <div class="art-reader-grid">
+        <article class="art-prose">
+          <div class="art-lang-en">
+<h2 id="en-the-blindness-problem-tokens-are-not-pixels">The Blindness Problem: Tokens Are Not Pixels</h2>
+<p>Ask an AI coding agent to build a responsive landing page or fix a mobile header. It edits three files, reads its own diff, and confidently replies: <em>&quot;Updated the layout and dark mode. Everything looks clean and responsive!&quot;</em></p>
+<p>Then you open the page at <code>390px</code> width. The navbar clips off the right edge, a white flash blinds you on every reload in dark mode, a table creates a 48px horizontal scrollbar, and secondary muted text sits at <code>2.9:1</code> contrast.</p>
+<p>The agent did not maliciously deceive you. It simply <strong>cannot see the rendered DOM</strong>. Language models operate over source strings: HTML tags, CSS rules, and utility classes. They never run the CSS cascade, never resolve computed layout geometry, never load a local <code>.woff2</code> font, and never compute post-compositing contrast ratios. When asked to evaluate visual quality from source code alone, the model predicts the most probable completion after clean-looking JSX: <em>&quot;Looks great.&quot;</em></p>
+<h2 id="en-five-real-ui-failures-static-code-reading-misses">Five Real UI Failures Static Code Reading Misses</h2>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Failure Mode</th><th>Why Static Reading Misses It</th><th>Deterministic Browser Signal</th></tr></thead><tbody><tr><td><code>390px</code> horizontal overflow</td><td><code>width: 100vw</code>, wide <code>&lt;code&gt;</code> blocks, or unclipped flex children look valid in CSS</td><td><code>document.documentElement.scrollWidth &gt; window.innerWidth</code></td></tr><tr><td>Dark-mode FOUC flash</td><td>Theme script sits at bottom of <code>&lt;body&gt;</code> or after stylesheets, or forgets <code>pageshow</code> bfcache sync</td><td>Boot script index check + rendered first-frame screenshot</td></tr><tr><td>Failed contrast &amp; missing ARIA names</td><td>Alpha-blended ink over tinted cards passes visual intuition in hex text</td><td><code>axe-core</code> WCAG 2.2 AA <code>color-contrast</code> &amp; <code>button-name</code> violations</td></tr><tr><td>Silent runtime asset failures</td><td>Typo in relative path (<code>../fonts/</code> vs <code>fonts/</code>) or JS null dereference compiles cleanly</td><td>Playwright <code>console</code> errors, <code>pageerror</code>, HTTP <code>&gt;= 400</code>, <code>img.naturalWidth === 0</code></td></tr><tr><td>Structural AI slop</td><td>Model defaults to centered purple-blob hero, 3-equal icon cards, <code>transition: all</code>, and filler prose</td><td>Static gate + anti-slop heuristic audit on rendered headings and geometry</td></tr></tbody></table></div>
+<h2 id="en-replacing-self-praise-with-the-ground-truth-loop">Replacing Self-Praise With the Ground-Truth Loop</h2>
+<p>The fix is architectural, not motivational. Telling an LLM <em>&quot;be very careful and double-check CSS&quot;</em> still leaves it blind. Giving the agent a deterministic <strong>Route -&gt; Build -&gt; Verify</strong> loop via MCP (<code>plinta-mcp</code>) turns subjective claims into falsifiable checks.</p>
+<h3 id="en-stage-1-route-only-relevant-rules-prevent-context-rot">Stage 1: Route Only Relevant Rules (Prevent Context Rot)</h3>
+<p>Stuffing a 13,000-token mega-prompt full of unrelated backend, 3D, and copywriting rules into every UI task degrades instruction following. Plinta's deterministic router (<code>plinta_route</code> or <code>node skills/plinta/scripts/route.mjs</code>) detects the stack and loads at most 1-3 playbooks (for example <code>02-design-systems-and-ui.md</code> and <code>13-motion-editorial-anti-slop.md</code>), keeping 77-92% of the context window free for actual code and tool output.</p>
+<p>You can measure the exact token and cost gap between a 13K mega-prompt and progressive routing using the <a href="../tools.html#ai-tokens">Prompt Token &amp; Cost Estimator</a>.</p>
+<h3 id="en-stage-2-fast-static-gate-200ms">Stage 2: Fast Static Gate (<code>&lt; 200ms</code>)</h3>
+<p>Before spinning up a browser, <code>plinta_gate</code> (or <code>node skills/plinta/scripts/gate.mjs &lt;dir&gt;</code>) checks every HTML, CSS, and JS file deterministically:</p>
+<ul><li>Validates every <code>.js</code>/<code>.mjs</code> file with <code>node --check</code></li><li>Verifies balanced CSS braces and flags <code>transition: all</code> or <code>width: 100vw</code></li><li>Checks <code>&lt;meta name=&quot;viewport&quot;&gt;</code>, single <code>&lt;h1&gt;</code> discipline, and image <code>alt</code> attributes</li><li>Ensures the <code>data-theme</code> boot script executes <strong>before</strong> the first <code>rel=&quot;stylesheet&quot;</code> link</li><li>Scans for accidental hardcoded API keys or live secret tokens</li></ul>
+<h3 id="en-stage-3-live-browser-verification-plinta-verify-page">Stage 3: Live Browser Verification (<code>plinta_verify_page</code>)</h3>
+<p>Once the static gate prints <code>0 FAIL</code>, the agent runs <code>plinta_verify_page</code> from <code>plinta-mcp</code> against the local dev server at both desktop (<code>1440x900</code>) and mobile (<code>390x844</code>):</p>
+<div class="art-code-wrap"><div class="art-code-bar"><span>json</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>{
+  &quot;tool&quot;: &quot;plinta_verify_page&quot;,
+  &quot;arguments&quot;: {
+    &quot;url&quot;: &quot;http://127.0.0.1:4400/articles.html&quot;,
+    &quot;viewports&quot;: [
+      { &quot;name&quot;: &quot;desktop&quot;, &quot;width&quot;: 1440, &quot;height&quot;: 900 },
+      { &quot;name&quot;: &quot;mobile&quot;, &quot;width&quot;: 390, &quot;height&quot;: 844 }
+    ],
+    &quot;runAxe&quot;: true,
+    &quot;captureScreenshots&quot;: true
+  }
+}</code></pre></div>
+<p>Instead of guessing, the agent receives structured JSON ground truth:</p>
+<ul><li>Exact <code>overflowPx</code> per viewport (<code>0</code> required)</li><li>Every <code>console.error</code>, uncaught exception, failed network request, and broken <code>&lt;img&gt;</code></li><li>Full <code>axe-core</code> WCAG 2.2 AA audit findings with offending CSS selectors</li><li>Anti-slop heuristics (detecting boilerplate gradients, nested-card clutter, or layout traps)</li><li>Real PNG screenshots saved for visual inspection before the agent is allowed to say &quot;done&quot;</li></ul>
+<h2 id="en-keep-mcp-tool-surface-lean">Keep MCP Tool Surface Lean</h2>
+<p>One subtle trap when adding verification tools to an agent is <strong>schema bloat</strong>: registering 40 verbose MCP tools consumes thousands of tokens before the user types a word.</p>
+<p><code>plinta-mcp</code> solves this with modular loading (<code>--modules=verify,llm,craft</code> or <code>PLINTA_MODULES</code>). If a coding session only needs deterministic UI verification, load <code>--modules=verify</code> to expose just the static gate, browser verifier, and health check. You can validate your own MCP tool JSON Schemas and scan tool descriptions for prompt-injection traps locally in the <a href="../tools.html#ai-mcp-schema">MCP Schema &amp; Injection Tester</a>.</p>
+<h2 id="en-the-rule-to-adopt-today">The Rule to Adopt Today</h2>
+<p>Never accept <em>&quot;looks great&quot;</em> without evidence. Require three artifacts at the end of every UI change:</p>
+<ol><li><code>plinta_gate</code> -&gt; <code>0 FAIL</code></li><li><code>plinta_verify_page</code> -&gt; <code>0</code> overflow at <code>1440px</code> and <code>390px</code>, <code>0</code> console/page errors, <code>0</code> critical <code>axe-core</code> violations</li><li>Rendered desktop and mobile screenshots inspected directly</li></ol>
+<p>When agents have eyes through Playwright and guardrails through deterministic gates, UI quality stops being a dice roll.</p>
+          </div>
+          <div class="art-lang-bg">
+<h2 id="bg-проблемът-със-слепотата-токените-не-са-пиксели">Проблемът със слепотата: токените не са пиксели</h2>
+<p>Помоли AI агент да направи адаптивна страница или да оправи мобилната навигация. Той редактира три файла, прочита собствения си diff и уверено отговаря: <em>„Обнових оформлението и тъмната тема. Всичко изглежда чисто и адаптивно!“</em></p>
+<p>После отваряш страницата на ширина <code>390px</code>. Менюто се реже вдясно, бяло примигване те заслепява при всяко презареждане в тъмен режим, таблицата отваря 48px хоризонтален скрол, а вторичният текст пада до контраст <code>2.9:1</code>.</p>
+<p>Агентът не те лъже умишлено. Той просто <strong>не вижда рендирания DOM</strong>. Езиковите модели работят само с текстови низове: HTML тагове, CSS правила и класове. Те никога не изчисляват CSS каскадата, реалната геометрия на кутиите, метриките на заредения <code>.woff2</code> шрифт или реалния контраст след наслагване на прозрачности. Когато оцени UI само по сорс кода, моделът предвижда най-вероятния текст след спретнат код: <em>„Изглежда чудесно.“</em></p>
+<h2 id="bg-пет-реални-ui-бъга-които-статичното-четене-пропуска">Пет реални UI бъга, които статичното четене пропуска</h2>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Проблем</th><th>Защо четенето на код го пропуска</th><th>Детерминистичен сигнал в браузъра</th></tr></thead><tbody><tr><td>Хоризонтален скрол на <code>390px</code></td><td><code>width: 100vw</code>, широки <code>&lt;code&gt;</code> блокове или flex елементи изглеждат валидни в CSS</td><td><code>document.documentElement.scrollWidth &gt; window.innerWidth</code></td></tr><tr><td>FOUC примигване в тъмна тема</td><td>Скриптът за темата е след CSS файловете или липсва <code>pageshow</code> bfcache синхрон</td><td>Проверка на реда в <code>&lt;head&gt;</code> + реален кадър при зареждане</td></tr><tr><td>Слаб контраст и липсващи ARIA имена</td><td>Полупрозрачен текст върху тонирана карта изглежда добре като HEX код</td><td><code>axe-core</code> WCAG 2.2 AA грешки за <code>color-contrast</code> и <code>button-name</code></td></tr><tr><td>Тихи грешки при зареждане на ресурси</td><td>Сгрешен относителен път (<code>../fonts/</code> срещу <code>fonts/</code>) или JS null грешка</td><td>Playwright <code>console</code> грешки, <code>pageerror</code>, HTTP <code>&gt;= 400</code>, <code>img.naturalWidth === 0</code></td></tr><tr><td>Структурен AI slop</td><td>Центриран Hero върху лилав градиент, 3 еднакви иконни карти, <code>transition: all</code></td><td>Статичен gate + anti-slop евристики върху реалния DOM</td></tr></tbody></table></div>
+<h2 id="bg-замяна-на-догадките-с-ground-truth-цикъл">Замяна на догадките с Ground-Truth цикъл</h2>
+<p>Решението е архитектурно, не мотивационно. Да кажеш на модела <em>„бъди много внимателен с CSS“</em> го оставя сляп. Истинската промяна идва от детерминистичен цикъл <strong>Route -&gt; Build -&gt; Verify</strong> през MCP (<code>plinta-mcp</code>), който превръща субективните твърдения в проверими факти.</p>
+<h3 id="bg-стъпка-1-зареди-само-нужните-правила-срещу-context-rot">Стъпка 1: Зареди само нужните правила (срещу Context Rot)</h3>
+<p>Изсипването на 13,000-токенов мега-промпт с несвързани бекенд, 3D и копирайтинг инструкции във всяка UI задача влошава спазването на правилата. Детерминистичният рутер на Plinta (<code>plinta_route</code> или <code>node skills/plinta/scripts/route.mjs</code>) разпознава стека и зарежда максимум 1-3 плейбука (например <code>02-design-systems-and-ui.md</code> и <code>13-motion-editorial-anti-slop.md</code>), спестявайки 77-92% от контекста.</p>
+<p>Можеш да измериш точната разлика в токени и месечен разход между 13K мега-промпт и прогресивното рутиране в <a href="../tools.html#ai-tokens">Prompt Token &amp; Cost калкулатора</a>.</p>
+<h3 id="bg-стъпка-2-бърз-статичен-gate-200ms">Стъпка 2: Бърз статичен gate (<code>&lt; 200ms</code>)</h3>
+<p>Преди да стартира браузър, <code>plinta_gate</code> (или <code>node skills/plinta/scripts/gate.mjs &lt;dir&gt;</code>) проверява всеки HTML, CSS и JS файл:</p>
+<ul><li>Валидира всеки <code>.js</code>/<code>.mjs</code> файл чрез <code>node --check</code></li><li>Проверява баланса на CSS скобите и сигнализира за <code>transition: all</code> и <code>width: 100vw</code></li><li>Проверява <code>&lt;meta name=&quot;viewport&quot;&gt;</code>, единствен <code>&lt;h1&gt;</code> и <code>alt</code> атрибути на снимките</li><li>Гарантира, че <code>data-theme</code> скриптът стои <strong>преди</strong> първия <code>rel=&quot;stylesheet&quot;</code></li><li>Сканира за случайно оставени API ключове или тайни токени</li></ul>
+<h3 id="bg-стъпка-3-реална-проверка-в-браузър-plinta-verify-page">Стъпка 3: Реална проверка в браузър (<code>plinta_verify_page</code>)</h3>
+<p>След като статичният gate върне <code>0 FAIL</code>, агентът пуска <code>plinta_verify_page</code> от <code>plinta-mcp</code> върху локалния сървър на десктоп (<code>1440x900</code>) и телефон (<code>390x844</code>):</p>
+<div class="art-code-wrap"><div class="art-code-bar"><span>json</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>{
+  &quot;tool&quot;: &quot;plinta_verify_page&quot;,
+  &quot;arguments&quot;: {
+    &quot;url&quot;: &quot;http://127.0.0.1:4400/articles.html&quot;,
+    &quot;viewports&quot;: [
+      { &quot;name&quot;: &quot;desktop&quot;, &quot;width&quot;: 1440, &quot;height&quot;: 900 },
+      { &quot;name&quot;: &quot;mobile&quot;, &quot;width&quot;: 390, &quot;height&quot;: 844 }
+    ],
+    &quot;runAxe&quot;: true,
+    &quot;captureScreenshots&quot;: true
+  }
+}</code></pre></div>
+<p>Вместо да гадае, агентът получава структурирани JSON факти:</p>
+<ul><li>Точен <code>overflowPx</code> за всеки екран (изисква се <code>0</code>)</li><li>Всяка <code>console.error</code>, необработено JS изключение, 404 ресурс и счупена <code>&lt;img&gt;</code> снимка</li><li>Пълен <code>axe-core</code> WCAG 2.2 AA доклад с точните CSS селектори</li><li>Anti-slop проверки за шаблонни градиенти и визуално претрупване</li><li>Реални PNG скрийншоти за директна визуална инспекция преди задачата да се обяви за готова</li></ul>
+<h2 id="bg-пази-mcp-схемите-леки">Пази MCP схемите леки</h2>
+<p>Чест капан при MCP сървърите е <strong>schema bloat</strong>: регистрирането на 40 обемисти инструмента изяжда хиляди токени още преди потребителят да напише дума.</p>
+<p><code>plinta-mcp</code> решава това с модулно зареждане (<code>--modules=verify,llm,craft</code> или <code>PLINTA_MODULES</code>). Ако сесията има нужда само от проверка на интерфейса, пусни <code>--modules=verify</code>. Можеш да валидираш собствени MCP JSON схеми и да проверяваш описанията им за prompt injection локално в <a href="../tools.html#ai-mcp-schema">MCP Schema &amp; Injection тестера</a>.</p>
+<h2 id="bg-правилото-което-да-въведеш-днес">Правилото, което да въведеш днес</h2>
+<p>Никога не приемай <em>„изглежда чудесно“</em> без доказателство. Изисквай три артефакта след всяка UI промяна:</p>
+<ol><li><code>plinta_gate</code> -&gt; <code>0 FAIL</code></li><li><code>plinta_verify_page</code> -&gt; <code>0</code> хоризонтално преливане на <code>1440px</code> и <code>390px</code>, <code>0</code> конзолни грешки, <code>0</code> критични <code>axe-core</code> нарушения</li><li>Директно прегледани десктоп и мобилни скрийншоти</li></ol>
+<p>Когато агентите получат очи чрез Playwright и детерминистични бариери, качеството на интерфейса престава да бъде въпрос на късмет.</p>
+          </div>
+        </article>
+
+        <aside class="art-toc" aria-label="Table of contents">
+          <div class="art-toc-title"><span class="art-lang-en">On This Page</span><span class="art-lang-bg">Съдържание</span></div>
+          <ul class="art-toc-list art-lang-en"><li><a href="#en-the-blindness-problem-tokens-are-not-pixels">The Blindness Problem: Tokens Are Not Pixels</a></li><li><a href="#en-five-real-ui-failures-static-code-reading-misses">Five Real UI Failures Static Code Reading Misses</a></li><li><a href="#en-replacing-self-praise-with-the-ground-truth-loop">Replacing Self-Praise With the Ground-Truth Loop</a></li><li><a href="#en-keep-mcp-tool-surface-lean">Keep MCP Tool Surface Lean</a></li><li><a href="#en-the-rule-to-adopt-today">The Rule to Adopt Today</a></li></ul>
+          <ul class="art-toc-list art-lang-bg"><li><a href="#bg-проблемът-със-слепотата-токените-не-са-пиксели">Проблемът със слепотата: токените не са пиксели</a></li><li><a href="#bg-пет-реални-ui-бъга-които-статичното-четене-пропуска">Пет реални UI бъга, които статичното четене пропуска</a></li><li><a href="#bg-замяна-на-догадките-с-ground-truth-цикъл">Замяна на догадките с Ground-Truth цикъл</a></li><li><a href="#bg-пази-mcp-схемите-леки">Пази MCP схемите леки</a></li><li><a href="#bg-правилото-което-да-въведеш-днес">Правилото, което да въведеш днес</a></li></ul>
+          <div style="border-top:1px solid var(--hair);padding-top:10px;display:grid;gap:6px;">
+            <a href="../tools.html#ai-vram" style="font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600;">Local LLM VRAM Calc &rarr;</a>
+            <a href="../tools.html#ai-tokens" style="font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600;">Token &amp; Cost Estimator &rarr;</a>
+            <a href="../tools.html#ai-mcp-schema" style="font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600;">MCP Schema Tester &rarr;</a>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="art-nav-footer" aria-label="Related articles">
+        <a href="../articles.html" class="art-nav-card">
+          <span><span class="art-lang-en">Index</span><span class="art-lang-bg">Индекс</span></span>
+          <strong><span class="art-lang-en">Back to all Plinta Articles</span><span class="art-lang-bg">Обратно към всички статии в Plinta</span></strong>
+        </a>
+        <a href="01-qwen4-local-12gb-gpu.html" class="art-nav-card"><span><span class="art-lang-en">&larr; Previous Article</span><span class="art-lang-bg">&larr; Предишна статия</span></span><strong><span class="art-lang-en">Running Qwen 4 35B-A3B Locally on a 12 GB GPU at 950 tok/s Prefill</span><span class="art-lang-bg">Локален Qwen 4 35B-A3B на 12 GB видеокарта с 950 tok/s prefill</span></strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <h2 class="footer-cta-title" data-i18n="supportTitle">Build &amp; ship better sites for free</h2>
+          <p class="footer-cta-sub" data-i18n="supportDesc">Open-source visual craft education, 47 browser-local tools, bilingual engineering notes, and the Plinta auto-routing AI skill.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footerResources">Resources</h3>
+          <ul class="footer-col-links">
+            <li><a href="../tools.html" data-i18n="navTools">Tools (47)</a></li>
+            <li><a href="../articles.html" data-i18n="navArticles">Articles</a></li>
+            <li><a href="../history.html" data-i18n="navHistory">History</a></li>
+            <li><a href="../godmode.html" data-i18n="navGodMode">God-Mode</a></li>
+            <li><a href="../prompts.html" data-i18n="navAiPrompts">Prompts</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footerProject">Project</h3>
+          <ul class="footer-col-links">
+            <li><a href="../roadmap.html" data-i18n="navRoadmap">Roadmap</a></li>
+            <li><a href="../rss.xml">RSS Feed</a></li>
+            <li><a href="../llms.txt">llms.txt</a></li>
+            <li><a href="https://github.com/tanev-design/plinta" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
+        <span data-i18n="footerLegal">MIT License &middot; Zero Tracking &middot; Zero Paywalls</span>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-stage">
+      <div class="footer-ember-glow" aria-hidden="true"></div>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top of Plinta">Plinta</a>
+    </div>
+  </footer>
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/flags-and-icons.js" defer></script>
+  <script src="../js/plinta-i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/plinta-shell.js" defer></script>
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var btns = document.querySelectorAll("[data-set-art-lang]");
+      function syncBtns(active) {
+        btns.forEach(function(b){
+          var on = b.getAttribute("data-set-art-lang") === active;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      var initial = root.getAttribute("data-lang") === "bg" ? "bg" : "en";
+      syncBtns(initial);
+      btns.forEach(function(b){
+        b.addEventListener("click", function(){
+          var code = b.getAttribute("data-set-art-lang");
+          root.setAttribute("data-article-lang", code);
+          syncBtns(code);
+        });
+      });
+      var obs = new MutationObserver(function(){
+        var g = root.getAttribute("data-lang") === "bg" ? "bg" : "en";
+        root.removeAttribute("data-article-lang");
+        syncBtns(g);
+      });
+      obs.observe(root, { attributes: true, attributeFilter: ["data-lang"] });
+
+      document.querySelectorAll("[data-art-copy]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var wrap = btn.closest(".art-code-wrap");
+          var code = wrap ? wrap.querySelector("pre code") : null;
+          var txt = code ? code.textContent : "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(function(){});
+          }
+          var prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function(){ btn.textContent = prev; }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -488,15 +488,16 @@
           [/seo|aio|geo|schema|json-ld|llms\.txt|sitemap|meta/, "07-seo-aio-geo.md"],
           [/lcp|cls|inp|bug|flash|perf|speed|debug|overflow/, "08-debugging-and-perf.md"],
           [/test|playwright|ci|docker|deploy|ship/, "09-testing-and-launch.md"],
-          [/local|offline|canvas|crypto|pwa|tool/, "10-local-first-web-tools.md"]
+          [/local|offline|canvas|crypto|pwa|tool/, "10-local-first-web-tools.md"],
+          [/motionsites|kinetic|anti-?slop|slop|choreography|awwwards/, "13-motion-editorial-anti-slop.md"]
         ];
         const hits = [];
         rules.forEach(([re, file]) => { if (re.test(q) && hits.length < 3) hits.push(file); });
         if (!hits.length) hits.push("02-design-systems-and-ui.md", "12-routing-and-modes.md");
-        const saved = Math.round(((12 - hits.length) / 12) * 100);
+        const saved = Math.round(((13 - hits.length) / 13) * 100);
         if (routeSaved) routeSaved.textContent = `${saved}% context saved`;
         if (routeOut) {
-          routeOut.textContent = `$ node skills/plinta/scripts/route.mjs "${text || "..."}"\n\nmode      : ${mode}\nplaybooks : ${hits.join("\n            ")}\ncap       : ${hits.length} / 12 loaded (zero context rot)`;
+          routeOut.textContent = `$ node skills/plinta/scripts/route.mjs "${text || "..."}"\n\nmode      : ${mode}\nplaybooks : ${hits.join("\n            ")}\ncap       : ${hits.length} / 13 loaded (zero context rot)`;
         }
       }
       if (routeInput) routeInput.addEventListener("input", () => runLiveRoute(routeInput.value));

@@ -6,17 +6,25 @@
 (function () {
   "use strict";
 
+  const BASE = document.documentElement.getAttribute("data-base") || "";
+
   const STATIC_ITEMS = [
-    { title: "Plinta Home & 9 Visual Labs", sub: "Atmospheric showcase, Launch Gate & 660-term encyclopedia", cat: "Page", url: "index.html" },
-    { title: "Plinta Local Tools OS (44 Tools)", sub: "100% browser-local Image, CSS, Dev, Crypto, Text, Audio & Invoice studios", cat: "OS", url: "tools.html" },
-    { title: "Design & Art History Museum + Sketching Lab", sub: "13 historical movements, Perspective & Chiaroscuro simulators, Rams & Vitruvius", cat: "History", url: "history.html" },
-    { title: "Zero-to-God-Mode Animated Tutorial", sub: "10 interactive animated engineering steps + live Plinta skill router", cat: "Guide", url: "godmode.html" },
-    { title: "30 Step-by-Step Production AI Prompts", sub: "Live-customizable blueprints for websites, Next.js, GSAP, 3D, Auth & SEO", cat: "Prompts", url: "prompts.html" },
-    { title: "7-Phase Mastery Roadmap", sub: "Tracked self-study curriculum from newbie to production", cat: "Plan", url: "roadmap.html" },
-    { title: "Install Plinta Viral AI Skill (SKILL.md)", sub: "npx skills add tanev-design/plinta — 12 auto-routed playbooks + CLI scripts", cat: "Skill", url: "godmode.html#skill-router" }
+    { title: "Plinta Home & 9 Visual Labs", sub: "Atmospheric showcase, Launch Gate & 660-term encyclopedia", cat: "Page", url: BASE + "index.html" },
+    { title: "Plinta Local Tools OS (47 Tools)", sub: "100% browser-local AI/LLM, Image, CSS, Dev, Crypto, Text, Audio & Invoice studios", cat: "OS", url: BASE + "tools.html" },
+    { title: "Engineering Articles (EN + BG)", sub: "Local Qwen 4 35B-A3B on 12 GB GPU & Ground-Truth UI Verification via plinta-mcp", cat: "Articles", url: BASE + "articles.html" },
+    { title: "Running Qwen 4 35B-A3B Locally on a 12 GB GPU", sub: "llama.cpp Vulkan lazy NVMe streaming: 378 -> 950 tok/s prefill & 12.7 -> 4.8 GB RAM", cat: "Article", url: BASE + "articles/01-qwen4-local-12gb-gpu.html" },
+    { title: "Why AI Coding Agents Lie About UI", sub: "How plinta-mcp + Playwright + axe-core + anti-slop checks replace guesswork with proof", cat: "Article", url: BASE + "articles/02-why-ai-agents-lie-about-ui.html" },
+    { title: "Design & Art History Museum + Sketching Lab", sub: "13 historical movements, Perspective & Chiaroscuro simulators, Rams & Vitruvius", cat: "History", url: BASE + "history.html" },
+    { title: "Zero-to-God-Mode Animated Tutorial", sub: "10 interactive animated engineering steps + live Plinta skill router", cat: "Guide", url: BASE + "godmode.html" },
+    { title: "30 Step-by-Step Production AI Prompts", sub: "Live-customizable blueprints for websites, Next.js, GSAP, 3D, Auth & SEO", cat: "Prompts", url: BASE + "prompts.html" },
+    { title: "7-Phase Mastery Roadmap", sub: "Tracked self-study curriculum from newbie to production", cat: "Plan", url: BASE + "roadmap.html" },
+    { title: "Install Plinta Viral AI Skill (SKILL.md)", sub: "npx skills add tanev-design/plinta — 13 auto-routed playbooks + plinta-mcp", cat: "Skill", url: BASE + "godmode.html#skill-router" }
   ];
 
   const TOOL_QUICK_LIST = [
+    ["ai-vram", "Local LLM VRAM, RAM & KV-Cache Calc", "AI & LLM", "Dense & MoE GGUF presets (Qwen 4 35B-A3B, BgGPT 4) + llama-server flags"],
+    ["ai-tokens", "Prompt Token, Context & Cost Estimator", "AI & LLM", "BPE tokens, context fill & 13K mega-prompt vs Plinta routing cost"],
+    ["ai-mcp-schema", "MCP Schema & Prompt Injection Tester", "AI & LLM", "Validate MCP JSON Schema, scan tool poisoning & export Hermes/OpenClaw/Claude configs"],
     ["img-compress", "Image Compressor & Converter", "Image", "PNG / JPG / WebP live quality + pipe output"],
     ["img-resize", "Image Resizer & Cropper", "Image", "Exact px, % or 1:1 / 16:9 / OG 1200x630 crop"],
     ["img-filters", "12-Filter & Duotone Effects Studio", "Image", "Duotone, grain, sepia, vignette, blur, posterize"],
@@ -66,11 +74,11 @@
   function buildSearchIndex() {
     const list = STATIC_ITEMS.slice();
     TOOL_QUICK_LIST.forEach(([id, title, cat, sub]) => {
-      list.push({ title, sub, cat: `Tool · ${cat}`, url: `tools.html#${id}` });
+      list.push({ title, sub, cat: `Tool · ${cat}`, url: `${BASE}tools.html#${id}` });
     });
     if (Array.isArray(window.CRAFT_DESIGN_HISTORY)) {
       window.CRAFT_DESIGN_HISTORY.forEach((era) => {
-        list.push({ title: `${era.name} (${era.era})`, sub: `${era.origin} — ${era.eli5}`, cat: "History", url: `history.html#${era.id}` });
+        list.push({ title: `${era.name} (${era.era})`, sub: `${era.origin} — ${era.eli5}`, cat: "History", url: `${BASE}history.html#${era.id}` });
       });
     }
     const termPools = [
@@ -82,7 +90,7 @@
     termPools.forEach((arr) => {
       if (!Array.isArray(arr)) return;
       arr.forEach((t) => {
-        list.push({ title: t.en, sub: t.eli5En || t.defEn, cat: t.catLabelEn || "Term", url: `index.html#encyclopedia`, query: t.en });
+        list.push({ title: t.en, sub: t.eli5En || t.defEn, cat: t.catLabelEn || "Term", url: `${BASE}index.html#encyclopedia`, query: t.en });
       });
     });
     return list;
@@ -99,7 +107,7 @@
       <div class="cmdk-dialog">
         <div class="cmdk-input-row">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="plinta-cmdk-input" class="cmdk-input" type="search" placeholder="Search 44 local tools, 13 design eras, 660 terms, prompts, or commands..." autocomplete="off">
+          <input id="plinta-cmdk-input" class="cmdk-input" type="search" placeholder="Search 47 local tools, articles, 13 design eras, 660 terms, or commands..." autocomplete="off">
           <span class="cmdk-kbd">ESC</span>
         </div>
         <div id="plinta-cmdk-list" class="cmdk-list"></div>
@@ -237,20 +245,20 @@
     if (!document.getElementById("plinta-mobile-dock")) {
       const p = window.location.pathname;
       const isTools = p.endsWith("tools.html");
+      const isArticles = p.endsWith("articles.html") || p.includes("/articles/");
       const isHistory = p.endsWith("history.html");
-      const isGuide = p.endsWith("godmode.html");
-      const isHome = !isTools && !isHistory && !isGuide && !p.endsWith("prompts.html") && !p.endsWith("roadmap.html");
+      const isHome = !isTools && !isArticles && !isHistory && !p.endsWith("godmode.html") && !p.endsWith("prompts.html") && !p.endsWith("roadmap.html");
 
       const dock = document.createElement("nav");
       dock.id = "plinta-mobile-dock";
       dock.className = "plinta-mobile-dock";
       dock.setAttribute("aria-label", "Mobile Quick Dock");
       dock.innerHTML = `
-        <a href="index.html" class="dock-item${isHome ? " is-active" : ""}">
+        <a href="${BASE}index.html" class="dock-item${isHome ? " is-active" : ""}">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
           <span>Home</span>
         </a>
-        <a href="tools.html" class="dock-item${isTools ? " is-active" : ""}">
+        <a href="${BASE}tools.html" class="dock-item${isTools ? " is-active" : ""}">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
           <span>Tools</span>
         </a>
@@ -258,13 +266,13 @@
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span>Search</span>
         </button>
-        <a href="history.html" class="dock-item${isHistory ? " is-active" : ""}">
+        <a href="${BASE}articles.html" class="dock-item${isArticles ? " is-active" : ""}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <span>Articles</span>
+        </a>
+        <a href="${BASE}history.html" class="dock-item${isHistory ? " is-active" : ""}">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16h12"/><path d="M8 12V6h8v6"/></svg>
           <span>History</span>
-        </a>
-        <a href="godmode.html" class="dock-item${isGuide ? " is-active" : ""}">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span>Guide</span>
         </a>`;
       document.body.appendChild(dock);
       const fab = document.getElementById("dock-cmdk-btn");

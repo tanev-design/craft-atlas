@@ -21,8 +21,9 @@ const PLAYBOOKS = [
   { id: "08", file: "references/08-debugging-and-perf.md", name: "Root Debugging & Core Web Vitals", rx: /\b(bug|fix|error|crash|debug|slow|speed|lcp|inp|cls|vitals|flash|flicker|memory leak|broken|overflow|stack trace|profil|perf)\b/i },
   { id: "09", file: "references/09-testing-and-launch.md", name: "Playwright, CI/CD & Zero-Downtime Deploy", rx: /\b(test|playwright|vitest|jest|ci|cd|github action|docker|deploy|vercel|cloudflare|dns|ssl|domain|launch|ship|production|monitor|rollback|health)\b/i },
   { id: "10", file: "references/10-local-first-web-tools.md", name: "Local-First Browser Tools & Offline PWA", rx: /\b(local-?first|offline|pwa|service worker|indexeddb|canvas|web crypto|web audio|mediarecorder|pdf|image compress|tool|generator|calculator|converter|client-side|wasm|dropzone)\b/i },
-  { id: "11", file: "references/11-copywriting-and-i18n.md", name: "Copywriting, Anti-Slop Prose & i18n", rx: /\b(copy|copywrit|headline|microcopy|i18n|translat|language|locale|rtl|slop|tone|voice|readme|docs)\b/i },
-  { id: "12", file: "references/12-routing-and-modes.md", name: "Steering Modes (Build/Audit/Polish/Teach)", rx: /\b(\/?audit|\/?polish|\/?bolder|\/?quieter|\/?harden|\/?optimize|\/?teach|\/?ship|critique|review|explain|eli5|newbie|beginner|tutorial)\b/i }
+  { id: "11", file: "references/11-copywriting-and-i18n.md", name: "Copywriting, Anti-Slop Prose & i18n", rx: /\b(copy|copywrit|headline|microcopy|i18n|translat|language|locale|rtl|tone|voice|readme|docs)\b/i },
+  { id: "12", file: "references/12-routing-and-modes.md", name: "Steering Modes (Build/Audit/Polish/Teach)", rx: /\b(\/?audit|\/?polish|\/?bolder|\/?quieter|\/?harden|\/?optimize|\/?teach|\/?ship|critique|review|explain|eli5|newbie|beginner|tutorial)\b/i },
+  { id: "13", file: "references/13-motion-editorial-anti-slop.md", name: "Motion-First Editorial & Anti-Slop Craft", rx: /\b(motionsites|kinetic|editorial motion|motion-?first|anti-?slop|ai slop|slop|scroll choreography|masked reveal|kinetic type|typography reveal|pinned scroll|awwwards|purple blob)\b/i }
 ];
 
 function detectStack(dir) {

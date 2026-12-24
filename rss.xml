@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Plinta Engineering Articles</title>
+    <link>https://tanev-design.github.io/plinta/articles.html</link>
+    <atom:link href="https://tanev-design.github.io/plinta/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Measured, zero-filler engineering notes on local LLMs, deterministic UI verification, MCP tool craft, and anti-slop frontend systems.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Running Qwen 4 35B-A3B Locally on a 12 GB GPU at 950 tok/s Prefill</title>
+      <link>https://tanev-design.github.io/plinta/articles/01-qwen4-local-12gb-gpu.html</link>
+      <guid isPermaLink="true">https://tanev-design.github.io/plinta/articles/01-qwen4-local-12gb-gpu.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Local AI Infrastructure</category>
+      <description>How llama.cpp Vulkan lazy NVMe streaming (--load-mode none --lazy-mode on) cuts resident RAM from 12.7 GB to 4.8 GB and lifts prompt prefill from 378 to 950 tok/s on an AMD RX 7700 XT with 64K context wired into Hermes Agent.</description>
+    </item>
+    <item>
+      <title>Why AI Coding Agents Lie About UI (And How Ground-Truth Browser Verification Fixes It)</title>
+      <link>https://tanev-design.github.io/plinta/articles/02-why-ai-agents-lie-about-ui.html</link>
+      <guid isPermaLink="true">https://tanev-design.github.io/plinta/articles/02-why-ai-agents-lie-about-ui.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Agentic Engineering</category>
+      <description>LLMs predict text tokens, not rendered pixels. Here are the 5 real CSS, mobile, FOUC, and contrast bugs coding agents miss when reading source code, and how plinta-mcp + Playwright + axe-core replaces guesswork with proof.</description>
+    </item>
+  </channel>
+</rss>

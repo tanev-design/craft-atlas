@@ -17,7 +17,7 @@ npx skills add tanev-design/plinta
 .\install.ps1
 ```
 
-## 12 Auto-Routed Playbooks (`references/`)
+## 13 Auto-Routed Playbooks (`references/`)
 
 1. `01-art-direction-and-history.md` : Grounded historical aesthetics (Bauhaus, Swiss, Ma/Wabi-Sabi, Brutalism, Art Deco, Rams, Editorial), composition, imagery guardrails.
 2. `02-design-systems-and-ui.md` : OKLCH 60-30-10 tokens, concentric radii, fluid `clamp()` type, zero-FOUC `<head>` theme boot + bfcache/tab sync, WCAG 2.2 AA, `390px`/`320px` mobile.
@@ -31,6 +31,14 @@ npx skills add tanev-design/plinta
 10. `10-local-first-web-tools.md` : 100%-browser-local studios (Canvas, Web Crypto AES-256-GCM, Web Audio, IndexedDB/localStorage, URL-hash presets, cross-tool piping, offline PWA).
 11. `11-copywriting-and-i18n.md` : Plain human prose (zero AI tells or em/en dashes), verb+object microcopy, 3-part errors, i18n key parity, RTL logical CSS, `35%` expansion headroom.
 12. `12-routing-and-modes.md` : Steering mode contracts and 3-playbook token-cap rules.
+13. `13-motion-editorial-anti-slop.md` : Motion-first editorial craft, single-clock GPU motion, kinetic hero typography, scroll choreography, anti-slop guardrails, `prefers-reduced-motion`, and live browser verification via `plinta-mcp`.
+
+## Ground-Truth Verification Loop (`plinta-mcp`)
+
+Pair the Plinta skill with `plinta-mcp` (`verify`, `llm`, `craft`, optional `bg` modules) so agents never guess from source code:
+- **Route:** `plinta_route` (or `node scripts/route.mjs`) loads 1-3 playbooks.
+- **Static Gate:** `plinta_gate` (or `node scripts/gate.mjs`) catches syntax, FOUC order, CSS bugs, and secrets in `< 200ms`.
+- **Live Browser Proof:** `plinta_verify_page` runs Playwright at `1440x900` & `390x844` with `axe-core` contrast/a11y and anti-slop checks.
 
 ## 9 Steering Modes
 
@@ -41,11 +49,11 @@ Invoke any mode explicitly in your prompt (e.g. `audit`, `polish`, `ship`):
 
 ```bash
 # 1. Deterministic router: detect workspace stack and pick 1-3 playbooks
-node scripts/route.mjs "build an offline image compressor PWA" .
+node scripts/route.mjs "build a kinetic editorial hero with anti-slop guardrails" .
 
 # 2. Static production gate (< 200ms): FOUC order, CSS braces, JS syntax, secrets, a11y
 node scripts/gate.mjs ./src
 
-# 3. Skill health doctor: verify all 17 files and SKILL.md frontmatter
+# 3. Skill health doctor: verify all 18 files and SKILL.md frontmatter
 node scripts/doctor.mjs
 ```

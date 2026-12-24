@@ -1,13 +1,17 @@
 /* Plinta Offline-Ready Service Worker (v3: Cache-First for immutable fonts & fonts.css, Network-First for pages/code) */
-const CACHE_NAME = "plinta-os-v3";
+const CACHE_NAME = "plinta-os-v4";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/tools.html",
+  "/articles.html",
+  "/articles/01-qwen4-local-12gb-gpu.html",
+  "/articles/02-why-ai-agents-lie-about-ui.html",
   "/history.html",
   "/godmode.html",
   "/prompts.html",
   "/roadmap.html",
+  "/rss.xml",
   "/favicon.svg",
   "/manifest.webmanifest",
   "/css/fonts.css",

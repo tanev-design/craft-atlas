@@ -1,16 +1,18 @@
 # Plinta
 
-> Free 14-language installable browser OS, Design & Art History Museum, 660-term visual craft and full-stack engineering encyclopedia, and open-source auto-routing AI Agent Skill.
+> Free 14-language installable browser OS (47 local tools incl. Local AI/LLM), bilingual engineering articles, Design & Art History Museum, 660-term craft and engineering encyclopedia, and open-source auto-routing AI Agent Skill paired with `plinta-mcp`.
 
 ## Core Surfaces
-- [Plinta Home & 9 Interactive Visual Labs](index.html): Live 4-mode interactive workbench, 9 mathematically accurate visual laboratories, 16-check Production Launch Gate, SEO/AIO/GEO Matrix, and 660-term searchable encyclopedia.
-- [Plinta Local Tools OS (44 Browser-Local Studios)](tools.html): Zero-upload client-side suites for Image, Design/CSS, Developer, Privacy/Web Crypto, Text/QR, and Business/Media with Cross-Tool Piping and shareable URL-Hash Presets.
-- [Design & Art History Museum + Sketching Studio](history.html): 13 chronological design and architecture movements with unique uncropped 16:9 plates, live 3D 1pt/2pt Perspective Engine, Chiaroscuro Light Physics canvas, and Composition Grid Lab.
-- [Zero-to-God-Mode Animated Tutorial & Skill Router](godmode.html): 10 interactive full-stack engineering steps plus live 12-playbook Plinta skill auto-router.
+- [Plinta Home & 9 Interactive Visual Labs](index.html): Live 4-mode interactive workbench, 5 memorized craft numbers, 9 visual laboratories, 16-check Production Launch Gate, SEO/AIO/GEO Matrix, and 660-term searchable encyclopedia.
+- [Plinta Local Tools OS (47 Browser-Local Studios)](tools.html): Zero-upload client-side suites across 7 categories: AI & Local LLM (`#ai-vram`, `#ai-tokens`, `#ai-mcp-schema`), Image, Design/CSS, Developer, Privacy/Web Crypto, Text/QR, and Business/Media with Cross-Tool Piping and Shareable URL-Hash Presets.
+- [Engineering Articles (EN + BG)](articles.html): Measured field notes compiled from Markdown ([RSS Feed](rss.xml)), including [Running Qwen 4 35B-A3B Locally on a 12 GB GPU](articles/01-qwen4-local-12gb-gpu.html) and [Why AI Coding Agents Lie About UI](articles/02-why-ai-agents-lie-about-ui.html).
+- [Design & Art History Museum + Sketching Studio](history.html): 13 chronological design and architecture movements with uncropped 16:9 plates, live 3D 1pt/2pt Perspective Engine, Chiaroscuro Light Physics canvas, and Composition Grid Lab.
+- [Zero-to-God-Mode Animated Tutorial & Skill Router](godmode.html): 10 interactive full-stack engineering steps plus live Plinta skill auto-router.
 - [30 Production AI Prompts](prompts.html): Customizable step-by-step engineering and design specifications for Next.js, GSAP, Three.js, Auth, Security, and SEO/GEO.
 - [7-Phase Mastery Roadmap](roadmap.html): Self-tracked curriculum from beginner to production engineering.
 
-## Agent Skill & Machine Discovery
-- [Complete Reference Dump](llms-full.txt): Canonical plain-Markdown summary of Plinta's architecture, 44 tools, 12 skill playbooks, and zero-dependency CLI scripts.
+## Agent Skill, `plinta-mcp` & Machine Discovery
+- [Complete Reference Dump](llms-full.txt): Canonical plain-Markdown summary of Plinta's architecture, 47 tools, bilingual articles, 13 skill playbooks (incl. Playbook 13 Motion-First Editorial & Anti-Slop), `plinta-mcp` Ground-Truth Workbench, and zero-dependency CLI scripts.
 - [Read-Only Catalog Spec](openapi.json): OpenAPI 3.1 manifest describing Plinta's static discovery assets and CLI contracts.
-- [Plinta Skill Entrypoint](SKILL.md): Universal progressive-disclosure agent skill (`npx skills add tanev-design/plinta`).
+- [Plinta Skill Entrypoint](SKILL.md): Universal slim (<60-line) progressive-disclosure agent skill (`npx skills add tanev-design/plinta`) implementing `Route -> Build -> Verify via plinta-mcp`.
+- [RSS 2.0 Feed](rss.xml): Machine-readable feed for Plinta engineering articles.

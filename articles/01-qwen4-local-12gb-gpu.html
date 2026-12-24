@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-base="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+        d.setAttribute("data-base", "../");
+      } catch(e) {}
+    })();
+  </script>
+  <title>Running Qwen 4 35B-A3B Locally on a 12 GB GPU at 950 tok/s Prefill | Plinta Articles</title>
+  <meta name="description" content="How llama.cpp Vulkan lazy NVMe streaming (--load-mode none --lazy-mode on) cuts resident RAM from 12.7 GB to 4.8 GB and lifts prompt prefill from 378 to 950 tok/s on an AMD RX 7700 XT with 64K context wired into Hermes Agent.">
+  <meta property="og:title" content="Running Qwen 4 35B-A3B Locally on a 12 GB GPU at 950 tok/s Prefill | Plinta">
+  <meta property="og:description" content="How llama.cpp Vulkan lazy NVMe streaming (--load-mode none --lazy-mode on) cuts resident RAM from 12.7 GB to 4.8 GB and lifts prompt prefill from 378 to 950 tok/s on an AMD RX 7700 XT with 64K context wired into Hermes Agent.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/plinta/hero-plinth.jpg">
+  <link rel="alternate" type="application/rss+xml" title="Plinta Engineering Articles" href="../rss.xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+
+  <link rel="preload" href="../fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/plinta-os.css">
+  <style>
+    /* Scoped Plinta Articles Surface (100% Plinta Tokens, Zero-FOUC BG+EN, 390px Safe) */
+    .art-lang-bg { display: none; }
+    html[data-lang="bg"] .art-lang-en { display: none; }
+    html[data-lang="bg"] .art-lang-bg { display: block; }
+    html[data-lang="bg"] span.art-lang-bg { display: inline; }
+    html[data-article-lang="en"] .art-lang-en { display: block; }
+    html[data-article-lang="en"] span.art-lang-en { display: inline; }
+    html[data-article-lang="en"] .art-lang-bg { display: none; }
+    html[data-article-lang="bg"] .art-lang-en { display: none; }
+    html[data-article-lang="bg"] .art-lang-bg { display: block; }
+    html[data-article-lang="bg"] span.art-lang-bg { display: inline; }
+
+    .art-page-main {
+      padding-top: calc(var(--header-h) + 28px);
+      padding-bottom: 72px;
+    }
+
+    .art-index-head {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .art-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .art-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .art-head-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .art-lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--hair);
+      gap: 2px;
+    }
+
+    .art-lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      min-height: 34px;
+      min-width: 44px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+
+    .art-lang-btn.is-active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--ring);
+    }
+
+    .art-rss-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+
+    .art-rss-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--ember);
+      color: var(--accent);
+    }
+
+    .art-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 24ch;
+    }
+
+    .art-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .art-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: clamp(20px, 2.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .art-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1.5px var(--ember), var(--shadow-lift);
+    }
+
+    .art-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .art-cat-badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .art-card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.22rem, 2vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+    }
+
+    .art-card-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+
+    .art-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .art-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .art-card-cta {
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Single Article Reader Layout */
+    .art-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .art-breadcrumb:hover {
+      color: var(--accent);
+    }
+
+    .art-reader-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 248px;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .art-prose {
+      min-width: 0;
+      max-width: 68ch;
+      font-size: 1.03rem;
+      line-height: 1.68;
+      color: var(--ink);
+    }
+
+    .art-prose h2 {
+      margin: 2.1em 0 0.65em;
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.2vw, 1.68rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      scroll-margin-top: 84px;
+    }
+
+    .art-prose h2:first-child {
+      margin-top: 0;
+    }
+
+    .art-prose h3 {
+      margin: 1.6em 0 0.5em;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      scroll-margin-top: 84px;
+    }
+
+    .art-prose p {
+      margin: 0 0 1.15em;
+    }
+
+    .art-prose ul,
+    .art-prose ol {
+      margin: 0 0 1.2em;
+      padding-left: 1.35em;
+      display: grid;
+      gap: 7px;
+    }
+
+    .art-prose a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+    }
+
+    .art-prose code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .art-quote {
+      margin: 1.4em 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--ember);
+      border-radius: 0 12px 12px 0;
+      background: var(--surface);
+      box-shadow: var(--ring);
+      color: var(--ink);
+    }
+
+    .art-quote p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .art-code-wrap {
+      margin: 1.35em 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--obsidian);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    }
+
+    .art-code-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--obsidian-2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #a1a1aa;
+    }
+
+    .art-copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fafafa;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out);
+    }
+
+    .art-copy-btn:hover {
+      background: rgba(47, 123, 246, 0.35);
+    }
+
+    .art-pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #e4ecff;
+    }
+
+    .art-pre code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      word-break: normal;
+    }
+
+    .art-table-wrap {
+      margin: 1.4em 0;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      max-width: 100%;
+    }
+
+    .art-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.48;
+      text-align: left;
+    }
+
+    .art-table th,
+    .art-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+    }
+
+    .art-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+      white-space: nowrap;
+    }
+
+    .art-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .art-toc {
+      position: sticky;
+      top: 84px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: 10px;
+    }
+
+    .art-toc-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .art-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .art-toc-list a {
+      display: block;
+      padding: 4px 0;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 140ms var(--ease-out);
+    }
+
+    .art-toc-list a:hover {
+      color: var(--accent);
+    }
+
+    .art-nav-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .art-nav-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      text-decoration: none;
+      color: var(--ink);
+      display: grid;
+      gap: 4px;
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+    }
+
+    .art-nav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1.5px var(--ember), var(--shadow-md);
+    }
+
+    .art-nav-card span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .art-nav-card strong {
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+
+    @media (max-width: 960px) {
+      .art-reader-grid {
+        grid-template-columns: 1fr;
+      }
+      .art-toc {
+        position: static;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .art-grid,
+      .art-nav-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Running Qwen 4 35B-A3B Locally on a 12 GB GPU at 950 tok/s Prefill",
+  "description": "How llama.cpp Vulkan lazy NVMe streaming (--load-mode none --lazy-mode on) cuts resident RAM from 12.7 GB to 4.8 GB and lifts prompt prefill from 378 to 950 tok/s on an AMD RX 7700 XT with 64K context wired into Hermes Agent.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": [
+    "en",
+    "bg"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Plinta",
+    "url": "https://github.com/tanev-design/plinta"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Plinta",
+    "url": "https://github.com/tanev-design/plinta"
+  },
+  "url": "https://tanev-design.github.io/plinta/articles/01-qwen4-local-12gb-gpu.html"
+}
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
+  <header class="site-header is-scrolled">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="plintaHdrWarm" x1="10" y1="12" x2="36" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffb800"/>
+                <stop offset="55%" stop-color="#ff9a3c"/>
+                <stop offset="100%" stop-color="#e87918"/>
+              </linearGradient>
+              <linearGradient id="plintaHdrCool" x1="54" y1="10" x2="28" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#29abe2"/>
+                <stop offset="52%" stop-color="#2f7bf6"/>
+                <stop offset="100%" stop-color="#1a5fdf"/>
+              </linearGradient>
+            </defs>
+            <path d="M13 33.5L23.5 14.5C24.4 12.9 26.1 12 27.9 12H34.5L24.2 31H30.8L25.5 41.2H16.2C12.8 41.2 11.1 37 13 33.5Z" fill="url(#plintaHdrWarm)"/>
+            <path d="M15.5 41.2H31.2L26.8 52H18.4C14.8 52 12.6 48.2 14.1 44.8L15.5 41.2Z" fill="#d97706"/>
+            <path d="M51 30.5L40.5 49.5C39.6 51.1 37.9 52 36.1 52H29.5L39.8 33H33.2L38.5 22.8H47.8C51.2 22.8 52.9 27 51 30.5Z" fill="url(#plintaHdrCool)"/>
+            <path d="M48.5 22.8H32.8L37.2 12H45.6C49.2 12 51.4 15.8 49.9 19.2L48.5 22.8Z" fill="#1a5fdf"/>
+          </svg>
+        </span>
+        <span>Plinta</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="../tools.html" class="nav-link" data-i18n="navTools">Tools (47)</a></li>
+          <li><a href="../articles.html" class="nav-link" aria-current="page" data-i18n="navArticles">Articles</a></li>
+          <li><a href="../history.html" class="nav-link" data-i18n="navHistory">History</a></li>
+          <li><a href="../godmode.html" class="nav-link" data-i18n="navGodMode">God-Mode</a></li>
+          <li><a href="../prompts.html" class="nav-link" data-i18n="navAiPrompts">Prompts</a></li>
+          <li><a href="../index.html#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary</a></li>
+          <li><a href="../roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" aria-label="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Ctrl K</span></button>
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.5"/></svg></span>
+            <span id="lang-trigger-name">English</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="art-page-main">
+    <div class="container">
+      <div class="art-index-head">
+        <div class="art-kicker-row">
+          <a href="../articles.html" class="art-breadcrumb">
+            <span class="art-lang-en">&larr; All Engineering Articles</span>
+            <span class="art-lang-bg">&larr; Всички инженерни статии</span>
+          </a>
+          <div class="art-head-tools">
+            <div class="art-lang-switch" role="group" aria-label="Article language">
+              <button type="button" class="art-lang-btn is-active" data-set-art-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="art-lang-btn" data-set-art-lang="bg" aria-pressed="false">BG</button>
+            </div>
+            <a href="../rss.xml" class="art-rss-pill">RSS</a>
+          </div>
+        </div>
+
+        <div class="art-meta-row">
+          <span class="art-cat-badge"><span class="art-lang-en">Local AI Infrastructure</span><span class="art-lang-bg">Локална AI инфраструктура</span></span>
+          <time datetime="2026-12-24"><span class="art-lang-en">Dec 24, 2026</span><span class="art-lang-bg">24.12.2026 г.</span></time>
+          <span>&middot;</span>
+          <span><span class="art-lang-en">4 min read</span><span class="art-lang-bg">4 мин четене</span></span>
+        </div>
+
+        <h1 class="art-h1"><span class="art-lang-en">Running Qwen 4 35B-A3B Locally on a 12 GB GPU at 950 tok/s Prefill</span><span class="art-lang-bg">Локален Qwen 4 35B-A3B на 12 GB видеокарта с 950 tok/s prefill</span></h1>
+        <p class="art-lead"><span class="art-lang-en">How llama.cpp Vulkan lazy NVMe streaming (--load-mode none --lazy-mode on) cuts resident RAM from 12.7 GB to 4.8 GB and lifts prompt prefill from 378 to 950 tok/s on an AMD RX 7700 XT with 64K context wired into Hermes Agent.</span><span class="art-lang-bg">Как мързеливото NVMe стриймване в llama.cpp Vulkan (--load-mode none --lazy-mode on) сваля заетата RAM памет от 12.7 GB на 4.8 GB и ускорява prompt prefill от 378 на 950 tok/s на AMD RX 7700 XT с 64K контекст в Hermes Agent.</span></p>
+        <div class="art-tag-row"><span class="art-tag">llama.cpp</span><span class="art-tag">Vulkan</span><span class="art-tag">Qwen 4</span><span class="art-tag">RX 7700 XT</span><span class="art-tag">Hermes Agent</span><span class="art-tag">Local LLM</span><span class="art-tag">MoE</span></div>
+      </div>
+
+      <div class="art-reader-grid">
+        <article class="art-prose">
+          <div class="art-lang-en">
+<h2 id="en-the-12-gb-vram-bottleneck">The 12 GB VRAM Bottleneck</h2>
+<p>Running a 35-billion-parameter model on a midrange 12 GB GPU normally forces an ugly tradeoff: either crush quantization until code generation falls apart, or spill half the weights into system RAM and watch prompt processing crawl.</p>
+<p>Mixture-of-Experts (MoE) changes that math. <strong>Qwen 4 35B-A3B</strong> holds 35B total parameters on disk, yet activates only roughly 3B parameters per token. That means compute per token stays close to a small 3B model while knowledge capacity scales with the full expert pool. The remaining bottleneck is memory residency: how you load 22-29 GiB of weights plus a 64K KV cache without choking a 12 GB GPU and 32 GB of host RAM.</p>
+<h2 id="en-verified-reference-hardware">Verified Reference Hardware</h2>
+<p>Every measurement in this write-up comes from one real desktop workstation with zero cloud offloading:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Component</th><th>Exact Specification</th><th>Role in Inference</th></tr></thead><tbody><tr><td>GPU</td><td>AMD Radeon RX 7700 XT (12 GB VRAM, Vulkan)</td><td>Active attention, KV cache, hot layers</td></tr><tr><td>CPU</td><td>AMD Ryzen 7 5700X3D (8 physical cores, BelowNormal priority)</td><td>MoE routing, prompt orchestration, background headroom</td></tr><tr><td>System RAM</td><td>32 GB DDR4-3600</td><td>Host buffer without starving browser or IDE</td></tr><tr><td>NVMe Storage</td><td>Samsung SSD 980 PRO 1TB (PCIe 4.0)</td><td>Streams 10.73 GiB PLE tensors lazily on demand</td></tr></tbody></table></div>
+<p>Running the server process at <code>BelowNormal</code> CPU priority keeps the desktop, browser, and editor responsive even during heavy 64K prompt prefills.</p>
+<h2 id="en-model-profiles-and-quantization-tradeoffs">Model Profiles and Quantization Tradeoffs</h2>
+<p>Instead of forcing one quant for every task, keeping two SHA-256 verified Cloudroom GGUF builds alongside the native vision projector (<code>mmproj-BF16.gguf</code>, 861 MiB) covers both deep engineering and fast iterative loops:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Profile</th><th>GGUF File</th><th>Disk Size</th><th>KLD vs BF16</th><th>KV Cache</th><th>Context &amp; Thinking</th><th>Best Use</th></tr></thead><tbody><tr><td>Max Accuracy (Default)</td><td><code>Qwen4-35B-A3B-Cloudroom-4bit.gguf</code></td><td>29.27 GiB</td><td>0.0376 (near-BF16)</td><td><code>q8_0</code></td><td>64K ctx + 12K thinking + Vision</td><td>Architecture, refactors, visual QA</td></tr><tr><td>Fast Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + 4K thinking + Vision</td><td>Rapid tool calls, log analysis (~950 tok/s prefill)</td></tr><tr><td>Instant Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + thinking off</td><td>Autocomplete, quick lookups</td></tr></tbody></table></div>
+<h2 id="en-why-load-mode-none-lazy-mode-on-changes-everything">Why <code>--load-mode none --lazy-mode on</code> Changes Everything</h2>
+<p>With standard eager loading on a 12 GB Vulkan GPU, <code>llama.cpp</code> pulls far more inactive expert and PLE (Per-Layer Embedding) data into host RAM than a single forward pass needs. That causes two real problems: OS page cache thrashing and slower prompt prefill.</p>
+<p>Switching <code>llama-server</code> on Vulkan to <code>--load-mode none --lazy-mode on</code> lets the 10.73 GiB PLE tables stream lazily straight off the Samsung 980 PRO NVMe drive while keeping hot compute and KV cache squarely on the RX 7700 XT:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Metric</th><th>Before (Eager RAM Load)</th><th>After (<code>--load-mode none --lazy-mode on</code>)</th><th>Measured Delta</th></tr></thead><tbody><tr><td>Prompt Prefill Throughput</td><td>~378 tok/s</td><td>~950 tok/s (Fast Mode)</td><td>~2.5x faster prefill</td></tr><tr><td>Resident Host RAM</td><td>~12.7 GB</td><td>~4.8 GB</td><td>-7.9 GB RAM freed (-62%)</td></tr><tr><td>Context Window</td><td>65,536 tokens</td><td>65,536 tokens</td><td>Full 64K preserved</td></tr></tbody></table></div>
+<blockquote class="art-quote"><p>Lower resident RAM is not just a vanity metric. Freeing nearly 8 GB of RAM lets you run Chromium Playwright verification, a local dev server, your editor, and an MCP agent harness side by side without touching swap.</p></blockquote>
+<h3 id="en-minimal-reproducible-llama-server-flags">Minimal Reproducible <code>llama-server</code> Flags</h3>
+<div class="art-code-wrap"><div class="art-code-bar"><span>bash</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>llama-server \
+  -m D:\AI\models\Qwen4-35B-A3B-Cloudroom-4bit.gguf \
+  --mmproj D:\AI\models\mmproj-BF16.gguf \
+  -c 65536 \
+  --cache-type-k q8_0 \
+  --cache-type-v q8_0 \
+  --flash-attn on \
+  --load-mode none \
+  --lazy-mode on \
+  --host 127.0.0.1 \
+  --port 8081</code></pre></div>
+<p>For Fast Mode (<code>~950 tok/s</code> prefill), swap to the 2-bit GGUF and <code>q4_0</code> KV cache (<code>--cache-type-k q4_0 --cache-type-v q4_0</code>). Want to calculate exact VRAM, RAM, and flags for your own GPU? Open the <a href="../tools.html#ai-vram">Local LLM VRAM &amp; KV-Cache Calculator</a> inside Plinta Local OS.</p>
+<h2 id="en-wiring-qwen-4-into-hermes-agent-with-64k-context">Wiring Qwen 4 Into Hermes Agent With 64K Context</h2>
+<p>Exposing <code>llama-server</code> on localhost (<code>127.0.0.1:8081</code>) gives Hermes Agent a private OpenAI-compatible endpoint with native vision support and zero per-token API spend.</p>
+<div class="art-code-wrap"><div class="art-code-bar"><span>yaml</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code># ~/.hermes/config.yaml (excerpt: keep API keys strictly in ~/.hermes/.env)
+model:
+  provider: custom
+  base_url: http://127.0.0.1:8081/v1
+  name: qwen4-35b-a3b
+  context_length: 65536
+  supports_vision: true
+  image_input_mode: native
+
+mcp_servers:
+  plinta:
+    command: node
+    args: [&quot;D:\\plinta-mcp\\dist\\index.js&quot;, &quot;--modules=verify,llm,craft&quot;]
+  context7:
+    command: npx
+    args: [&quot;-y&quot;, &quot;@upstash/context7-mcp&quot;]</code></pre></div>
+<h3 id="en-practical-gotcha-reasoning-effort-setting">Practical Gotcha: Reasoning Effort Setting</h3>
+<p>In Hermes's reasoning dropdown, select <strong>Low</strong> or <strong>High</strong> (never <strong>Max</strong>). Qwen 4 only accepts <code>low</code>, <code>high</code>, or <code>xhigh</code> reasoning levels; sending <code>max</code> triggers an invalid reasoning parameter error.</p>
+<h2 id="en-honest-frontier-vs-local-reality">Honest Frontier vs. Local Reality</h2>
+<p>Local inference on a 12 GB consumer GPU is genuinely productive today, provided you pick the right jobs for it:</p>
+<ul><li><strong>Where local Qwen 4 35B-A3B wins:</strong> Private repositories that cannot leave your disk, high-frequency tool loops (MCP file checks, <code>plinta_gate</code> audits, Playwright verification), fast 64K log ingestion, and zero API billing surprises.</li><li><strong>Where frontier cloud models still win:</strong> Ambiguous greenfield architecture across dozens of interconnected files, subtle multi-system debugging, and novel visual taste decisions without tight guardrails.</li><li><strong>How to close the gap:</strong> Pair local models with progressive skill routing (<code>SKILL.md</code> loading 1-3 focused playbooks instead of a 13K mega-prompt) and deterministic MCP ground-truth tools (<code>plinta-mcp</code>) so the model validates every build against real compiler and browser evidence.</li></ul>
+          </div>
+          <div class="art-lang-bg">
+<h2 id="bg-ограничението-на-12-gb-vram">Ограничението на 12 GB VRAM</h2>
+<p>Пускането на 35-милиарден модел върху видеокарта от среден клас с 12 GB VRAM обикновено води до неприятен компромис: или квантизацията се свива до степен кодът да се счупи, или теглата се разливат в системната RAM памет и обработката на промпта става болезнено бавна.</p>
+<p>Архитектурата Mixture-of-Experts (MoE) променя тази сметка. <strong>Qwen 4 35B-A3B</strong> съдържа 35B общи параметри на диска, но активира едва около 3B параметъра на всеки генериран токен. Така изчисленията на токен остават близки до малък 3B модел, докато капацитетът от знания идва от целия набор експерти. Истинското тясно място остава паметта: как да държим 22-29 GiB тегла плюс 64K KV кеш без да задушим 12 GB видеокарта и 32 GB системна RAM.</p>
+<h2 id="bg-реален-тестван-хардуер">Реален тестван хардуер</h2>
+<p>Всички измервания в тази статия са от една реална десктоп машина, 100% локално без облачни сървъри:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Компонент</th><th>Точна спецификация</th><th>Роля при инференция</th></tr></thead><tbody><tr><td>Видеокарта (GPU)</td><td>AMD Radeon RX 7700 XT (12 GB VRAM, Vulkan)</td><td>Активни слоеве, attention и KV кеш</td></tr><tr><td>Процесор (CPU)</td><td>AMD Ryzen 7 5700X3D (8 физически ядра, BelowNormal приоритет)</td><td>MoE рутиране и оркестрация без лаг на ОС</td></tr><tr><td>Системна RAM</td><td>32 GB DDR4-3600</td><td>Буфер за хоста без да спира браузъра и редактора</td></tr><tr><td>NVMe SSD</td><td>Samsung SSD 980 PRO 1TB (PCIe 4.0)</td><td>Мързеливо стриймване на 10.73 GiB PLE тензори</td></tr></tbody></table></div>
+<p>Пускането на сървъра с <code>BelowNormal</code> приоритет запазва десктопа, браузъра и IDE редактора напълно отзивчиви дори по време на тежък 64K prompt prefill.</p>
+<h2 id="bg-профили-и-компромис-между-точност-и-скорост">Профили и компромис между точност и скорост</h2>
+<p>Вместо един-единствен GGUF файл за всичко, два проверени по SHA-256 Cloudroom варианта плюс модула за визия (<code>mmproj-BF16.gguf</code>, 861 MiB) покриват и дълбоко инженерство, и бързи итерации:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Профил</th><th>GGUF файл</th><th>Размер</th><th>KLD спрямо BF16</th><th>KV кеш</th><th>Контекст и мислене</th><th>Подходящ за</th></tr></thead><tbody><tr><td>Max Accuracy (по подразбиране)</td><td><code>Qwen4-35B-A3B-Cloudroom-4bit.gguf</code></td><td>29.27 GiB</td><td>0.0376 (близо до BF16)</td><td><code>q8_0</code></td><td>64K ctx + 12K thinking + Vision</td><td>Архитектура, рефакториране, визуален QA</td></tr><tr><td>Fast Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx + 4K thinking + Vision</td><td>Бързи tool цикли, логове (~950 tok/s prefill)</td></tr><tr><td>Instant Mode</td><td><code>Qwen4-35B-A3B-Cloudroom-2bit.gguf</code></td><td>22.45 GiB</td><td>0.1193</td><td><code>q4_0</code></td><td>64K ctx без thinking забавяне</td><td>Бързи справки и редакции</td></tr></tbody></table></div>
+<h2 id="bg-защо-load-mode-none-lazy-mode-on-променя-играта">Защо <code>--load-mode none --lazy-mode on</code> променя играта</h2>
+<p>При стандартно зареждане на 12 GB Vulkan видеокарта <code>llama.cpp</code> зарежда в системната RAM много неактивни експерти и PLE (Per-Layer Embedding) таблици, които не са нужни за текущия токен. Това води до излишно заемане на RAM и по-бавен prefill.</p>
+<p>С включване на <code>--load-mode none --lazy-mode on</code> под Vulkan, 10.73 GiB PLE данни се четат мързеливо директно от PCIe 4.0 Samsung 980 PRO NVMe, докато горещите слоеве и 64K KV кешът стоят на RX 7700 XT:</p>
+<div class="art-table-wrap"><table class="art-table"><thead><tr><th>Метрика</th><th>Преди (стандартно зареждане)</th><th>След (<code>--load-mode none --lazy-mode on</code>)</th><th>Измерена разлика</th></tr></thead><tbody><tr><td>Prompt Prefill скорост</td><td>~378 tok/s</td><td>~950 tok/s (Fast Mode)</td><td>~2.5x по-бърз prefill</td></tr><tr><td>Заета системна RAM</td><td>~12.7 GB</td><td>~4.8 GB</td><td>-7.9 GB освободена RAM (-62%)</td></tr><tr><td>Контекстен прозорец</td><td>65,536 токена</td><td>65,536 токена</td><td>Пълните 64K са запазени</td></tr></tbody></table></div>
+<blockquote class="art-quote"><p>По-ниската заета RAM не е козметично число. Освобождаването на близо 8 GB памет ти позволява да държиш Playwright браузър за визуална проверка, локален сървър, редактор и MCP агент едновременно без суапване към диска.</p></blockquote>
+<h3 id="bg-възпроизводими-флагове-за-llama-server">Възпроизводими флагове за <code>llama-server</code></h3>
+<div class="art-code-wrap"><div class="art-code-bar"><span>bash</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code>llama-server \
+  -m D:\AI\models\Qwen4-35B-A3B-Cloudroom-4bit.gguf \
+  --mmproj D:\AI\models\mmproj-BF16.gguf \
+  -c 65536 \
+  --cache-type-k q8_0 \
+  --cache-type-v q8_0 \
+  --flash-attn on \
+  --load-mode none \
+  --lazy-mode on \
+  --host 127.0.0.1 \
+  --port 8081</code></pre></div>
+<p>За Fast Mode (<code>~950 tok/s</code> prefill) смени модела на 2-bit GGUF и задай <code>--cache-type-k q4_0 --cache-type-v q4_0</code>. За да сметнеш точните VRAM, RAM и флагове за твоята видеокарта, отвори <a href="../tools.html#ai-vram">Local LLM VRAM &amp; KV-Cache калкулатора</a> в Plinta Local OS.</p>
+<h2 id="bg-свързване-на-qwen-4-с-hermes-agent-64k-контекст">Свързване на Qwen 4 с Hermes Agent (64K контекст)</h2>
+<p>Когато <code>llama-server</code> слуша на <code>127.0.0.1:8081</code>, Hermes Agent получава локален OpenAI-съвместим endpoint с вградена поддръжка на изображения и нулева цена за токени:</p>
+<div class="art-code-wrap"><div class="art-code-bar"><span>yaml</span><button type="button" class="art-copy-btn" data-art-copy>Copy</button></div><pre class="art-pre"><code># ~/.hermes/config.yaml (извадка: API ключовете стоят само в ~/.hermes/.env)
+model:
+  provider: custom
+  base_url: http://127.0.0.1:8081/v1
+  name: qwen4-35b-a3b
+  context_length: 65536
+  supports_vision: true
+  image_input_mode: native
+
+mcp_servers:
+  plinta:
+    command: node
+    args: [&quot;D:\\plinta-mcp\\dist\\index.js&quot;, &quot;--modules=verify,llm,craft&quot;]
+  context7:
+    command: npx
+    args: [&quot;-y&quot;, &quot;@upstash/context7-mcp&quot;]</code></pre></div>
+<h3 id="bg-важен-детайл-в-интерфейса-на-hermes">Важен детайл в интерфейса на Hermes</h3>
+<p>В менюто за reasoning effort на Hermes избирай <strong>Low</strong> или <strong>High</strong> (НЕ <strong>Max</strong>). Qwen 4 приема само <code>low</code>, <code>high</code> или <code>xhigh</code>; подаването на <code>max</code> води до грешка в заявката.</p>
+<h2 id="bg-честно-сравнение-локален-модел-срещу-frontier-облак">Честно сравнение: локален модел срещу frontier облак</h2>
+<p>Локалната инференция на 12 GB карта вече е реално полезна, стига да знаеш силните и слабите страни:</p>
+<ul><li><strong>Къде локалният Qwen 4 35B-A3B печели:</strong> Частни проекти, които не напускат машината, чести агентни цикли с MCP инструменти (<code>plinta_gate</code>, Playwright проверка), бърз анализ на 64K логове и нулеви сметки за API.</li><li><strong>Къде frontier облачните модели остават по-силни:</strong> Неясна архитектура от нулата в десетки свързани файлове, сложен мултисистемен дебъгинг и фини дизайнерски решения без строги правила.</li><li><strong>Как затваряме разликата:</strong> Комбинирай локалния модел с прогресивно рутиране на умения (<code>SKILL.md</code> зарежда само 1-3 плейбука вместо 13K мега-промпт) и детерминистична MCP проверка (<code>plinta-mcp</code>), за да получава моделът истински факти от компилатора и браузъра.</li></ul>
+          </div>
+        </article>
+
+        <aside class="art-toc" aria-label="Table of contents">
+          <div class="art-toc-title"><span class="art-lang-en">On This Page</span><span class="art-lang-bg">Съдържание</span></div>
+          <ul class="art-toc-list art-lang-en"><li><a href="#en-the-12-gb-vram-bottleneck">The 12 GB VRAM Bottleneck</a></li><li><a href="#en-verified-reference-hardware">Verified Reference Hardware</a></li><li><a href="#en-model-profiles-and-quantization-tradeoffs">Model Profiles and Quantization Tradeoffs</a></li><li><a href="#en-why-load-mode-none-lazy-mode-on-changes-everything">Why --load-mode none --lazy-mode on Changes Everything</a></li><li><a href="#en-wiring-qwen-4-into-hermes-agent-with-64k-context">Wiring Qwen 4 Into Hermes Agent With 64K Context</a></li><li><a href="#en-honest-frontier-vs-local-reality">Honest Frontier vs. Local Reality</a></li></ul>
+          <ul class="art-toc-list art-lang-bg"><li><a href="#bg-ограничението-на-12-gb-vram">Ограничението на 12 GB VRAM</a></li><li><a href="#bg-реален-тестван-хардуер">Реален тестван хардуер</a></li><li><a href="#bg-профили-и-компромис-между-точност-и-скорост">Профили и компромис между точност и скорост</a></li><li><a href="#bg-защо-load-mode-none-lazy-mode-on-променя-играта">Защо --load-mode none --lazy-mode on променя играта</a></li><li><a href="#bg-свързване-на-qwen-4-с-hermes-agent-64k-контекст">Свързване на Qwen 4 с Hermes Agent (64K контекст)</a></li><li><a href="#bg-честно-сравнение-локален-модел-срещу-frontier-облак">Честно сравнение: локален модел срещу frontier облак</a></li></ul>
+          <div style="border-top:1px solid var(--hair);padding-top:10px;display:grid;gap:6px;">
+            <a href="../tools.html#ai-vram" style="font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600;">Local LLM VRAM Calc &rarr;</a>
+            <a href="../tools.html#ai-tokens" style="font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600;">Token &amp; Cost Estimator &rarr;</a>
+            <a href="../tools.html#ai-mcp-schema" style="font-size:12.5px;color:var(--accent);text-decoration:none;font-weight:600;">MCP Schema Tester &rarr;</a>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="art-nav-footer" aria-label="Related articles">
+        <a href="../articles.html" class="art-nav-card">
+          <span><span class="art-lang-en">Index</span><span class="art-lang-bg">Индекс</span></span>
+          <strong><span class="art-lang-en">Back to all Plinta Articles</span><span class="art-lang-bg">Обратно към всички статии в Plinta</span></strong>
+        </a>
+        <a href="02-why-ai-agents-lie-about-ui.html" class="art-nav-card"><span><span class="art-lang-en">Next Article &rarr;</span><span class="art-lang-bg">Следваща статия &rarr;</span></span><strong><span class="art-lang-en">Why AI Coding Agents Lie About UI (And How Ground-Truth Browser Verification Fixes It)</span><span class="art-lang-bg">Защо AI агентите лъжат за UI (и как реалната проверка в браузър решава проблема)</span></strong></a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <h2 class="footer-cta-title" data-i18n="supportTitle">Build &amp; ship better sites for free</h2>
+          <p class="footer-cta-sub" data-i18n="supportDesc">Open-source visual craft education, 47 browser-local tools, bilingual engineering notes, and the Plinta auto-routing AI skill.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footerResources">Resources</h3>
+          <ul class="footer-col-links">
+            <li><a href="../tools.html" data-i18n="navTools">Tools (47)</a></li>
+            <li><a href="../articles.html" data-i18n="navArticles">Articles</a></li>
+            <li><a href="../history.html" data-i18n="navHistory">History</a></li>
+            <li><a href="../godmode.html" data-i18n="navGodMode">God-Mode</a></li>
+            <li><a href="../prompts.html" data-i18n="navAiPrompts">Prompts</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footerProject">Project</h3>
+          <ul class="footer-col-links">
+            <li><a href="../roadmap.html" data-i18n="navRoadmap">Roadmap</a></li>
+            <li><a href="../rss.xml">RSS Feed</a></li>
+            <li><a href="../llms.txt">llms.txt</a></li>
+            <li><a href="https://github.com/tanev-design/plinta" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
+        <span data-i18n="footerLegal">MIT License &middot; Zero Tracking &middot; Zero Paywalls</span>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-stage">
+      <div class="footer-ember-glow" aria-hidden="true"></div>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top of Plinta">Plinta</a>
+    </div>
+  </footer>
+
+  <script src="../js/config.js" defer></script>
+  <script src="../js/flags-and-icons.js" defer></script>
+  <script src="../js/plinta-i18n.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/plinta-shell.js" defer></script>
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var btns = document.querySelectorAll("[data-set-art-lang]");
+      function syncBtns(active) {
+        btns.forEach(function(b){
+          var on = b.getAttribute("data-set-art-lang") === active;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      var initial = root.getAttribute("data-lang") === "bg" ? "bg" : "en";
+      syncBtns(initial);
+      btns.forEach(function(b){
+        b.addEventListener("click", function(){
+          var code = b.getAttribute("data-set-art-lang");
+          root.setAttribute("data-article-lang", code);
+          syncBtns(code);
+        });
+      });
+      var obs = new MutationObserver(function(){
+        var g = root.getAttribute("data-lang") === "bg" ? "bg" : "en";
+        root.removeAttribute("data-article-lang");
+        syncBtns(g);
+      });
+      obs.observe(root, { attributes: true, attributeFilter: ["data-lang"] });
+
+      document.querySelectorAll("[data-art-copy]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var wrap = btn.closest(".art-code-wrap");
+          var code = wrap ? wrap.querySelector("pre code") : null;
+          var txt = code ? code.textContent : "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(function(){});
+          }
+          var prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function(){ btn.textContent = prev; }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,36 +1,50 @@
 # Plinta — Complete Machine-Readable Reference (`llms-full.txt`)
 
-> Plinta is a free, MIT-licensed, 14-language installable browser OS and open-source universal AI Agent Skill covering fine art, design history, UI/UX, modern CSS, motion, full-stack engineering, agentic orchestration, security, and SEO/AIO/GEO.
+> Plinta is a free, MIT-licensed, 14-language installable browser OS, bilingual engineering publication, and open-source auto-routing AI Agent Skill (`https://github.com/tanev-design/plinta`) paired with the deterministic `plinta-mcp` Ground-Truth Workbench.
 
 ## 1. Architecture & Privacy Contract
-- **100% Local Processing:** All 44 studios in `tools.html` run strictly inside the user's browser via Canvas 2D, Web Crypto (`AES-256-GCM`, `SHA-256/512`, `CSPRNG`), Web Audio, and IndexedDB/localStorage. Zero user files or inputs are uploaded to any remote server.
-- **Zero-FOUC & Zero-Flash Rendering:** Synchronous `<head>` theme + locale boot, `font-display: block` immutable local `.woff2` fonts (`Golos Text` + `JetBrains Mono`), solid header without `backdrop-filter` compositor flashing, and clean WCAG 2.2 AA contrast in both Light (`#f8f9fb`) and Obsidian Dark (`#08090b`) themes.
-- **14 Languages:** `en` (default), `bg`, `de`, `es`, `fr`, `it`, `pt`, `nl`, `pl`, `tr`, `el`, `ro`, `uk`, `ja` compiled into `js/plinta-i18n.js` with 100% key parity.
+- **100% Local Processing:** All 47 studios in `tools.html` run strictly inside the user's browser via Canvas 2D, Web Crypto (`AES-256-GCM`, `SHA-256/512`, `CSPRNG`), Web Audio, local LLM/token/MCP calculators, and IndexedDB/localStorage. Zero user files or inputs are uploaded to any remote server.
+- **Zero-FOUC & Zero-Flash Rendering:** Synchronous `<head>` theme + locale boot before stylesheets, `font-display: block` immutable local `.woff2` fonts (`Golos Text` + `JetBrains Mono`), solid header without `backdrop-filter` compositor flashing, and clean WCAG 2.2 AA contrast in both Light (`#f8f9fb`) and Obsidian Dark (`#08090b`) themes.
+- **14 Languages:** `en` (default), `bg`, `de`, `es`, `fr`, `it`, `pt`, `nl`, `pl`, `tr`, `el`, `ro`, `uk`, `ja` compiled into `js/plinta-i18n.js` with full nav parity, plus full EN+BG bilingual engineering articles.
 
-## 2. Six Primary Web Surfaces
-1. **`index.html`**: Live 4-mode interactive workbench (`Agent Modes`, `Local Tools`, `Skill Router`, `Art & History`), 5 Memorized Craft Numbers, 9 Interactive Visual Laboratories, 16-Check Production Launch Gate, SEO/AIO/GEO/CEO/SXO Matrix, 660-Term Encyclopedia (`newbie`/`junior`/`senior` + 13 disciplines + ELI5 analogies), and 36 Official Documentation Links.
-2. **`tools.html`**: 44 browser-local tools across 6 suites (`Image` 10, `Design & CSS` 10, `Developer` 9, `Privacy & Security` 5, `Text & QR` 5, `Business & Media` 5) featuring Universal Drop-Anything + `Ctrl+V` auto-routing, Cross-Tool Output Piping, and Shareable URL-Hash Presets.
-3. **`history.html`**: 13 chronological design & architecture movements (Antiquity through Spatial UI 2026) with 13 unique uncropped 16:9 visual studies, Vitruvian Triad, Dieter Rams' 10 Principles, plus 3 live interactive canvases (3D 1pt/2pt Perspective, Chiaroscuro Sphere + Plinth Light Studio, 16:9 Framing Grid Lab).
-4. **`godmode.html`**: 10 interactive animated engineering lessons + live interactive 12-playbook Plinta skill auto-router.
-5. **`prompts.html`**: 30 production-grade customizable English AI engineering specifications.
-6. **`roadmap.html`**: 7-phase tracked mastery curriculum with local persistence.
+## 2. Seven Primary Web Surfaces
+1. **`index.html`**: Live 4-mode interactive workbench (`Agent Modes`, `Local Tools`, `Skill Router`, `Art & History`), 5 Memorized Craft Numbers, 9 Interactive Visual Laboratories, 16-Check Production Launch Gate, SEO/AIO/GEO Matrix, 660-Term Encyclopedia (`newbie`/`junior`/`senior` + 13 disciplines + ELI5 analogies), and 36 Official Documentation Links.
+2. **`tools.html`**: 47 browser-local tools across 7 suites:
+   - **AI & Local LLM (3):** `#ai-vram` (Dense & MoE GGUF VRAM/RAM/KV-Cache calculator with Qwen 4 35B-A3B & BgGPT 4 27B presets + exact `llama-server` flags), `#ai-tokens` (Prompt token, context window & 13K mega-prompt vs Plinta progressive routing cost estimator), `#ai-mcp-schema` (MCP Tool JSON-Schema validator, tool-poisoning prompt injection scanner, and Hermes/OpenClaw/Claude MCP config generator).
+   - **Image Studio (10)**, **Design & CSS (10)**, **Developer & Code (9)**, **Privacy & Security (5)**, **Text & QR (5)**, **Business, Utils & Media (5)** featuring Universal Drop-Anything + `Ctrl+V` auto-routing, Cross-Tool Output Piping, and Shareable URL-Hash Presets.
+3. **`articles.html` + `articles/*.html` + `rss.xml`**: Zero-dependency Markdown-built bilingual (EN+BG) engineering notes (`scripts/build-articles.mjs`):
+   - `articles/01-qwen4-local-12gb-gpu.html`: Running Qwen 4 35B-A3B locally on AMD RX 7700 XT (12 GB VRAM) + 32 GB DDR4-3600 + Ryzen 7 5700X3D + Samsung 980 PRO NVMe via `llama.cpp` Vulkan `--load-mode none --lazy-mode on` (~378 -> ~950 tok/s prefill, ~12.7 GB -> ~4.8 GB RAM) wired into Hermes Agent with 64K context.
+   - `articles/02-why-ai-agents-lie-about-ui.html`: Why LLMs hallucinate "looks great" on broken CSS/mobile layouts and how `plinta-mcp` + Playwright + `axe-core` + anti-slop checks enforce ground truth.
+4. **`history.html`**: 13 chronological design & architecture movements (Antiquity through Spatial UI 2026) with 13 unique uncropped 16:9 visual studies, Vitruvian Triad, Dieter Rams' 10 Principles, plus 3 live interactive canvases (3D 1pt/2pt Perspective, Chiaroscuro Sphere + Plinth Light Studio, 16:9 Framing Grid Lab).
+5. **`godmode.html`**: 10 interactive animated engineering lessons + live interactive Plinta skill auto-router.
+6. **`prompts.html`**: 30 production-grade customizable English AI engineering specifications.
+7. **`roadmap.html`**: 7-phase tracked mastery curriculum with local persistence.
 
-## 3. Plinta Universal Auto-Routing Agent Skill (`skills/plinta/`)
+## 3. Plinta Universal Auto-Routing Agent Skill (`skills/plinta/`) & `plinta-mcp`
+- **Repository:** `https://github.com/tanev-design/plinta`
 - **Install:** `npx skills add tanev-design/plinta` (or `install.ps1` / `install.sh`).
-- **Hard Token Cap:** Never dumps all playbooks at once; routes user intent via `node skills/plinta/scripts/route.mjs "<prompt>"` and loads at most **3** of the 12 playbooks per turn:
+- **Slim Entrypoint (`SKILL.md`, <60 lines):** Implements the **Route -> Build -> Verify via `plinta-mcp`** loop. Routes user intent via `plinta_route` or `node skills/plinta/scripts/route.mjs "<prompt>"` and loads at most **3** of the **13** playbooks per turn:
   - `01-art-direction-and-history.md` (Less Design = Better Design subtraction protocol, art history DNA)
   - `02-design-systems-and-ui.md` (OKLCH, 60-30-10, fluid type, zero-FOUC dark/light, WCAG 2.2 AA)
   - `03-motion-and-3d.md` (GPU-only motion, GSAP, Lenis, Three.js / WebGL)
   - `04-frontend-frameworks.md` (Next.js App Router, React, Astro, Tailwind v4, shadcn/Radix)
   - `05-backend-and-databases.md` (REST/GraphQL, Zod, Postgres indexing, Redis, Stripe webhooks)
   - `06-security-and-auth.md` (AuthN/AuthZ, PKCE/OIDC, Supabase RLS, OWASP Top 10, Agent Credential Vaults & Write Approval Gateways)
-  - `07-seo-aio-geo.md` (Schema `@graph`, Answer-First AIO/GEO, `/llms.txt`, `/llms-full.txt`, `/openapi.json`)
+  - `07-seo-aio-geo.md` (Schema `@graph`, Answer-First AIO/GEO, `/llms.txt`, `/llms-full.txt`, `/openapi.json`, `/rss.xml`)
   - `08-debugging-and-perf.md` (LCP/INP/CLS optimization, zero reload flash, systematic root-cause debugging)
   - `09-testing-and-launch.md` (Playwright E2E, CI/CD, Docker, zero-downtime deployment)
   - `10-local-first-web-tools.md` (Canvas, Web Crypto, Web Audio, PWA offline architecture)
   - `11-copywriting-and-i18n.md` (Direct human copy, zero AI writing tells, multi-locale parity)
-  - `12-routing-and-modes.md` (9 steering modes + Three-Mode Agent/Code/Chat isolation, Branch-Isolated Dispatch & Dual-Session Review, Solo/Pair/Swarm presets)
+  - `12-routing-and-modes.md` (9 steering modes + Three-Mode Agent/Code/Chat isolation, Branch-Isolated Dispatch & Dual-Session Review)
+  - `13-motion-editorial-anti-slop.md` (Motion-first editorial craft, single-clock GPU motion, kinetic hero typography, scroll choreography, anti-slop guardrails, `prefers-reduced-motion` parity, and live browser verification via `plinta-mcp`)
+- **`plinta-mcp` Ground-Truth Workbench (Modular MCP Server):**
+  - Supports `--modules=verify,llm,craft,bg` or `PLINTA_MODULES` to keep active schema count lean (`<= 10` tools by default).
+  - `verify`: `plinta_gate` (static `<200ms` craft/FOUC/security gate) + `plinta_verify_page` (Playwright `1440px`/`390px`, `axe-core` WCAG 2.2 AA, anti-slop audit, screenshots).
+  - `llm`: `plinta_hardware_fit`, `plinta_llm_probe`, `plinta_llm_eval`.
+  - `craft`: `plinta_route`, `plinta_get_playbook`, `plinta_search_terms`, `plinta_get_prompt`, `plinta_budget_report`, plus always-on `plinta_doctor`.
+  - `bg` (optional): `plinta_bg_polish` for Bulgarian copy refinement when configured.
 - **Deterministic CLI Scripts (Zero Dependencies):**
   - `node skills/plinta/scripts/route.mjs "<prompt>"`
   - `node skills/plinta/scripts/gate.mjs <target-dir>`
   - `node skills/plinta/scripts/doctor.mjs`
+  - `node scripts/build-articles.mjs`

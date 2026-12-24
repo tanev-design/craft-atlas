@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Plinta Static Discovery & Knowledge Catalog",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "license": {
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
     },
-    "description": "Read-only machine discovery specification for Plinta: 44 browser-local tools, 13-era Design & Art History Museum, 660-term encyclopedia, and the Plinta auto-routing AI Agent Skill."
+    "description": "Read-only machine discovery specification for Plinta: 47 browser-local tools (incl. AI/LLM), bilingual engineering articles, 13-era Design & Art History Museum, 660-term encyclopedia, and the 13-playbook Plinta auto-routing AI Agent Skill + plinta-mcp."
   },
   "paths": {
     "/llms.txt": {
@@ -23,7 +23,7 @@
     },
     "/llms-full.txt": {
       "get": {
-        "summary": "Complete canonical Markdown reference of Plinta architecture, tools, and 12 skill playbooks",
+        "summary": "Complete canonical Markdown reference of Plinta architecture, 47 tools, articles, 13 skill playbooks, and plinta-mcp",
         "responses": {
           "200": {
             "description": "Full Markdown documentation",
@@ -39,6 +39,17 @@
           "200": {
             "description": "YAML frontmatter + progressive-disclosure skill spec",
             "content": { "text/markdown": {} }
+          }
+        }
+      }
+    },
+    "/rss.xml": {
+      "get": {
+        "summary": "RSS 2.0 feed of Plinta engineering articles",
+        "responses": {
+          "200": {
+            "description": "RSS 2.0 XML feed",
+            "content": { "application/rss+xml": {} }
           }
         }
       }

@@ -27,7 +27,8 @@ const required = [
   "references/09-testing-and-launch.md",
   "references/10-local-first-web-tools.md",
   "references/11-copywriting-and-i18n.md",
-  "references/12-routing-and-modes.md"
+  "references/12-routing-and-modes.md",
+  "references/13-motion-editorial-anti-slop.md"
 ];
 
 let missing = 0;

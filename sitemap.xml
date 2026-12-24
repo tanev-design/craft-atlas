@@ -1,15 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>http://127.0.0.1:4400/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://tanev-design.github.io/plinta/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>http://127.0.0.1:4400/prompts.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://tanev-design.github.io/plinta/tools.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
-    <loc>http://127.0.0.1:4400/roadmap.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://tanev-design.github.io/plinta/articles.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/articles/01-qwen4-local-12gb-gpu.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/articles/02-why-ai-agents-lie-about-ui.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/history.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/godmode.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/prompts.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/roadmap.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://tanev-design.github.io/plinta/rss.xml</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
 </urlset>

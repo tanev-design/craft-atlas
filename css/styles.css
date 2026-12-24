@@ -2879,7 +2879,7 @@ html[data-theme="dark"] .footer-wordmark {
   .gallery-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 980px) {
   .nav-links {
     display: none;
     position: absolute;
@@ -2897,6 +2897,13 @@ html[data-theme="dark"] .footer-wordmark {
   .nav-links.is-open { display: flex; }
   .nav-link { min-height: 44px; opacity: 1; }
   .mobile-menu-btn { display: inline-flex; }
+}
+
+@media (max-width: 560px) {
+  .header-cmdk-btn { display: none; }
+  #lang-trigger-name { display: none; }
+  .lang-trigger { padding: 0 8px; gap: 5px; }
+  .header-controls { gap: 6px; }
 }
 
 @media (max-width: 767px) {
