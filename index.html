@@ -73,7 +73,7 @@
   <!-- ==================== FLOATING CAPSULE NAVIGATION ==================== -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="/" class="brand-mark">
+      <a href="index.html" class="brand-mark">
         <span class="brand-glyph" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none">
             <defs>
@@ -1088,6 +1088,39 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
       </div>
     </section>
 
+    <!-- ==================== PLINTA-MCP GROUND-TRUTH WORKBENCH ==================== -->
+    <section id="mcp" class="section-block" style="padding-top:12px;">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">plinta-mcp: Ground-Truth MCP Server</h2>
+          <p class="section-sub">A modular TypeScript/Node.js stdio MCP server giving Hermes Agent, OpenClaw, Claude Code, and Codex real browser verification, local-LLM calibration, progressive routing, and optional BgGPT 4 polish.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px;">
+          <div style="border:1px solid var(--line,rgba(128,128,140,.25));border-radius:14px;padding:16px;background:var(--surface);">
+            <h3 style="font-size:15px;margin:0 0 6px;color:var(--ink);">verify</h3>
+            <p style="font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;">Live Playwright + axe-core checks at 1440px and 390px, anti-slop static gate, SSRF guards, and redacted secret scanning.</p>
+          </div>
+          <div style="border:1px solid var(--line,rgba(128,128,140,.25));border-radius:14px;padding:16px;background:var(--surface);">
+            <h3 style="font-size:15px;margin:0 0 6px;color:var(--ink);">llm</h3>
+            <p style="font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;">Dense and MoE VRAM/RAM/KV-cache math, live llama.cpp/Ollama TTFT and tok/s probing, and Python tool-calling evals (10/10 on Qwen 4).</p>
+          </div>
+          <div style="border:1px solid var(--line,rgba(128,128,140,.25));border-radius:14px;padding:16px;background:var(--surface);">
+            <h3 style="font-size:15px;margin:0 0 6px;color:var(--ink);">craft</h3>
+            <p style="font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;">Deterministic EN/BG routing across 13 playbooks, Unicode/Cyrillic BM25 search over 660 terms, and 30 curated blueprints.</p>
+          </div>
+          <div style="border:1px solid var(--line,rgba(128,128,140,.25));border-radius:14px;padding:16px;background:var(--surface);">
+            <h3 style="font-size:15px;margin:0 0 6px;color:var(--ink);">bg (optional)</h3>
+            <p style="font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;">Opt-in INSAIT BgGPT 4 Bulgarian polish verifying placeholders, HTML tags, URLs, and inline code remain intact.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a href="https://github.com/tanev-design/plinta-mcp" class="btn btn-primary" target="_blank" rel="noopener">View plinta-mcp on GitHub</a>
+          <a href="articles/02-why-ai-agents-lie-about-ui.html" class="btn btn-secondary">Read Verification Architecture</a>
+          <code style="font-size:12.5px;padding:9px 12px;border:1px solid var(--line,rgba(128,128,140,.25));border-radius:10px;background:var(--surface);color:var(--ink);">node dist/index.js --modules=verify,llm,craft</code>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== FREE OFFICIAL STANDARDS ==================== -->
     <section id="resources" class="section-block" style="padding-top:12px;">
       <div class="container">
@@ -1127,6 +1160,7 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
           <h3 class="footer-col-title" data-i18n="footerProject">Project</h3>
           <ul class="footer-col-links">
             <li><a href="roadmap.html" data-i18n="navRoadmap">7-Phase Roadmap</a></li>
+            <li><a href="https://github.com/tanev-design/plinta-mcp" target="_blank" rel="noopener">plinta-mcp (GitHub)</a></li>
             <li><a href="rss.xml">RSS Feed</a></li>
             <li><a href="#search-matrix" data-i18n="navSearch">SEO / AIO / GEO</a></li>
             <li><a href="#questions" data-i18n="footerFaq">Common Questions</a></li>
